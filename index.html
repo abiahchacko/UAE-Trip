@@ -449,44 +449,37 @@ let cur = Math.max(0, DAYS.findIndex(d => d.d === todayKey()));
 
 /* ---------- PHOTOS (Wikipedia, loaded in the browser) ---------- */
 const imgCache = {};
-async function wikiImg(titles, query){
-  for (const t of titles){
-    if (imgCache[t] !== undefined) { if (imgCache[t]) return imgCache[t]; continue; }
-    try {
-      const r = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(t.replace(/ /g,"_")));
-      if (!r.ok) { imgCache[t] = null; continue; }
-      const j = await r.json();
-      let src = (j.thumbnail && j.thumbnail.source) || (j.originalimage && j.originalimage.source) || null;
-      if (src) src = src.replace(/\/\d+px-/, "/800px-");
-      imgCache[t] = src; if (src) return src;
-    } catch(e) { imgCache[t] = null; }
-  }
-  // Fallback 1: search Wikipedia for the place and take the first article with a photo
-  // Fallback 2: search Wikimedia Commons for a photo of the place
-  const tries = [
-    "https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=800&generator=search&gsrlimit=5&gsrsearch=" + encodeURIComponent(query),
-    "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url&iiurlwidth=800&generator=search&gsrnamespace=6&gsrlimit=5&gsrsearch=" + encodeURIComponent(query + " filetype:bitmap")
-  ];
-  if (!query) return null;
-  if (imgCache["q:"+query] !== undefined) return imgCache["q:"+query];
-  for (const u of tries){
-    try {
-      const r = await fetch(u); if (!r.ok) continue;
-      const j = await r.json(); const pages = j.query && j.query.pages ? Object.values(j.query.pages).sort((a,b)=>(a.index||0)-(b.index||0)) : [];
-      for (const pg of pages){
-        const src = (pg.thumbnail && pg.thumbnail.source) || (pg.imageinfo && pg.imageinfo[0] && (pg.imageinfo[0].thumburl || pg.imageinfo[0].url));
-        if (src) { imgCache["q:"+query] = src; return src; }
-      }
-    } catch(e) {}
-  }
-  imgCache["q:"+query] = null; return null;
+/* Photos: ask Wikipedia/Commons for a list of candidate image URLs (sizes chosen by the server),
+   then try them one by one until one actually loads. */
+const API = "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&action=query&redirects=1&prop=pageimages&piprop=thumbnail|original&pithumbsize=960";
+async function getJSON(u){ try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch(e) { return null; } }
+function fromPages(j){
+  const out = []; const pages = (j && j.query && j.query.pages) || [];
+  [...pages].sort((a,b)=>(a.index||0)-(b.index||0)).forEach(pg => {
+    if (pg.thumbnail && pg.thumbnail.source) out.push(pg.thumbnail.source);
+    if (pg.original && pg.original.source) out.push(pg.original.source);
+    if (pg.imageinfo && pg.imageinfo[0]) { const ii = pg.imageinfo[0]; if (ii.thumburl) out.push(ii.thumburl); if (ii.url) out.push(ii.url); }
+  });
+  return out;
+}
+async function candidates(titles, query){
+  const key = JSON.stringify([titles, query]); if (imgCache[key]) return imgCache[key];
+  let list = [];
+  for (const t of titles){ list = list.concat(fromPages(await getJSON(API + "&titles=" + encodeURIComponent(t)))); if (list.length) break; }
+  if (!list.length && query) list = fromPages(await getJSON(API + "&generator=search&gsrlimit=5&gsrsearch=" + encodeURIComponent(query)));
+  if (!list.length && query) list = fromPages(await getJSON("https://commons.wikimedia.org/w/api.php?format=json&formatversion=2&origin=*&action=query&prop=imageinfo&iiprop=url&iiurlwidth=960&generator=search&gsrnamespace=6&gsrlimit=5&gsrsearch=" + encodeURIComponent(query + " filetype:bitmap")));
+  list = list.filter(u => !/\.(svg|tif|tiff|pdf)(\?|$)/i.test(u));
+  imgCache[key] = list; return list;
 }
 function loadPhotos(){
   document.querySelectorAll(".ph[data-w], .ph[data-s]").forEach(async ph => {
     if (ph.querySelector("img")) return;
-    const src = await wikiImg(ph.dataset.w ? JSON.parse(ph.dataset.w) : [], ph.dataset.s || "");
-    if (!src) return;
-    const im = new Image(); im.alt = ""; im.referrerPolicy = "no-referrer"; im.onload = () => im.classList.add("ld"); im.src = src; ph.appendChild(im);
+    const list = await candidates(ph.dataset.w ? JSON.parse(ph.dataset.w) : [], ph.dataset.s || "");
+    let i = 0; if (!list.length) return;
+    const im = new Image(); im.alt = ""; im.referrerPolicy = "no-referrer"; im.decoding = "async";
+    im.onload = () => im.classList.add("ld");
+    im.onerror = () => { i++; if (i < list.length) im.src = list[i]; else im.remove(); };
+    im.src = list[0]; ph.appendChild(im);
   });
 }
 

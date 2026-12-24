@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#34556E">
+<title>UAE Trip · All 7 Emirates</title>
+<style>
+:root{color-scheme:light;--acc:#34556E;--acc2:#4A6F8A;--bg:#F4F5F7;--card:#FFFFFF;--card2:#EEF0F3;--ink:#1F2933;--mute:#6B7480;--line:#E4E7EB;--ok:#3F7D5C;--waze:#BFE6F3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:84px}
+/* hero */
+.hero{position:relative;padding:22px 18px 18px;color:#fff;background:linear-gradient(140deg,#2A4558 0%,#34556E 100%);border-radius:0 0 22px 22px;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero small{opacity:.85;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{margin:4px 0 2px;font-size:24px;line-height:1.15}
+.hero p{margin:0;opacity:.9;font-size:13px}
+.ring{position:absolute;right:18px;top:20px;width:66px;height:66px}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px}
+/* day chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 14px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip-d{flex:none;width:58px;border-radius:16px;background:var(--card);border:1px solid var(--line);padding:8px 0 7px;text-align:center;cursor:pointer;position:relative}
+.chip-d .w{font-size:11px;color:var(--mute)}
+.chip-d .n{font-size:19px;font-weight:700;line-height:1.1}
+.chip-d .m{font-size:10px;color:var(--mute)}
+.chip-d.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip-d.on .w,.chip-d.on .m{color:#fff;opacity:.8}
+.chip-d .dot{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--ok);display:none}
+.chip-d.done .dot{display:block}
+/* day header */
+.dayhead{padding:8px 18px 2px}
+.dayhead h2{margin:0;font-size:20px}
+.dayhead .sub{font-size:13px;color:var(--mute);margin-top:3px;display:flex;flex-wrap:wrap;gap:6px 12px}
+.stayline{margin:10px 14px 4px;background:var(--card);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;border:1px solid var(--line)}
+.stayline .ic{font-size:20px}
+.stayline .tx{flex:1;font-size:13px}
+.stayline .tx b{display:block;font-size:14px}
+/* timeline */
+.tl{position:relative;padding:8px 14px 0}
+.item{position:relative;margin:0 0 12px 22px}
+.item:before{content:"";position:absolute;left:-15px;top:0;bottom:-12px;width:2px;background:var(--line)}
+.item:last-child:before{bottom:0}
+.item .pin{position:absolute;left:-22px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.item.done .pin{background:var(--ok);border-color:var(--ok)}
+.item.food .pin{border-color:#2E8B57}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(31,41,51,.06)}
+.ph{height:170px;background:linear-gradient(135deg,#E9EDF1,#DCE3EA);position:relative;display:flex;align-items:center;justify-content:center;font-size:44px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.ph img.ld{opacity:1}
+.ph .tag{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:99px;backdrop-filter:blur(4px)}
+.ph .lim{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);color:#34556E;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px}
+.cb{padding:12px 14px 12px}
+.cb h3{margin:0;font-size:16.5px;line-height:1.25}
+.item.done .cb h3{color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 2px}
+.pill{font-size:11.5px;padding:3px 9px;border-radius:99px;background:#F0F2F5;color:#4B5563;white-space:nowrap}
+.pill.lim{background:#E3EAF0;color:#34556E;font-weight:700}
+.pill.dr{background:#F0F2F5;color:#4B5563}
+.hl{font-size:13px;margin-top:8px;line-height:1.45}
+.hl b{color:var(--acc2)}
+.more{margin-top:8px;font-size:13px;line-height:1.5;color:#4B5563;display:none;border-top:1px solid var(--line);padding-top:8px}
+.card.open .more{display:block}
+.tip{font-size:12.5px;color:#5B6470;margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.btn{flex:1;border:0;border-radius:12px;padding:10px 4px;font-size:12.5px;white-space:nowrap;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;cursor:pointer}
+.btn.tick{background:var(--card2);color:var(--ink)}
+.item.done .btn.tick{background:var(--ok);color:#fff}
+.btn.gg{background:#fff;border:1px solid #C9D1DA;color:#34556E}
+.btn.yt{background:#fff;border:1px solid #E3B9B7;color:#A83A35;flex-basis:100%;order:9}
+.btn.wz{border:1px solid #A9D6E5;background:#EAF6FA;color:#1E5468}
+.btn.inf{background:var(--card2);color:var(--ink);flex:0 0 46px}
+/* compact rows */
+.mini{background:var(--card);border-radius:14px;padding:11px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 6px rgba(31,41,51,.06)}
+.mini .tx{flex:1;font-size:13.5px}
+.mini .tx b{display:block;font-size:14px}
+.mini .tx span{color:var(--mute);font-size:12px}
+.mini .ck{width:30px;height:30px;border-radius:50%;border:2px solid #C9D1DA;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;cursor:pointer}
+.item.done .mini .ck{background:var(--ok);border-color:var(--ok)}
+.wzs{background:#EAF6FA;border:1px solid #A9D6E5;color:#1E5468;font-weight:700;font-size:12px;padding:7px 10px;border-radius:10px;text-decoration:none}
+/* eat section */
+.eat{margin:6px 14px 16px;background:var(--card);border-radius:18px;padding:6px 0;box-shadow:0 2px 10px rgba(31,41,51,.06)}
+.eat h4{margin:8px 14px 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#34556E}
+.eat .row{display:flex;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--line)}
+.eat .row:first-of-type{border-top:0}
+.eat .row .tx{flex:1;font-size:13px;color:var(--mute)}
+.eat .row .tx b{display:block;color:var(--ink);font-size:14px}
+.eat .top{display:inline-block;font-size:10.5px;font-weight:700;background:#F1ECE0;color:#7A6633;padding:2px 7px;border-radius:99px;margin-left:4px;vertical-align:1px}
+.gname{text-decoration:none;color:inherit}
+.gname h3,.gname b{text-decoration:underline;text-decoration-color:#B8C2CC;text-underline-offset:3px}
+.eb{display:flex;flex-direction:column;gap:6px;flex:none}
+.gbtn{background:#fff;border:1px solid #C9D1DA;color:#34556E;font-weight:700;font-size:12px;padding:6px 10px;border-radius:10px;text-decoration:none;text-align:center}
+.eat .dish.try{color:#6B5A3E}
+.eat .dish{display:block;color:#8A4B4B;font-weight:600;font-size:12.5px;margin:2px 0 3px}
+/* tabs */
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 0 calc(8px + env(safe-area-inset-bottom));z-index:9}
+.tabbar button{flex:1;max-width:186px;border:0;background:none;font-size:11px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer}
+.tabbar button i{font-style:normal;font-size:21px}
+.tabbar button.on{color:var(--acc);font-weight:700}
+.hide{display:none!important}
+.sect{padding:16px 14px}
+.sect h2{margin:2px 4px 12px;font-size:20px}
+.pk{background:var(--card);border-radius:18px;margin-bottom:14px;overflow:hidden;box-shadow:0 2px 10px rgba(31,41,51,.06)}
+.pk h3{margin:0;padding:12px 14px 6px;font-size:15px}
+.pk label{display:flex;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--line);font-size:14px}
+.pk input{width:22px;height:22px;accent-color:var(--ok);flex:none}
+.pk label.on span{color:var(--mute);text-decoration:line-through}
+.tips li{margin-bottom:8px;font-size:14px;line-height:1.45}
+.tips{background:var(--card);border-radius:18px;padding:10px 16px 6px 30px;box-shadow:0 2px 10px rgba(31,41,51,.06)}
+.reset{width:100%;margin-top:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px;font-weight:700;font-size:14px}
+.note{font-size:12px;color:var(--mute);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hero">
+    <small>Family road trip</small>
+    <h1>All 7 Emirates</h1>
+    <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
+    <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
+  </div>
+
+  <section id="v-trip">
+    <div class="chips" id="chips"></div>
+    <div id="day"></div>
+  </section>
+
+  <section id="v-pack" class="sect hide">
+    <h2>🎒 Packing list</h2>
+    <div class="note" id="packText" style="margin:-6px 0 12px"></div>
+    <div id="pack"></div>
+  </section>
+
+  <section id="v-tips" class="sect hide">
+    <h2>💡 Good to know</h2>
+    <ul class="tips">
+      <li><b>Time limits</b> (⏱) are the most time to spend at each stop to keep the day on track. If you run over, drop the last optional stop, not the drive.</li>
+      <li><b>Waze</b> opens turn-by-turn navigation. Check the pin before you set off.</li>
+      <li><b>31 Dec:</b> leave Abu Dhabi by about 11 AM. Traffic into Dubai builds through the afternoon.</li>
+      <li><b>Liwa &amp; Jebel Jais</b> are cold, so bring jackets, beanies and a blanket for Nathania.</li>
+      <li><b>Mosques</b> (Grand Mosque, Al Badiyah): long sleeves and trousers for everyone, and headscarves for the ladies.</li>
+      <li><b>Car:</b> rear-facing seat for Nathania, boosters for the boys, and a compact pram plus a carrier for sand.</li>
+      <li>Opening hours and restaurants can change, so check the day before.</li>
+    </ul>
+    <button class="reset" id="reset">Reset all ticks</button>
+    <p class="note">Ticks are saved on this phone, in this browser. Photos and history come from Wikipedia and need an internet connection.</p>
+  </section>
+</div>
+
+<nav class="tabbar">
+  <button data-v="trip" class="on"><i>🗺️</i>Trip</button>
+  <button data-v="pack"><i>🎒</i>Packing</button>
+  <button data-v="tips"><i>💡</i>Tips</button>
+</nav>
+
+<script>
+/* ---------- DATA ----------
+ Stop fields: id, n (name), t (time), lim (time limit), dr (drive), q (Waze search), w (Wikipedia titles to try for the photo),
+ e (emoji fallback), tag (category), hl (main attraction), h (short history), tip, mini (true = compact row) */
+const DAYS = [
+ {d:"2026-12-24", w:"Thu", n:"24", m:"Dec", title:"Pack & Christmas Eve", area:"Dubai", stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
+  stops:[
+   {id:"pack", mini:1, n:"Pack the car", t:"Daytime", tip:"Use the Packing tab. Fuel up, top up Salik, and charge tablets and the power bank."},
+   {id:"xmaseve", mini:1, n:"Christmas Eve at home", t:"Evening", tip:"Early night. You leave at 8:30 tomorrow."}
+  ], eat:[]},
+
+ {d:"2026-12-25", w:"Fri", n:"25", m:"Dec", title:"Christmas Day · Ajman, UAQ → RAK", area:"Ajman · Umm Al Quwain · Ras Al Khaimah",
+  stay:{n:"Madrid Royal Breeze", s:"Al Jazeera Al Hamra, RAK · night 1 of 2", q:"Royal Breeze Al Hamra Village Ras Al Khaimah"},
+  stops:[
+   {id:"leave25", mini:1, n:"Presents & breakfast, leave by 8:30", t:"Morning"},
+   {id:"ajman", n:"Ajman Corniche", t:"9:00 – 9:30", lim:"30 m", dr:"25 min", q:"Ajman Corniche", w:["Ajman"], e:"🏖️", tag:"Ajman · Emirate 1 of 7",
+    hl:"A long, white-sand public beach with palm-lined walkways. A quick morning stretch and photos.",
+    h:"Ajman is the smallest of the seven emirates, about 260 km². It grew as a fishing and pearling town and joined the UAE in 1971. Its 18th-century fort, once the ruler's palace, is now the Ajman Museum."},
+   {id:"uaq", n:"Umm Al Quwain mangroves", t:"9:55 – 11:25", lim:"1 h 30 m", dr:"25 min", q:"Umm Al Quwain Mangrove kayaking", w:["Umm Al Quwain"], e:"🛶", tag:"Umm Al Quwain · Emirate 2 of 7",
+    hl:"Kayak or take a boat through quiet mangrove channels, with herons and flamingos if you're lucky.",
+    h:"Umm Al Quwain is the least populated emirate, and life here still moves at a village pace. The Khor Al Beidah lagoon and its mangroves are among the UAE's most important bird habitats.",
+    tip:"Nathania stays ashore with Pritha while the boys paddle with you."},
+   {id:"uaqfort", n:"Umm Al Quwain Fort", t:"11:35 – 12:05", lim:"30 m", dr:"10 min", q:"Umm Al Quwain National Museum", w:["Umm Al Quwain National Museum","Umm Al Quwain"], e:"🏰", tag:"Heritage",
+    hl:"The old fort in the heart of the old town, now the National Museum.",
+    h:"Built in the 18th century as the seat of the ruling Al Mualla family, it guarded the town for generations. It also served as a police station before becoming a museum."},
+   {id:"hotel25", n:"Check in: Madrid Royal Breeze", t:"13:00 – 16:15", lim:"Lunch & nap", dr:"40 min", q:"Royal Breeze Al Hamra Village Ras Al Khaimah", w:["Ras Al Khaimah"], e:"🏨", tag:"Your stay · 25–26 Dec",
+    hl:"Your base for two nights in Al Hamra Village, a beachfront community with a marina, golf course and mall.",
+    h:"Al Hamra Village was built on Ras Al Khaimah's coast from the 2000s onwards. It's next to the old pearling town of Jazirat Al Hamra, and Al Marjan Island is about 10 minutes away."},
+   {id:"jazirat", n:"Jazirat Al Hamra heritage village", t:"16:30 – 17:30", lim:"1 h", dr:"5 min", q:"Jazirat Al Hamra Heritage Village", w:["Jazirat Al Hamra"], e:"🏚️", tag:"Ras Al Khaimah · Emirate 3 of 7",
+    hl:"Wander a whole abandoned coral-stone town at golden hour: houses, a mosque, a souq and a fort tower.",
+    h:"This was a thriving pearling and fishing town on a tidal island. Its residents left around 1968 for newer homes, and the town was never re-occupied, which makes it one of the best-preserved old coastal towns in the Gulf. Locals call it a 'ghost town'.",
+    tip:"Sandy lanes, so use the carrier rather than the pram."}
+  ],
+  eat:[
+   {n:"Al Hamra Mall & Marina", q:"Al Hamra Mall Ras Al Khaimah", d:"Christmas dinner close to the hotel, with plenty of family choices."},
+   {n:"UAQ Corniche cafés", q:"Umm Al Quwain Corniche", d:"Snacks and coffee after the mangroves."}
+  ]},
+
+ {d:"2026-12-26", w:"Sat", n:"26", m:"Dec", title:"Jebel Jais & Dhayah Fort", area:"Ras Al Khaimah",
+  stay:{n:"Madrid Royal Breeze", s:"Al Jazeera Al Hamra, RAK · night 2 of 2", q:"Royal Breeze Al Hamra Village Ras Al Khaimah"},
+  stops:[
+   {id:"jais", n:"Jebel Jais viewing deck", t:"9:30 – 11:30", lim:"2 h", dr:"50 min", q:"Jebel Jais Viewing Deck Park", w:["Jebel Jais"], e:"⛰️", tag:"Mountains",
+    hl:"The UAE's highest peak, at around 1,900 m and often 10°C cooler than the coast. There are viewing decks, the Jais Sledder toboggan and the world-record Jais Flight zipline.",
+    h:"Part of the Hajar Mountains, whose summit sits just across the border in Oman. A winding road built in the 2010s opened the mountain to visitors, and it's one of the few places in the UAE that has seen frost and even snow.",
+    tip:"Jackets on. Check the Jais Sledder age and height rules for the boys."},
+   {id:"puro", n:"Lunch: 1484 by Puro", t:"11:45 – 12:45", lim:"1 h", q:"1484 by Puro Jebel Jais", w:["Jebel Jais"], e:"🍽️", tag:"Food",
+    hl:"Billed as the UAE's highest restaurant, with views down the mountain.", tip:"Book ahead if you can."},
+   {id:"dhayah", n:"Dhayah Fort", t:"14:00 – 14:45", lim:"45 m", dr:"45 min", q:"Dhayah Fort Ras Al Khaimah", w:["Dhayah Fort"], e:"🏯", tag:"Heritage",
+    hl:"Climb about 240 steps to a hilltop fort overlooking date palms, mountains and the sea.",
+    h:"The UAE's only surviving hilltop fort, from the 19th century. It was the site of a fierce last stand against British forces in 1819. The area has been settled since the Bronze Age.",
+    tip:"Use the carrier for Nathania. The steps are steep."},
+   {id:"hamra26", n:"Al Hamra beach & marina at sunset", t:"16:30 onward", lim:"Rest of day", dr:"35 min", q:"Al Hamra Marina Ras Al Khaimah", w:["Ras Al Khaimah"], e:"🌅", tag:"Relax",
+    hl:"Beach or pool, then a stroll around the marina. Al Marjan Island is 10 minutes away if you want a change."}
+  ],
+  eat:[
+   {n:"1484 by Puro, Jebel Jais", q:"1484 by Puro Jebel Jais", d:"Lunch with a view at the top."},
+   {n:"Al Nakheel, RAK old town", q:"Al Nakheel Ras Al Khaimah", d:"Lots of Kerala and Indian restaurants for a home-style dinner."},
+   {n:"Al Hamra Mall food court", q:"Al Hamra Mall Ras Al Khaimah", d:"Easy and close to the hotel."}
+  ]},
+
+ {d:"2026-12-27", w:"Sun", n:"27", m:"Dec", title:"Over the mountains to Fujairah", area:"Fujairah",
+  stay:{n:"Al Aqah beach resort", s:"Fujairah · 1 night", q:"Al Aqah Beach Fujairah"},
+  stops:[
+   {id:"drive27", mini:1, n:"Drive to the east coast", t:"9:00 – 10:30", dr:"1 h 30 m", tip:"A scenic road over the Hajar mountains. Stop at Masafi if anyone needs a break."},
+   {id:"badiyah", n:"Al Badiyah Mosque", t:"10:45 – 11:15", lim:"30 m", q:"Al Badiyah Mosque Fujairah", w:["Al-Bidya Mosque","Al Badiyah Mosque","Al Bidyah Mosque"], e:"🕌", tag:"Fujairah · Emirate 4 of 7",
+    hl:"The oldest mosque in the UAE. It's small, four-domed, made of stone and mud brick, and still used for prayer.",
+    h:"Archaeologists date it to around the 15th century. It was built without any wooden beams; a single central pillar holds up all four domes. Watchtowers on the hill behind it look over the coast.",
+    tip:"Modest dress. Headscarves for the ladies."},
+   {id:"checkin27", mini:1, n:"Check in & lunch at the resort", t:"12:00 – 13:30", lim:"1 h 30 m", dr:"15 min"},
+   {id:"snoopy", n:"Snoopy Island", t:"14:00 – 16:00", lim:"2 h", q:"Snoopy Island Fujairah", w:["Al Aqah","Fujairah"], e:"🤿", tag:"Beach & snorkel",
+    hl:"A rocky islet just off Al Aqah beach with shallow reefs, colourful fish and sometimes turtles. One of the best snorkelling spots in the UAE.",
+    h:"It's named for its shape: from the beach it looks like a famous cartoon beagle lying on his back.",
+    tip:"Guided snorkel for the boys in life vests. Beach and splash pad for the baby."}
+  ],
+  eat:[
+   {n:"Your resort's restaurants", q:"Al Aqah Beach Fujairah", d:"The easiest option with the kids after the beach."},
+   {n:"Fujairah Corniche", q:"Fujairah Corniche", d:"Lebanese grills and seafood if you'd like to go out."}
+  ]},
+
+ {d:"2026-12-28", w:"Mon", n:"28", m:"Dec", title:"Fujairah Fort, Hatta & Al Ain", area:"Fujairah · Dubai (Hatta) · Abu Dhabi (Al Ain)",
+  stay:{n:"Al Ain hotel", s:"Al Ain · 1 night", q:"Al Ain"},
+  stops:[
+   {id:"fjfort", n:"Fujairah Fort", t:"9:15 – 9:45", lim:"30 m", dr:"35 min", q:"Fujairah Fort", w:["Fujairah Fort"], e:"🏰", tag:"Heritage",
+    hl:"A restored stone fort on a rocky outcrop, with the old town and mountains around it.",
+    h:"One of the oldest and largest forts in the UAE, several centuries old. It defended the coast and was damaged by British naval bombardment in 1925. It was carefully restored in the late 1990s."},
+   {id:"hatta", n:"Hatta Dam", t:"10:45 – 12:15", lim:"1 h 30 m", dr:"1 h", q:"Hatta Dam", w:["Hatta Dam","Hatta"], e:"🚣", tag:"Hatta · Dubai's mountains",
+    hl:"Turquoise water ringed by mountains. Hire a kayak or a pedal boat.",
+    h:"Hatta is Dubai's mountain enclave, an old trading stop on the route to Oman. The village has stone watchtowers and a restored heritage village showing traditional mountain life."},
+   {id:"wadihub", n:"Lunch: Hatta Wadi Hub", t:"12:30 – 13:30", lim:"1 h", q:"Hatta Wadi Hub", w:["Hatta"], e:"🍽️", tag:"Food",
+    hl:"Cafés, food trucks and a play area at the foot of the mountains."},
+   {id:"drive28", mini:1, n:"Drive to Al Ain", t:"13:45 – 15:45", dr:"2 h", tip:"Nap time for Nathania."},
+   {id:"hafeet", n:"Jebel Hafeet at sunset", t:"16:45 – 18:00", lim:"1 h 15 m", dr:"30 min", q:"Jebel Hafeet summit", w:["Jebel Hafeet"], e:"🌄", tag:"Al Ain",
+    hl:"Drive about 11 km of hairpin bends up to the summit car park for a huge sunset over Al Ain.",
+    h:"At about 1,240 m it's the second-highest mountain in the UAE, on the border with Oman. Around its base are Bronze Age 'beehive' tombs about 5,000 years old.",
+    tip:"Sunset is around 5:40 PM."}
+  ],
+  eat:[
+   {n:"Hatta Wadi Hub", q:"Hatta Wadi Hub", d:"Lunch with mountain views."},
+   {n:"Mercure Grand Jebel Hafeet", q:"Mercure Grand Jebel Hafeet", d:"Hotel restaurant near the summit for dinner after sunset."},
+   {n:"Al Jimi Mall, Al Ain", q:"Al Jimi Mall Al Ain", d:"Easy food court in town."}
+  ]},
+
+ {d:"2026-12-29", w:"Tue", n:"29", m:"Dec", title:"Al Ain Oasis → Liwa Festival", area:"Abu Dhabi emirate · Emirate 5 of 7",
+  stay:{n:"Liwa hotel", s:"Liwa · 1 night", q:"Liwa Oasis"},
+  stops:[
+   {id:"oasis", n:"Al Ain Oasis", t:"8:30 – 9:30", lim:"1 h", q:"Al Ain Oasis", w:["Al Ain Oasis"], e:"🌴", tag:"UNESCO World Heritage",
+    hl:"Shady paths through about 147,000 date palms, watered by ancient falaj channels.",
+    h:"Part of the Cultural Sites of Al Ain, a UNESCO World Heritage Site since 2011. Its falaj system brings water underground from the mountains and dates back about 3,000 years. Al Ain is Sheikh Zayed's hometown.",
+    tip:"Flat and pram-friendly."},
+   {id:"zoo", n:"Al Ain Zoo", t:"9:45 – 11:45", lim:"2 h", dr:"15 min", q:"Al Ain Zoo", w:["Al Ain Zoo"], e:"🦒", tag:"Kids' favourite",
+    hl:"Giraffe feeding, big cats, rhinos and an African safari area.",
+    h:"Founded in 1968 on Sheikh Zayed's initiative, it's one of the largest zoos in the region and is known for its breeding of Arabian wildlife.",
+    tip:"Use the shuttle or train to save little legs."},
+   {id:"drive29", mini:1, n:"Quick lunch, then drive to Liwa", t:"12:00 – 16:00", lim:"45 m lunch", dr:"3 h 30 m", tip:"The longest drive of the trip. Stop at Madinat Zayed if needed."},
+   {id:"liwafest", n:"Liwa International Festival", t:"16:30 – 20:30", lim:"4 h", q:"Tal Moreeb Liwa", w:["Liwa Oasis"], e:"🏜️", tag:"Festival · Tal Moreeb",
+    hl:"Desert motorsport, heritage village, camel and falcon displays, food stalls and shows under the dunes.",
+    h:"Liwa is one of the largest oases on the Arabian Peninsula, at the edge of the Empty Quarter (Rub' al Khali). It's the ancestral home of the Bani Yas tribe, whose rulers moved to Abu Dhabi island in the 1790s.",
+    tip:"Wrap up warm. Desert nights get cold."}
+  ],
+  eat:[
+   {n:"Liwa Festival food stalls", q:"Tal Moreeb Liwa", d:"Emirati street food, international food trucks, coffee and desserts."},
+   {n:"Al Ain Mall food court", q:"Al Ain Mall", d:"A quick lunch before the long drive."}
+  ]},
+
+ {d:"2026-12-30", w:"Wed", n:"30", m:"Dec", title:"Moreeb Dune → Abu Dhabi", area:"Abu Dhabi",
+  stay:{n:"Saadiyat", s:"Abu Dhabi · 1 night", q:"Saadiyat Island Abu Dhabi"},
+  stops:[
+   {id:"moreeb", n:"Moreeb Dune at sunrise", t:"6:50 – 7:50", lim:"1 h", q:"Moreeb Dune Liwa", w:["Moreeb Dune","Liwa Oasis"], e:"🌞", tag:"Liwa",
+    hl:"One of the tallest sand dunes in the world, about 300 m high, glowing orange at dawn.",
+    h:"Its steep 50-degree slope hosts famous hill-climb races during the Liwa festival. Tal Moreeb means 'scary mountain'.",
+    tip:"Use the carrier, not the pram, on sand."},
+   {id:"drive30", mini:1, n:"Breakfast & drive to Abu Dhabi", t:"8:30 – 11:30", dr:"2 h 30 m"},
+   {id:"mamsha", n:"Lunch: Mamsha Al Saadiyat", t:"12:00 – 13:15", lim:"1 h 15 m", q:"Mamsha Al Saadiyat", w:["Saadiyat Island"], e:"🍽️", tag:"Food",
+    hl:"Beachfront restaurants a short walk from the museums."},
+   {id:"nhm", n:"Natural History Museum Abu Dhabi", t:"13:30 – 15:30", lim:"2 h", q:"Natural History Museum Abu Dhabi", w:["Natural History Museum Abu Dhabi"], e:"🦖", tag:"Boys' highlight",
+    hl:"Dinosaur skeletons, including a famous T. rex, plus meteorites and the story of life on Earth.",
+    h:"Opened in late 2025 in Saadiyat Cultural District. It's one of the largest natural history museums in the region."},
+   {id:"louvre", n:"Louvre Abu Dhabi", t:"15:45 – 17:45", lim:"2 h", dr:"5 min", q:"Louvre Abu Dhabi", w:["Louvre Abu Dhabi"], e:"🏛️", tag:"Art & architecture",
+    hl:"The 'rain of light' under the giant lace-like dome. It's magical at sunset.",
+    h:"Opened in 2017 and designed by architect Jean Nouvel. It's the first museum outside France to carry the Louvre name, and its dome is made of nearly 8,000 metal stars.",
+    tip:"Pram-friendly."}
+  ],
+  eat:[
+   {n:"Mamsha Al Saadiyat", q:"Mamsha Al Saadiyat", d:"Beachfront lunch or dinner."},
+   {n:"Souk Qaryat Al Beri", q:"Souk Qaryat Al Beri", d:"Waterfront dinner with Grand Mosque views."}
+  ]},
+
+ {d:"2026-12-31", w:"Thu", n:"31", m:"Dec", title:"Grand Mosque · Home for New Year", area:"Abu Dhabi → Dubai",
+  stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
+  stops:[
+   {id:"mosque", n:"Sheikh Zayed Grand Mosque", t:"9:00 – 10:30", lim:"1 h 30 m", dr:"20 min", q:"Sheikh Zayed Grand Mosque", w:["Sheikh Zayed Grand Mosque"], e:"🕌", tag:"Abu Dhabi icon",
+    hl:"82 white marble domes, one of the world's largest hand-knotted carpets, and huge crystal chandeliers.",
+    h:"Completed in 2007 and envisioned by Sheikh Zayed, the UAE's founding president, who is buried on its grounds. It can hold more than 40,000 worshippers.",
+    tip:"Go at opening. Long sleeves and trousers for everyone, and headscarves for the ladies."},
+   {id:"drive31", n:"Drive home to Dubai", mini:1, t:"11:00 – 12:30", dr:"1 h 30 m", q:"Al Garhoud Dubai", tip:"Leave by 11. Traffic builds later."},
+   {id:"nyservice", mini:1, n:"New Year's service", t:"Evening", tip:"Rest in the afternoon. It's a late night."}
+  ], eat:[]},
+
+ {d:"2027-01-01", w:"Fri", n:"1", m:"Jan", title:"Easy day + Sharjah", area:"Sharjah · Emirate 6 of 7",
+  stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
+  stops:[
+   {id:"rest1", mini:1, n:"Sleep in, unpack, rest", t:"Until 14:30"},
+   {id:"alnoor", n:"Al Noor Island", t:"15:00 – 16:30", lim:"1 h 30 m", dr:"25 min", q:"Al Noor Island Sharjah", w:["Al Noor Island"], e:"🦋", tag:"Sharjah",
+    hl:"A butterfly house with hundreds of tropical butterflies, outdoor art and play areas, and pretty lights at dusk.",
+    h:"A small island in Sharjah's Khalid Lagoon, opened in 2015 as a nature and art park.",
+    tip:"Pram-friendly."},
+   {id:"heartsh", n:"Heart of Sharjah", t:"16:45 – 17:45", lim:"1 h", dr:"10 min", q:"Heart of Sharjah", w:["Heart of Sharjah","Sharjah"], e:"🏘️", tag:"Old town",
+    hl:"Restored coral-stone lanes, Souq Al Arsah and heritage museums.",
+    h:"Sharjah, the UAE's 'cultural capital', is restoring its old trading quarter to how it looked in the 1950s. Souq Al Arsah is one of the oldest markets in the country."},
+   {id:"majaz", n:"Dinner: Al Majaz Waterfront", t:"18:00 – 19:30", lim:"1 h 30 m", dr:"10 min", q:"Al Majaz Waterfront Sharjah", w:["Sharjah"], e:"🍽️", tag:"Food",
+    hl:"Lakeside family restaurants and a musical fountain show."}
+  ],
+  eat:[
+   {n:"Al Majaz Waterfront", q:"Al Majaz Waterfront Sharjah", d:"Arabic, Indian and international food, with the fountain show."},
+   {n:"Al Qasba", q:"Al Qasba Sharjah", d:"A canal-side promenade with cafés."}
+  ]},
+
+ {d:"2027-01-02", w:"Sat", n:"2", m:"Jan", title:"Flowers, Old Dubai & Global Village", area:"Dubai · Emirate 7 of 7",
+  stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
+  stops:[
+   {id:"miracle", n:"Dubai Miracle Garden", t:"9:00 – 11:00", lim:"2 h", dr:"35 min", q:"Dubai Miracle Garden", w:["Dubai Miracle Garden"], e:"🌸", tag:"Dubai",
+    hl:"Over 150 million flowers shaped into arches, castles, heart tunnels and a full-size Emirates A380.",
+    h:"Opened on Valentine's Day 2013 and billed as the world's largest natural flower garden, at 72,000 m². It holds several Guinness World Records.",
+    tip:"Under-3s free. Go at opening."},
+   {id:"butterfly", n:"Dubai Butterfly Garden", t:"11:00 – 11:45", lim:"45 m", q:"Dubai Butterfly Garden", w:["Dubai Butterfly Garden","Dubai Miracle Garden"], e:"🦋", tag:"Next door",
+    hl:"Climate-controlled domes full of thousands of free-flying butterflies.", tip:"Combo ticket with the Miracle Garden."},
+   {id:"lunch2", mini:1, n:"Home for lunch & naps", t:"12:30 – 14:30"},
+   {id:"fahidi", n:"Al Fahidi + abra ride", t:"14:45 – 16:30", lim:"1 h 45 m", dr:"15 min", q:"Al Fahidi Historical Neighbourhood", w:["Al Fahidi Historical Neighbourhood"], e:"⛵", tag:"Old Dubai",
+    hl:"Wind-tower lanes, small museums, then a 1-dirham wooden abra across the Creek to the souqs.",
+    h:"Built in the late 1800s by pearl and textile merchants, many of them from Bastak in Persia, which is why it was once called Bastakiya. The wind towers (barjeel) were the original air-conditioning. Abras have ferried people across Dubai Creek for over a century."},
+   {id:"gv", n:"Global Village", t:"17:15 – 21:00", lim:"3 h 45 m", dr:"35 min", q:"Global Village Dubai", w:["Global Village (Dubai)"], e:"🎡", tag:"Evening",
+    hl:"Country pavilions from around the world, rides, stage shows, fireworks, and street food for dinner.",
+    h:"Started in 1997 as a small cluster of kiosks by Dubai Creek. It has grown into one of the region's biggest winter attractions, with millions of visitors each season.",
+    tip:"Pram-friendly. Dinner from the food stalls."}
+  ],
+  eat:[
+   {n:"Global Village food stalls", q:"Global Village Dubai", d:"Street food from dozens of countries."},
+   {n:"Arabian Tea House, Al Fahidi", q:"Arabian Tea House Al Fahidi", d:"Courtyard café for Emirati tea and snacks."},
+   {n:"Al Ustad Special Kebab", q:"Al Ustad Special Kebab", d:"A Bur Dubai kebab classic since 1978."},
+   {n:"Calicut Paragon, Karama", q:"Calicut Paragon Karama", d:"Kerala favourites: biryani, appam, fish curry."}
+  ]}
+];
+
+const PACK = [
+ {g:"👶 Nathania (1 yr)", items:["Nappies – about 8 a day, so 50+","Wipes (3–4 packs) & nappy rash cream","Disposable changing mats & nappy bags","Formula / milk, bottles, steriliser tablets","Sippy cup","Baby food pouches, puffs, finger snacks","Bib, baby spoon, small bowl","Clothes – 3 outfits a day + 2 sleepsuits","Fleece, beanie, socks (Liwa & Jebel Jais)","Swim nappies, swimsuit, sun hat","Baby sunscreen SPF 50","Blanket & sleep comforter / favourite toy","Travel cot sheet (ask for a cot)","Ear defenders (festival & Global Village)","Baby carrier","Compact pram","Rear-facing car seat","Baby paracetamol / ibuprofen, thermometer, saline drops","Teething gel / teether","Small toys & board books for the car"]},
+ {g:"👦 Elnathan & Jonathan", items:["Clothes – 1 a day + 2 spare each","Pyjamas","Jackets, hoodies, long trousers","Swimwear, rash guards, goggles","Sun hats & sunglasses","Trainers + sandals / water shoes","Long sleeves & trousers for the mosques","Booster seats","Water bottle each","Tablets & headphones with downloads","Books, colouring, travel games","Small backpack each","Snacks for long drives","Travel-sickness tablets or bands","Bible / devotional for mornings"]},
+ {g:"👨‍👩‍👧 Elijah, Abiah & Pritha", items:["Clothes, nightwear, toiletries","Jackets & warm layers","Modest clothes & headscarves (mosques)","Swimwear","Sunglasses, sunscreen, lip balm","Medicines & first-aid kit","Phone chargers, power bank, car chargers","Clothes for the New Year's service"]},
+ {g:"📄 Documents & money", items:["Emirates IDs (all six of you)","Passports (originals or copies)","Driving licence & car papers","Hotel booking confirmations","Cards + small cash (abra, tips)","Salik topped up","Tickets on phone (Liwa Village, Global Village, Miracle Garden)"]},
+ {g:"🚗 Car kit", items:["Cool box with water & drinks","Tissues, wet wipes, sanitiser","Rubbish bags","Sick bags & a change of clothes in reach","Picnic mat / beach towels","Torch (Liwa)","Phone mount for Waze","Full tank before Liwa & mountain roads"]}
+];
+
+
+/* ---------- TOP-RATED EATERIES + MOST-LOVED DISH ---------- */
+const EAT = {
+ "2026-12-25":[
+  {n:"Qasr Al Shaam (Al Jazeera Al Hamra)", q:"Qasr Al Shaam Al Jazeera Al Hamra", top:1, dish:"Mixed grill & chicken mandi", d:"Popular Arabic grill house with a branch right in your area. Easy Christmas dinner."},
+  {n:"Al Hamra Mall & Marina", q:"Al Hamra Mall Ras Al Khaimah", dish:"Something for everyone", d:"Food court and casual restaurants 5 min from the hotel."},
+  {n:"UAQ Corniche cafés", q:"Umm Al Quwain Corniche", dish:"Karak chai & snacks", d:"Quick bite after the mangroves."}],
+ "2026-12-26":[
+  {n:"1484 by Puro, Jebel Jais", q:"1484 by Puro Jebel Jais", top:1, dish:"Lunch with the view", d:"Billed as the UAE's highest restaurant."},
+  {n:"Luluat Bahriy", q:"Luluat Bahriy Restaurant Ras Al Khaimah", top:1, dish:"Fresh catch of the day, grilled or fried", d:"Seafood bought from the old fish market next door."},
+  {n:"Thekryat", q:"Thekryat Restaurant Ras Al Khaimah", top:1, dish:"Grilled meats & mezze platter", d:"Often rated one of RAK's best Arabic restaurants."},
+  {n:"Moti Mahal Delux", q:"Moti Mahal Delux Ras Al Khaimah", dish:"Tandoori chicken & butter chicken", d:"Known for its tandoori specialities."}],
+ "2026-12-27":[
+  {n:"Al Meshwar", q:"Al Meshwar Restaurant Fujairah", top:1, dish:"Lebanese mixed grill & mezze", d:"Fujairah's best-known Lebanese restaurant, in a castle-style building."},
+  {n:"Emirates Sea Restaurant", q:"Emirates Sea Restaurant Fujairah", top:1, dish:"Mix grill, lobster masala, biryani", d:"Family favourite with generous portions."},
+  {n:"Turtle Beach Restaurant, Dibba", q:"Turtle Beach Restaurant Dibba", dish:"Mutton majboos", d:"About 15 min north of Al Aqah."}],
+ "2026-12-28":[
+  {n:"Hatta Wadi Hub", q:"Hatta Wadi Hub", dish:"Café lunch with a view", d:"Food trucks and cafés by the mountains."},
+  {n:"Al Fanar Restaurant & Café, Al Ain", q:"Al Fanar Restaurant Al Ain", top:1, dish:"Emirati machboos (spiced rice with chicken or lamb)", d:"A crowd favourite for authentic Emirati food in old-village decor."},
+  {n:"Solidaire, Al Jimi Mall", q:"Solidaire Restaurant Al Jimi Mall Al Ain", top:1, dish:"Butter chicken, Hyderabadi biryani & gulab jamun", d:"Top-rated Indian restaurant in Al Ain."},
+  {n:"Tanjore, Danat Al Ain Resort", q:"Tanjore Danat Al Ain", dish:"Indian fine dining", d:"Good if you're staying at Danat."}],
+ "2026-12-29":[
+  {n:"Al Fanar, Al Ain (lunch)", q:"Al Fanar Restaurant Al Ain", top:1, dish:"Chicken machboos", d:"A hearty lunch before the long drive."},
+  {n:"Liwa Festival food stalls", q:"Tal Moreeb Liwa", top:1, dish:"Luqaimat (sweet date-syrup dumplings) & karak chai", d:"Emirati street food, food trucks, coffee and dessert kiosks."}],
+ "2026-12-30":[
+  {n:"Mamsha Al Saadiyat", q:"Mamsha Al Saadiyat", dish:"Beachfront lunch", d:"Choice of restaurants a short walk from the museums."},
+  {n:"Souk Qaryat Al Beri", q:"Souk Qaryat Al Beri", top:1, dish:"Waterfront dinner with mosque views", d:"Canal-side restaurants facing the Grand Mosque."}],
+ "2027-01-01":[
+  {n:"Gazebo, Sharjah", q:"Gazebo Restaurant Sharjah", top:1, dish:"Mutton dum biryani", d:"One of Sharjah's best-known Mughlai restaurants."},
+  {n:"Al Bait Al Baghdadi", q:"Al Bait Al Baghdadi Sharjah", top:1, dish:"Masgouf (wood-fired Iraqi fish)", d:"Generous portions."},
+  {n:"Aroos Damascus", q:"Aroos Damascus Sharjah", top:1, dish:"Shawarma, fattoush & Syrian grills", d:"A long-established Syrian institution. Fast and affordable."},
+  {n:"Al Majaz Waterfront", q:"Al Majaz Waterfront Sharjah", dish:"Dinner with the fountain show", d:"Lakeside family restaurants."}],
+ "2027-01-02":[
+  {n:"Calicut Paragon, Karama", q:"Calicut Paragon Karama", top:1, dish:"Malabar biryani & appam with stew", d:"The famous Kerala restaurant."},
+  {n:"Al Ustad Special Kebab", q:"Al Ustad Special Kebab", top:1, dish:"Chelo kebab with saffron rice", d:"A Bur Dubai classic since 1978, 10 min from Al Fahidi."},
+  {n:"Arabian Tea House, Al Fahidi", q:"Arabian Tea House Al Fahidi", top:1, dish:"Emirati breakfast & luqaimat", d:"A courtyard café in the old quarter."},
+  {n:"Global Village food stalls", q:"Global Village Dubai", dish:"Churros, luqaimat & world street food", d:"Dinner on the go."}]
+};
+DAYS.forEach(d => { if (EAT[d.d]) d.eat = EAT[d.d]; });
+
+/* ---------- SNACKS & COFFEE ---------- */
+const SNACK = {
+ "2026-12-25":[
+  {n:"Filli Café (on the way north)", q:"Filli Cafe Ajman", dish:"Zafran (saffron) karak chai & cheese paratha", d:"A popular UAE karak-chai chain with branches all along the route. A quick drive-through stop."},
+  {n:"Bakerist, Ras Al Khaimah", q:"Bakerist Ras Al Khaimah", dish:"Fresh pastries & coffee", d:"A family-friendly bakery café. Good for an afternoon treat."}],
+ "2026-12-26":[
+  {n:"Risers House, RAK", q:"Risers House Ras Al Khaimah", dish:"Specialty coffee & breakfast bites", d:"A local favourite café in RAK city. Grab coffee on the way to Jebel Jais."},
+  {n:"Jebel Jais viewing deck kiosks", q:"Jebel Jais Viewing Deck Park", dish:"Hot chocolate in the mountain chill", d:"Warm drinks for the boys at the top."}],
+ "2026-12-27":[
+  {n:"Masafi Friday Market (roadside)", q:"Masafi Friday Market", dish:"Fresh fruit, honey & local snacks", d:"Roadside stalls on the drive to the east coast, open daily despite the name."},
+  {n:"Resort café, Al Aqah", q:"Al Aqah Beach Fujairah", dish:"Iced coffee & ice cream by the beach", d:"Easy treat after snorkelling."}],
+ "2026-12-28":[
+  {n:"Hatta Honey Bee Garden", q:"Hatta Honey Bee Garden", dish:"Honey tasting (try the sidr honey)", d:"A beekeeping farm with tours and tastings. The boys will love it. About 10 min from Hatta Dam."},
+  {n:"Hatta Wadi Hub cafés", q:"Hatta Wadi Hub", dish:"Coffee & snacks with mountain views", d:""}],
+ "2026-12-29":[
+  {n:"Saddle Café, Al Ain", q:"Saddle Cafe Al Ain", dish:"Coffee & breakfast", d:"A popular café stop before the zoo."},
+  {n:"Liwa Festival kiosks", q:"Tal Moreeb Liwa", dish:"Luqaimat, karak chai & Arabic coffee with dates", d:"Coffee and dessert kiosks across the festival grounds."}],
+ "2026-12-30":[
+  {n:"Café Arabia, Abu Dhabi", q:"Cafe Arabia Abu Dhabi", dish:"Camel-milk latte & Arabic breakfast", d:"A cosy Abu Dhabi favourite in a villa."},
+  {n:"Louvre Abu Dhabi café", q:"Louvre Abu Dhabi", dish:"Coffee under the dome", d:"Break between galleries."}],
+ "2027-01-01":[
+  {n:"Al Rajwah Cafeteria, Sharjah", q:"Al Rajwah Cafeteria Sharjah", dish:"Bombay sandwiches & chaat", d:"Famous for Indian street food."},
+  {n:"Al Ashiyah Cafeteria, Sharjah", q:"Al Ashiyah Cafeteria Sharjah", dish:"Chapli kebab", d:"Hearty Pakistani snacks at very fair prices."}],
+ "2027-01-02":[
+  {n:"XVA Café, Al Fahidi", q:"XVA Cafe Al Fahidi", dish:"Mint lemonade & vegetarian bites", d:"A quiet courtyard café inside an art gallery in the old quarter."},
+  {n:"Al Seef waterfront", q:"Al Seef Dubai", dish:"Karak chai & luqaimat by the Creek", d:"Heritage-style promenade with cafés, next to Al Fahidi."},
+  {n:"Global Village dessert stalls", q:"Global Village Dubai", dish:"Luqaimat, churros & Turkish ice cream", d:"Sweet end to the trip."}]
+};
+
+
+/* ---------- STATE ---------- */
+let S = {};
+try { S = JSON.parse(localStorage.getItem("uae7") || "{}"); } catch(e) { S = {}; }
+const save = () => { try { localStorage.setItem("uae7", JSON.stringify(S)); } catch(e) {} };
+const esc = s => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const gmaps = q => "https://www.google.com/search?q=" + encodeURIComponent(q);
+const yt = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + " UAE");
+const waze = q => "https://waze.com/ul?q=" + encodeURIComponent(q) + "&navigate=yes";
+const todayKey = () => { const t = new Date(); return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); };
+let cur = Math.max(0, DAYS.findIndex(d => d.d === todayKey()));
+
+/* ---------- PHOTOS (Wikipedia, loaded in the browser) ---------- */
+const imgCache = {};
+async function wikiImg(titles, query){
+  for (const t of titles){
+    if (imgCache[t] !== undefined) { if (imgCache[t]) return imgCache[t]; continue; }
+    try {
+      const r = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(t.replace(/ /g,"_")));
+      if (!r.ok) { imgCache[t] = null; continue; }
+      const j = await r.json();
+      let src = (j.thumbnail && j.thumbnail.source) || (j.originalimage && j.originalimage.source) || null;
+      if (src) src = src.replace(/\/\d+px-/, "/800px-");
+      imgCache[t] = src; if (src) return src;
+    } catch(e) { imgCache[t] = null; }
+  }
+  // Fallback 1: search Wikipedia for the place and take the first article with a photo
+  // Fallback 2: search Wikimedia Commons for a photo of the place
+  const tries = [
+    "https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=800&generator=search&gsrlimit=5&gsrsearch=" + encodeURIComponent(query),
+    "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url&iiurlwidth=800&generator=search&gsrnamespace=6&gsrlimit=5&gsrsearch=" + encodeURIComponent(query + " filetype:bitmap")
+  ];
+  if (!query) return null;
+  if (imgCache["q:"+query] !== undefined) return imgCache["q:"+query];
+  for (const u of tries){
+    try {
+      const r = await fetch(u); if (!r.ok) continue;
+      const j = await r.json(); const pages = j.query && j.query.pages ? Object.values(j.query.pages).sort((a,b)=>(a.index||0)-(b.index||0)) : [];
+      for (const pg of pages){
+        const src = (pg.thumbnail && pg.thumbnail.source) || (pg.imageinfo && pg.imageinfo[0] && (pg.imageinfo[0].thumburl || pg.imageinfo[0].url));
+        if (src) { imgCache["q:"+query] = src; return src; }
+      }
+    } catch(e) {}
+  }
+  imgCache["q:"+query] = null; return null;
+}
+function loadPhotos(){
+  document.querySelectorAll(".ph[data-w], .ph[data-s]").forEach(async ph => {
+    if (ph.querySelector("img")) return;
+    const src = await wikiImg(ph.dataset.w ? JSON.parse(ph.dataset.w) : [], ph.dataset.s || "");
+    if (!src) return;
+    const im = new Image(); im.alt = ""; im.referrerPolicy = "no-referrer"; im.onload = () => im.classList.add("ld"); im.src = src; ph.appendChild(im);
+  });
+}
+
+/* ---------- RENDER ---------- */
+function allStops(){ return DAYS.flatMap(d => d.stops.map(s => d.d+":"+s.id)); }
+function progress(){
+  const all = allStops(), n = all.filter(k => S[k]).length, p = all.length ? n/all.length : 0;
+  document.getElementById("ringC").setAttribute("stroke-dashoffset", 176*(1-p));
+  document.getElementById("ringT").textContent = Math.round(p*100) + "%";
+}
+function renderChips(){
+  document.getElementById("chips").innerHTML = DAYS.map((d,i) => {
+    const done = d.stops.every(s => S[d.d+":"+s.id]);
+    return `<div class="chip-d ${i===cur?'on':''} ${done?'done':''}" data-i="${i}"><span class="dot"></span><div class="w">${d.w}</div><div class="n">${d.n}</div><div class="m">${d.m}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".chip-d").forEach(c => c.onclick = () => { cur = +c.dataset.i; renderDay(true); });
+  const on = document.querySelector(".chip-d.on"); if (on) on.scrollIntoView({inline:"center", block:"nearest"});
+}
+function stopHTML(day, s){
+  const k = day.d+":"+s.id, done = !!S[k], food = /^(Lunch|Dinner)/.test(s.n);
+  const pills = `${s.t?`<span class="pill">🕘 ${esc(s.t)}</span>`:""}${s.lim?`<span class="pill lim">⏱ ${esc(s.lim)}</span>`:""}${s.dr?`<span class="pill dr">🚗 ${esc(s.dr)}</span>`:""}`;
+  if (s.mini) return `<div class="item ${done?'done':''}" data-k="${k}"><span class="pin"></span>
+    <div class="mini"><div class="ck" data-k="${k}">${done?'✓':''}</div><div class="tx">${s.q?`<a class="gname" href="${gmaps(s.q)}" target="_blank" rel="noopener"><b>${esc(s.n)} ↗</b></a>`:`<b>${esc(s.n)}</b>`}<div class="meta" style="margin:4px 0 0">${pills}</div>${s.tip?`<span>${esc(s.tip)}</span>`:""}</div>
+    ${s.q?`<a class="wzs" href="${waze(s.q)}" target="_blank" rel="noopener">Waze</a>`:""}</div></div>`;
+  return `<div class="item ${done?'done':''} ${food?'food':''}" data-k="${k}"><span class="pin"></span>
+    <div class="card">
+      <div class="ph" ${s.w?`data-w='${JSON.stringify(s.w).replace(/'/g,"&#39;")}'`:""} data-s="${esc((s.q||s.n).replace(/"/g,''))}">${s.e||"📍"}${s.tag?`<span class="tag">${esc(s.tag)}</span>`:""}${s.lim?`<span class="lim">⏱ ${esc(s.lim)}</span>`:""}</div>
+      <div class="cb">
+        ${s.q?`<a class="gname" href="${gmaps(s.q)}" target="_blank" rel="noopener"><h3>${esc(s.n)} ↗</h3></a>`:`<h3>${esc(s.n)}</h3>`}
+        <div class="meta">${pills}</div>
+        ${s.hl?`<div class="hl"><b>Main attraction:</b> ${esc(s.hl)}</div>`:""}
+        ${s.tip?`<div class="tip">💡 ${esc(s.tip)}</div>`:""}
+        ${s.h?`<div class="more"><b>A little history</b><br>${esc(s.h)}</div>`:""}
+        <div class="acts">
+          <button class="btn tick" data-k="${k}">${done?'✓ Visited':'Mark visited'}</button>
+          ${s.q?`<a class="btn gg" href="${gmaps(s.q)}" target="_blank" rel="noopener">Google</a><a class="btn wz" href="${waze(s.q)}" target="_blank" rel="noopener">Waze</a><a class="btn yt" href="${yt(s.yq||s.n.replace(/^(Lunch|Dinner): /,''))}" target="_blank" rel="noopener">▶ YouTube</a>`:""}
+          ${s.h?`<button class="btn inf" title="History">📖</button>`:""}
+        </div>
+      </div>
+    </div></div>`;
+}
+function snackHTML(list){
+  if (!list || !list.length) return "";
+  return `<div class="eat snack"><h4>☕ Snacks & coffee</h4>` + list.map(f =>
+    `<div class="row"><div class="tx"><a class="gname" href="${gmaps(f.q)}" target="_blank" rel="noopener"><b>${esc(f.n)} ↗</b></a><span class="dish try">☕ Try: ${esc(f.dish)}</span>${esc(f.d)}</div><div class="eb"><a class="gbtn" href="${gmaps(f.q)}" target="_blank" rel="noopener">Google</a><a class="wzs" href="${waze(f.q)}" target="_blank" rel="noopener">Waze</a></div></div>`).join("") + `</div>`;
+}
+function renderDay(scroll){
+  const d = DAYS[cur];
+  renderChips();
+  const eat = d.eat && d.eat.length ? `<div class="eat"><h4>🍽 Where to eat · top-rated picks</h4>` + d.eat.map(f =>
+    `<div class="row"><div class="tx"><a class="gname" href="${gmaps(f.q)}" target="_blank" rel="noopener"><b>${esc(f.n)} ↗${f.top?' <span class="top">★ Top rated</span>':''}</b></a>${f.dish?`<span class="dish">❤️ Most loved: ${esc(f.dish)}</span>`:''}${esc(f.d)}</div><div class="eb"><a class="gbtn" href="${gmaps(f.q)}" target="_blank" rel="noopener">Google</a><a class="wzs" href="${waze(f.q)}" target="_blank" rel="noopener">Waze</a></div></div>`).join("") + `</div>` : "";
+  document.getElementById("day").innerHTML = `
+    <div class="dayhead"><h2>${esc(d.title)}</h2><div class="sub"><span>📍 ${esc(d.area)}</span></div></div>
+    <div class="stayline"><span class="ic">🛏️</span><div class="tx"><a class="gname" href="${gmaps(d.stay.q)}" target="_blank" rel="noopener"><b>${esc(d.stay.n)} ↗</b></a>${esc(d.stay.s)}</div><a class="wzs" href="${waze(d.stay.q)}" target="_blank" rel="noopener">Waze</a></div>
+    <div class="tl">${d.stops.map(s => stopHTML(d, s)).join("")}</div>${eat}${snackHTML(SNACK[d.d])}`;
+  document.querySelectorAll("#day [data-k].btn, #day .ck").forEach(b => b.onclick = () => {
+    const k = b.dataset.k; if (S[k]) delete S[k]; else S[k] = 1; save();
+    const y = window.scrollY; renderDay(false); window.scrollTo(0, y);
+  });
+  document.querySelectorAll("#day .btn.inf").forEach(b => b.onclick = () => b.closest(".card").classList.toggle("open"));
+  loadPhotos(); progress();
+  if (scroll) window.scrollTo({top:0, behavior:"smooth"});
+}
+function renderPack(){
+  let tot = 0, n = 0;
+  document.getElementById("pack").innerHTML = PACK.map((g,gi) => `<div class="pk"><h3>${g.g}</h3>` + g.items.map((it,ii) => {
+    const k = "pk:"+gi+"-"+ii, on = !!S[k]; tot++; if (on) n++;
+    return `<label class="${on?'on':''}"><input type="checkbox" data-k="${k}" ${on?'checked':''}><span>${esc(it)}</span></label>`; }).join("") + `</div>`).join("");
+  document.getElementById("packText").textContent = `${n} of ${tot} packed`;
+  document.querySelectorAll("#pack input").forEach(cb => cb.onchange = () => { if (cb.checked) S[cb.dataset.k] = 1; else delete S[cb.dataset.k]; save(); renderPack(); });
+}
+document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabbar button").forEach(x => x.classList.toggle("on", x === b));
+  ["trip","pack","tips"].forEach(v => document.getElementById("v-"+v).classList.toggle("hide", v !== b.dataset.v));
+  window.scrollTo(0,0);
+});
+document.getElementById("reset").onclick = () => { if (confirm("Clear all ticks (trip and packing)?")) { S = {}; save(); renderDay(false); renderPack(); } };
+renderDay(false); renderPack();
+</script>
+</body>
+</html>

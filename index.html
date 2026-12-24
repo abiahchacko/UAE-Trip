@@ -36,6 +36,8 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 .dayhead .sub{font-size:13px;color:var(--mute);margin-top:3px;display:flex;flex-wrap:wrap;gap:6px 12px}
 .stayline{margin:10px 14px 4px;background:var(--card);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;border:1px solid var(--line)}
 .stayline .ic{font-size:20px}
+.ph.th{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;font-size:24px}
+.stayline .ph.th{width:72px;height:72px}
 .stayline .tx{flex:1;font-size:13px}
 .stayline .tx b{display:block;font-size:14px}
 /* timeline */
@@ -521,19 +523,43 @@ function stopHTML(day, s){
       </div>
     </div></div>`;
 }
+
+/* ---------- PHOTOS FOR EATERIES (signature dish) & STAYS (area) ---------- */
+const FOODPIC = {
+ "1484 by Puro, Jebel Jais":["Jebel Jais"], "Al Ashiyah Cafeteria, Sharjah":["Chapli kebab"], "Al Bait Al Baghdadi":["Masgouf"],
+ "Al Fanar Restaurant & Café, Al Ain":["Kabsa"], "Al Fanar, Al Ain (lunch)":["Kabsa"], "Al Hamra Mall & Marina":["Ras Al Khaimah"],
+ "Al Majaz Waterfront":["Al Majaz Waterfront","Sharjah"], "Al Meshwar":["Meze","Lebanese cuisine"], "Al Rajwah Cafeteria, Sharjah":["Chaat"],
+ "Al Seef waterfront":["Al Seef","Dubai Creek"], "Al Ustad Special Kebab":["Chelow kabab","Kebab"], "Arabian Tea House, Al Fahidi":["Luqaimat","Emirati cuisine"],
+ "Aroos Damascus":["Shawarma"], "Bakerist, Ras Al Khaimah":["Croissant","Pastry"], "Café Arabia, Abu Dhabi":["Arabic coffee"],
+ "Calicut Paragon, Karama":["Thalassery biryani","Biryani"], "Emirates Sea Restaurant":["Lobster"], "Filli Café (on the way north)":["Masala chai"],
+ "Gazebo, Sharjah":["Hyderabadi biryani","Biryani"], "Global Village dessert stalls":["Churro","Dondurma"], "Global Village food stalls":["Global Village (Dubai)"],
+ "Hatta Honey Bee Garden":["Honey"], "Hatta Wadi Hub":["Hatta"], "Hatta Wadi Hub cafés":["Hatta"], "Jebel Jais viewing deck kiosks":["Hot chocolate"],
+ "Liwa Festival food stalls":["Luqaimat","Emirati cuisine"], "Liwa Festival kiosks":["Arabic coffee"], "Louvre Abu Dhabi café":["Louvre Abu Dhabi"],
+ "Luluat Bahriy":["Grilled fish","Fish as food"], "Mamsha Al Saadiyat":["Saadiyat Island"], "Masafi Friday Market (roadside)":["Masafi"],
+ "Moti Mahal Delux":["Butter chicken","Tandoori chicken"], "Qasr Al Shaam (Al Jazeera Al Hamra)":["Mandi (food)","Mixed grill"],
+ "Resort café, Al Aqah":["Al Aqah"], "Risers House, RAK":["Latte art","Coffee"], "Saddle Café, Al Ain":["Coffee"],
+ "Solidaire, Al Jimi Mall":["Butter chicken"], "Souk Qaryat Al Beri":["Sheikh Zayed Grand Mosque"], "Tanjore, Danat Al Ain Resort":["Indian cuisine"],
+ "Thekryat":["Meze"], "Turtle Beach Restaurant, Dibba":["Machboos","Kabsa"], "UAQ Corniche cafés":["Masala chai"], "XVA Café, Al Fahidi":["Al Fahidi Historical Neighbourhood"]
+};
+const STAYPIC = {
+ "Al Garhoud Dubai":["Al Garhoud"], "Royal Breeze Al Hamra Village Ras Al Khaimah":["Al Hamra Village","Ras Al Khaimah"],
+ "Al Aqah Beach Fujairah":["Al Aqah","Fujairah"], "Al Ain":["Al Ain"], "Liwa Oasis":["Liwa Oasis"], "Saadiyat Island Abu Dhabi":["Saadiyat Island"]
+};
+const wAttr = arr => arr ? `data-w='${JSON.stringify(arr).replace(/'/g,"&#39;")}'` : "";
+
 function snackHTML(list){
   if (!list || !list.length) return "";
   return `<div class="eat snack"><h4>☕ Snacks & coffee</h4>` + list.map(f =>
-    `<div class="row"><div class="tx"><a class="gname" href="${gmaps(f.q)}" target="_blank" rel="noopener"><b>${esc(f.n)} ↗</b></a><span class="dish try">☕ Try: ${esc(f.dish)}</span>${esc(f.d)}</div><div class="eb"><a class="gbtn" href="${gmaps(f.q)}" target="_blank" rel="noopener">Google</a><a class="wzs" href="${waze(f.q)}" target="_blank" rel="noopener">Waze</a></div></div>`).join("") + `</div>`;
+    `<div class="row"><div class="ph th" ${wAttr(FOODPIC[f.n])}>🍽️</div><div class="tx"><a class="gname" href="${gmaps(f.q)}" target="_blank" rel="noopener"><b>${esc(f.n)} ↗</b></a><span class="dish try">☕ Try: ${esc(f.dish)}</span>${esc(f.d)}</div><div class="eb"><a class="gbtn" href="${gmaps(f.q)}" target="_blank" rel="noopener">Google</a><a class="wzs" href="${waze(f.q)}" target="_blank" rel="noopener">Waze</a></div></div>`).join("") + `</div>`;
 }
 function renderDay(scroll){
   const d = DAYS[cur];
   renderChips();
   const eat = d.eat && d.eat.length ? `<div class="eat"><h4>🍽 Where to eat · top-rated picks</h4>` + d.eat.map(f =>
-    `<div class="row"><div class="tx"><a class="gname" href="${gmaps(f.q)}" target="_blank" rel="noopener"><b>${esc(f.n)} ↗${f.top?' <span class="top">★ Top rated</span>':''}</b></a>${f.dish?`<span class="dish">❤️ Most loved: ${esc(f.dish)}</span>`:''}${esc(f.d)}</div><div class="eb"><a class="gbtn" href="${gmaps(f.q)}" target="_blank" rel="noopener">Google</a><a class="wzs" href="${waze(f.q)}" target="_blank" rel="noopener">Waze</a></div></div>`).join("") + `</div>` : "";
+    `<div class="row"><div class="ph th" ${wAttr(FOODPIC[f.n])}>🍽️</div><div class="tx"><a class="gname" href="${gmaps(f.q)}" target="_blank" rel="noopener"><b>${esc(f.n)} ↗${f.top?' <span class="top">★ Top rated</span>':''}</b></a>${f.dish?`<span class="dish">❤️ Most loved: ${esc(f.dish)}</span>`:''}${esc(f.d)}</div><div class="eb"><a class="gbtn" href="${gmaps(f.q)}" target="_blank" rel="noopener">Google</a><a class="wzs" href="${waze(f.q)}" target="_blank" rel="noopener">Waze</a></div></div>`).join("") + `</div>` : "";
   document.getElementById("day").innerHTML = `
     <div class="dayhead"><h2>${esc(d.title)}</h2><div class="sub"><span>📍 ${esc(d.area)}</span></div></div>
-    <div class="stayline"><span class="ic">🛏️</span><div class="tx"><a class="gname" href="${gmaps(d.stay.q)}" target="_blank" rel="noopener"><b>${esc(d.stay.n)} ↗</b></a>${esc(d.stay.s)}</div><a class="wzs" href="${waze(d.stay.q)}" target="_blank" rel="noopener">Waze</a></div>
+    <div class="stayline"><div class="ph th" ${wAttr(STAYPIC[d.stay.q])}>🛏️</div><div class="tx"><a class="gname" href="${gmaps(d.stay.q)}" target="_blank" rel="noopener"><b>${esc(d.stay.n)} ↗</b></a>${esc(d.stay.s)}</div><a class="wzs" href="${waze(d.stay.q)}" target="_blank" rel="noopener">Waze</a></div>
     <div class="tl">${d.stops.map(s => stopHTML(d, s)).join("")}</div>${eat}${snackHTML(SNACK[d.d])}`;
   document.querySelectorAll("#day [data-k].btn, #day .ck").forEach(b => b.onclick = () => {
     const k = b.dataset.k; if (S[k]) delete S[k]; else S[k] = 1; save();

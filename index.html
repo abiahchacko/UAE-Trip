@@ -118,7 +118,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v5</small>
+    <small>Family road trip · v6</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -168,33 +168,24 @@ const DAYS = [
    {id:"xmaseve", mini:1, n:"Christmas Eve at home", t:"Evening", tip:"Early night. You leave at 8:30 tomorrow."}
   ], eat:[]},
 
- {d:"2026-12-25", w:"Fri", n:"25", m:"Dec", title:"Christmas Day · Ajman, UAQ → RAK", area:"Ajman · Umm Al Quwain · Ras Al Khaimah",
+ {d:"2026-12-25", w:"Fri", n:"25", m:"Dec", title:"Christmas Day · Shopping, then RAK", area:"Dubai → Umm Al Quwain → Ras Al Khaimah",
   stay:{n:"Madrid Royal Breeze", s:"Al Jazeera Al Hamra, RAK · night 1 of 2", q:"Royal Breeze Al Hamra Village Ras Al Khaimah"},
   stops:[
-   {id:"leave25", mini:1, n:"Presents & breakfast, leave by 8:30", t:"Morning"},
-   {id:"ajman", n:"Ajman Corniche", t:"9:00 – 9:30", lim:"30 m", dr:"25 min", q:"Ajman Corniche", w:["Ajman"], e:"🏖️", tag:"Ajman · Emirate 1 of 7",
-    hl:"A long, white-sand public beach with palm-lined walkways. A quick morning stretch and photos.",
-    h:"Ajman is the smallest of the seven emirates, about 260 km². It grew as a fishing and pearling town and joined the UAE in 1971. Its 18th-century fort, once the ruler's palace, is now the Ajman Museum."},
-   {id:"uaq", n:"Umm Al Quwain mangroves", t:"9:55 – 11:25", lim:"1 h 30 m", dr:"25 min", q:"Umm Al Quwain Mangrove kayaking", w:["Umm Al Quwain"], e:"🛶", tag:"Umm Al Quwain · Emirate 2 of 7",
-    hl:"Kayak or take a boat through quiet mangrove channels, with herons and flamingos if you're lucky.",
-    h:"Umm Al Quwain is the least populated emirate, and life here still moves at a village pace. The Khor Al Beidah lagoon and its mangroves are among the UAE's most important bird habitats.",
-    tip:"Nathania stays ashore with Pritha while the boys paddle with you."},
-   {id:"uaqfort", n:"Umm Al Quwain Fort", t:"11:35 – 12:05", lim:"30 m", dr:"10 min", q:"Umm Al Quwain National Museum", w:["Umm Al Quwain National Museum","Umm Al Quwain"], e:"🏰", tag:"Heritage",
-    hl:"The old fort in the heart of the old town, now the National Museum.",
-    h:"Built in the 18th century as the seat of the ruling Al Mualla family, it guarded the town for generations. It also served as a police station before becoming a museum."},
-   {id:"hotel25", n:"Check in: Madrid Royal Breeze", t:"13:00 – 16:15", lim:"Lunch & nap", dr:"40 min", q:"Royal Breeze Al Hamra Village Ras Al Khaimah", w:["Ras Al Khaimah"], e:"🏨", tag:"Your stay · 25–26 Dec",
+   {id:"shop25", mini:1, n:"Morning shopping, then load the car", t:"Until 13:45", tip:"Leave home by 2 PM."},
+   {id:"uaq", n:"Coffee & snack stop: Umm Al Quwain", t:"14:50 – 15:20", lim:"30 m", dr:"50 min", q:"Umm Al Quwain Corniche", w:["Umm Al Quwain"], e:"☕", tag:"Umm Al Quwain · Emirate 1 of 7",
+    hl:"Karak chai, snacks and a quick leg-stretch by the lagoon. This ticks off Umm Al Quwain.",
+    h:"Umm Al Quwain is the least populated emirate, and life here still moves at a village pace. The Khor Al Beidah lagoon and its mangroves are among the UAE's most important bird habitats. The 18th-century fort in the old town is now the National Museum.",
+    tip:"Filli Café or a corniche cafeteria. Nappy change and toilet stop here."},
+   {id:"hotel25", n:"Check in: Madrid Royal Breeze", t:"16:00 – 16:40", lim:"40 m", dr:"40 min", q:"Royal Breeze Al Hamra Village Ras Al Khaimah", w:["Al Hamra Village","Ras Al Khaimah"], e:"🏨", tag:"Your stay · 25–26 Dec",
     hl:"Your base for two nights in Al Hamra Village, a beachfront community with a marina, golf course and mall.",
     h:"Al Hamra Village was built on Ras Al Khaimah's coast from the 2000s onwards. It's next to the old pearling town of Jazirat Al Hamra, and Al Marjan Island is about 10 minutes away."},
-   {id:"jazirat", n:"Jazirat Al Hamra heritage village", t:"16:30 – 17:30", lim:"1 h", dr:"5 min", q:"Jazirat Al Hamra Heritage Village", w:["Jazirat Al Hamra"], e:"🏚️", tag:"Ras Al Khaimah · Emirate 3 of 7",
-    hl:"Wander a whole abandoned coral-stone town at golden hour: houses, a mosque, a souq and a fort tower.",
+   {id:"jazirat", n:"Jazirat Al Hamra heritage village", t:"16:50 – 17:40", lim:"50 m", dr:"5 min", q:"Jazirat Al Hamra Heritage Village", w:["Jazirat Al Hamra"], e:"🏚️", tag:"Ras Al Khaimah · Emirate 2 of 7",
+    hl:"Wander a whole abandoned coral-stone town at sunset: houses, a mosque, a souq and a fort tower.",
     h:"This was a thriving pearling and fishing town on a tidal island. Its residents left around 1968 for newer homes, and the town was never re-occupied, which makes it one of the best-preserved old coastal towns in the Gulf. Locals call it a 'ghost town'.",
-    tip:"Sandy lanes, so use the carrier rather than the pram."}
+    tip:"Sunset is around 5:35 PM. Sandy lanes, so use the carrier rather than the pram."},
+   {id:"dinner25", mini:1, n:"Christmas dinner near the hotel", t:"18:30 onward", q:"Al Hamra Mall Ras Al Khaimah", tip:"Qasr Al Shaam or Al Hamra Mall. See Where to eat below."}
   ],
-  eat:[
-   {n:"Al Hamra Mall & Marina", q:"Al Hamra Mall Ras Al Khaimah", d:"Christmas dinner close to the hotel, with plenty of family choices."},
-   {n:"UAQ Corniche cafés", q:"Umm Al Quwain Corniche", d:"Snacks and coffee after the mangroves."}
-  ]},
-
+  eat:[]},
  {d:"2026-12-26", w:"Sat", n:"26", m:"Dec", title:"Jebel Jais & Dhayah Fort", area:"Ras Al Khaimah",
   stay:{n:"Madrid Royal Breeze", s:"Al Jazeera Al Hamra, RAK · night 2 of 2", q:"Royal Breeze Al Hamra Village Ras Al Khaimah"},
   stops:[
@@ -221,7 +212,7 @@ const DAYS = [
   stay:{n:"Al Aqah beach resort", s:"Fujairah · 1 night", q:"Al Aqah Beach Fujairah"},
   stops:[
    {id:"drive27", mini:1, n:"Drive to the east coast", t:"9:00 – 10:30", dr:"1 h 30 m", tip:"A scenic road over the Hajar mountains. Stop at Masafi if anyone needs a break."},
-   {id:"badiyah", n:"Al Badiyah Mosque", t:"10:45 – 11:15", lim:"30 m", q:"Al Badiyah Mosque Fujairah", w:["Al-Bidya Mosque","Al Badiyah Mosque","Al Bidyah Mosque"], e:"🕌", tag:"Fujairah · Emirate 4 of 7",
+   {id:"badiyah", n:"Al Badiyah Mosque", t:"10:45 – 11:15", lim:"30 m", q:"Al Badiyah Mosque Fujairah", w:["Al-Bidya Mosque","Al Badiyah Mosque","Al Bidyah Mosque"], e:"🕌", tag:"Fujairah · Emirate 3 of 7",
     hl:"The oldest mosque in the UAE. It's small, four-domed, made of stone and mud brick, and still used for prayer.",
     h:"Archaeologists date it to around the 15th century. It was built without any wooden beams; a single central pillar holds up all four domes. Watchtowers on the hill behind it look over the coast.",
     tip:"Modest dress. Headscarves for the ladies."},
@@ -259,7 +250,7 @@ const DAYS = [
    {n:"Al Jimi Mall, Al Ain", q:"Al Jimi Mall Al Ain", d:"Easy food court in town."}
   ]},
 
- {d:"2026-12-29", w:"Tue", n:"29", m:"Dec", title:"Al Ain Oasis → Liwa Festival", area:"Abu Dhabi emirate · Emirate 5 of 7",
+ {d:"2026-12-29", w:"Tue", n:"29", m:"Dec", title:"Al Ain Oasis → Liwa Festival", area:"Abu Dhabi emirate · Emirate 4 of 7",
   stay:{n:"Liwa hotel", s:"Liwa · 1 night", q:"Liwa Oasis"},
   stops:[
    {id:"oasis", n:"Al Ain Oasis", t:"8:30 – 9:30", lim:"1 h", q:"Al Ain Oasis", w:["Al Ain Oasis"], e:"🌴", tag:"UNESCO World Heritage",
@@ -315,18 +306,21 @@ const DAYS = [
    {id:"nyservice", mini:1, n:"New Year's service", t:"Evening", tip:"Rest in the afternoon. It's a late night."}
   ], eat:[]},
 
- {d:"2027-01-01", w:"Fri", n:"1", m:"Jan", title:"Easy day + Sharjah", area:"Sharjah · Emirate 6 of 7",
+ {d:"2027-01-01", w:"Fri", n:"1", m:"Jan", title:"Easy day · Ajman & Sharjah", area:"Ajman · Sharjah · Emirate 6 of 7",
   stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
   stops:[
-   {id:"rest1", mini:1, n:"Sleep in, unpack, rest", t:"Until 14:30"},
-   {id:"alnoor", n:"Al Noor Island", t:"15:00 – 16:30", lim:"1 h 30 m", dr:"25 min", q:"Al Noor Island Sharjah", w:["Al Noor Island"], e:"🦋", tag:"Sharjah",
+   {id:"rest1", mini:1, n:"Sleep in, unpack, rest", t:"Until 14:00"},
+   {id:"ajman", n:"Ajman Corniche", t:"14:30 – 15:00", lim:"30 m", dr:"30 min", q:"Ajman Corniche", w:["Ajman"], e:"🏖️", tag:"Ajman · Emirate 5 of 7",
+    hl:"A long, white-sand public beach with palm-lined walkways. A quick stroll and photos.",
+    h:"Ajman is the smallest of the seven emirates, about 260 km². It grew as a fishing and pearling town and joined the UAE in 1971. Its 18th-century fort, once the ruler's palace, is now the Ajman Museum."},
+   {id:"alnoor", n:"Al Noor Island", t:"15:20 – 16:50", lim:"1 h 30 m", dr:"20 min", q:"Al Noor Island Sharjah", w:["Al Noor Island"], e:"🦋", tag:"Sharjah",
     hl:"A butterfly house with hundreds of tropical butterflies, outdoor art and play areas, and pretty lights at dusk.",
     h:"A small island in Sharjah's Khalid Lagoon, opened in 2015 as a nature and art park.",
     tip:"Pram-friendly."},
-   {id:"heartsh", n:"Heart of Sharjah", t:"16:45 – 17:45", lim:"1 h", dr:"10 min", q:"Heart of Sharjah", w:["Heart of Sharjah","Sharjah"], e:"🏘️", tag:"Old town",
+   {id:"heartsh", n:"Heart of Sharjah", t:"17:00 – 18:00", lim:"1 h", dr:"10 min", q:"Heart of Sharjah", w:["Heart of Sharjah","Sharjah"], e:"🏘️", tag:"Old town",
     hl:"Restored coral-stone lanes, Souq Al Arsah and heritage museums.",
     h:"Sharjah, the UAE's 'cultural capital', is restoring its old trading quarter to how it looked in the 1950s. Souq Al Arsah is one of the oldest markets in the country."},
-   {id:"majaz", n:"Dinner: Al Majaz Waterfront", t:"18:00 – 19:30", lim:"1 h 30 m", dr:"10 min", q:"Al Majaz Waterfront Sharjah", w:["Sharjah"], e:"🍽️", tag:"Food",
+   {id:"majaz", n:"Dinner: Al Majaz Waterfront", t:"18:15 – 19:45", lim:"1 h 30 m", dr:"10 min", q:"Al Majaz Waterfront Sharjah", w:["Sharjah"], e:"🍽️", tag:"Food",
     hl:"Lakeside family restaurants and a musical fountain show."}
   ],
   eat:[
@@ -374,7 +368,7 @@ const EAT = {
  "2026-12-25":[
   {n:"Qasr Al Shaam (Al Jazeera Al Hamra)", q:"Qasr Al Shaam Al Jazeera Al Hamra", top:1, dish:"Mixed grill & chicken mandi", d:"Popular Arabic grill house with a branch right in your area. Easy Christmas dinner."},
   {n:"Al Hamra Mall & Marina", q:"Al Hamra Mall Ras Al Khaimah", dish:"Something for everyone", d:"Food court and casual restaurants 5 min from the hotel."},
-  {n:"UAQ Corniche cafés", q:"Umm Al Quwain Corniche", dish:"Karak chai & snacks", d:"Quick bite after the mangroves."}],
+  {n:"UAQ Corniche cafés", q:"Umm Al Quwain Corniche", dish:"Karak chai & snacks", d:"Your coffee stop on the drive north."}],
  "2026-12-26":[
   {n:"1484 by Puro, Jebel Jais", q:"1484 by Puro Jebel Jais", top:1, dish:"Lunch with the view", d:"Billed as the UAE's highest restaurant."},
   {n:"Luluat Bahriy", q:"Luluat Bahriy Restaurant Ras Al Khaimah", top:1, dish:"Fresh catch of the day, grilled or fried", d:"Seafood bought from the old fish market next door."},
@@ -411,7 +405,7 @@ DAYS.forEach(d => { if (EAT[d.d]) d.eat = EAT[d.d]; });
 /* ---------- SNACKS & COFFEE ---------- */
 const SNACK = {
  "2026-12-25":[
-  {n:"Filli Café (on the way north)", q:"Filli Cafe Ajman", dish:"Zafran (saffron) karak chai & cheese paratha", d:"A popular UAE karak-chai chain with branches all along the route. A quick drive-through stop."},
+  {n:"Filli Café (on the way north)", q:"Filli Cafe Umm Al Quwain", dish:"Zafran (saffron) karak chai & cheese paratha", d:"A popular UAE karak-chai chain with branches all along the route. A quick drive-through stop."},
   {n:"Bakerist, Ras Al Khaimah", q:"Bakerist Ras Al Khaimah", dish:"Fresh pastries & coffee", d:"A family-friendly bakery café. Good for an afternoon treat."}],
  "2026-12-26":[
   {n:"Risers House, RAK", q:"Risers House Ras Al Khaimah", dish:"Specialty coffee & breakfast bites", d:"A local favourite café in RAK city. Grab coffee on the way to Jebel Jais."},

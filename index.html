@@ -144,7 +144,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v12</small>
+    <small>Family road trip · v13</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -210,7 +210,7 @@ const DAYS = [
     hl:"Wander a whole abandoned coral-stone town at sunset: houses, a mosque, a souq and a fort tower.",
     h:"This was a thriving pearling and fishing town on a tidal island. Its residents left around 1968 for newer homes, and the town was never re-occupied, which makes it one of the best-preserved old coastal towns in the Gulf. Locals call it a 'ghost town'.",
     tip:"Sunset is around 5:35 PM. Sandy lanes, so use the carrier rather than the pram."},
-   {id:"dinner25", mini:1, n:"Christmas dinner near the hotel", t:"18:30 onward", q:"Al Hamra Mall Ras Al Khaimah", tip:"Qasr Al Shaam or Al Hamra Mall. See Where to eat below."}
+   {id:"dinner25", mini:1, n:"Christmas dinner near the hotel", t:"18:30 onward", q:"Bombay Bungalow Al Hamra Mall Ras Al Khaimah", tip:"Bombay Bungalow in Al Hamra Mall, or Qasr Al Shaam. See Where to eat below."}
   ],
   eat:[]},
  {d:"2026-12-26", w:"Sat", n:"26", m:"Dec", title:"Jebel Jais & Dhayah Fort", area:"Ras Al Khaimah",
@@ -232,7 +232,7 @@ const DAYS = [
   eat:[
    {n:"1484 by Puro, Jebel Jais", q:"1484 by Puro Jebel Jais", d:"Lunch with a view at the top."},
    {n:"Al Nakheel, RAK old town", q:"Al Nakheel Ras Al Khaimah", d:"Lots of Kerala and Indian restaurants for a home-style dinner."},
-   {n:"Al Hamra Mall food court", q:"Al Hamra Mall Ras Al Khaimah", d:"Easy and close to the hotel."}
+   {n:"Bombay Bungalow, Al Hamra Mall", q:"Bombay Bungalow Al Hamra Mall Ras Al Khaimah", d:"North Indian food, close to the hotel."}
   ]},
 
  {d:"2026-12-27", w:"Sun", n:"27", m:"Dec", title:"Over the mountains to Fujairah", area:"Fujairah",
@@ -394,7 +394,7 @@ const PACK = [
 const EAT = {
  "2026-12-25":[
   {n:"Qasr Al Shaam (Al Jazeera Al Hamra)", q:"Qasr Al Shaam Al Jazeera Al Hamra", top:1, dish:"Mixed grill & chicken mandi", d:"Popular Arabic grill house with a branch right in your area. Easy Christmas dinner."},
-  {n:"Al Hamra Mall & Marina", q:"Al Hamra Mall Ras Al Khaimah", dish:"Something for everyone", d:"Food court and casual restaurants 5 min from the hotel."},
+  {n:"Bombay Bungalow, Al Hamra Mall", q:"Bombay Bungalow Al Hamra Mall Ras Al Khaimah", top:1, dish:"Chicken tikka, curries & naan", d:"North Indian restaurant on the ground floor of the mall."},
   {n:"UAQ Corniche cafés", q:"Umm Al Quwain Corniche", dish:"Karak chai & snacks", d:"Your coffee stop on the drive north."}],
  "2026-12-26":[
   {n:"1484 by Puro, Jebel Jais", q:"1484 by Puro Jebel Jais", top:1, dish:"Lunch with the view", d:"Billed as the UAE's highest restaurant."},
@@ -549,7 +549,7 @@ function stopHTML(day, s){
 /* ---------- WHERE EACH EATERY IS (area · approx. distance) ---------- */
 const EATLOC = {
  "Qasr Al Shaam (Al Jazeera Al Hamra)":"Al Jazeera Al Hamra, RAK · ~5 min from your hotel",
- "Al Hamra Mall & Marina":"Al Hamra Village, RAK · ~5 min from your hotel",
+ "Bombay Bungalow, Al Hamra Mall":"Al Hamra Mall, RAK · ~5 min from your hotel",
  "UAQ Corniche cafés":"Umm Al Quwain town · on the way, ~50 min from Dubai",
  "Filli Café (on the way north)":"Umm Al Quwain · on the way, ~50 min from Dubai",
  "Bakerist, Ras Al Khaimah":"Ras Al Khaimah city · ~25 min from your hotel",
@@ -597,7 +597,7 @@ const locHTML = n => EATLOC[n] ? `<span class="loc">📍 ${esc(EATLOC[n])}</span
 /* ---------- PHOTOS FOR EATERIES (signature dish) & STAYS (area) ---------- */
 const FOODPIC = {
  "1484 by Puro, Jebel Jais":["Jebel Jais"], "Al Ashiyah Cafeteria, Sharjah":["Chapli kebab"], "Al Bait Al Baghdadi":["Masgouf"],
- "Al Fanar Restaurant & Café, Al Ain":["Kabsa"], "Al Fanar, Al Ain (lunch)":["Kabsa"], "Al Hamra Mall & Marina":["Ras Al Khaimah"],
+ "Al Fanar Restaurant & Café, Al Ain":["Kabsa"], "Al Fanar, Al Ain (lunch)":["Kabsa"], "Bombay Bungalow, Al Hamra Mall":["Chicken tikka"],
  "Al Majaz Waterfront":["Al Majaz Waterfront","Sharjah"], "Al Meshwar":["Meze","Lebanese cuisine"], "Al Rajwah Cafeteria, Sharjah":["Chaat"],
  "Al Seef waterfront":["Al Seef","Dubai Creek"], "Al Ustad Special Kebab":["Chelow kabab","Kebab"], "Arabian Tea House, Al Fahidi":["Luqaimat","Emirati cuisine"],
  "Aroos Damascus":["Shawarma"], "Bakerist, Ras Al Khaimah":["Croissant","Pastry"], "Café Arabia, Abu Dhabi":["Arabic coffee"],
@@ -797,7 +797,7 @@ document.getElementById("reset").onclick = () => { if (confirm("Clear all ticks 
 renderDay(false); renderPack();
 
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 12;
+const APPV = 13;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

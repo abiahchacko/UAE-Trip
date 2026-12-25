@@ -123,7 +123,8 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 .album .shr{flex:1;background:#fff;border:1px solid #C9D1DA;color:var(--acc);border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .grid .tile{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--card2);cursor:pointer}
-.grid .tile img{width:100%;height:100%;object-fit:cover;display:block}
+.grid .tile img,.grid .tile video{width:100%;height:100%;object-fit:cover;display:block}
+.grid .tile .play{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;border-radius:99px;padding:3px 7px}
 .grid .tile span{position:absolute;left:4px;bottom:4px;right:4px;font-size:10px;color:#fff;background:rgba(0,0,0,.5);border-radius:6px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grid .tile span:empty{display:none}
 .empty{font-size:12.5px;color:var(--mute);text-align:center;padding:14px;border:1.5px dashed var(--line);border-radius:12px}
@@ -138,7 +139,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v8</small>
+    <small>Family road trip · v9</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -610,8 +611,10 @@ async function shrink(file){
 async function addPhotos(day, place, files){
   const db = await openDB(); if (!db) { alert("This browser can't save photos. Try Safari or Chrome."); return; }
   for (const f of files){
-    const blob = await shrink(f);
-    await new Promise(res => { const tx = db.transaction("photos","readwrite"); tx.objectStore("photos").add({day, place, blob, ts: f.lastModified || Date.now(), name: f.name}); tx.oncomplete = res; tx.onerror = res; });
+    const isVid = (f.type||"").startsWith("video/") || /\.(mov|mp4|m4v)$/i.test(f.name||"");
+    if (isVid && f.size > 500*1024*1024 && !confirm(`${f.name} is ${(f.size/1048576|0)} MB. Long clips use a lot of phone storage. Save it anyway?`)) continue;
+    const blob = isVid ? f : await shrink(f);
+    await new Promise(res => { const tx = db.transaction("photos","readwrite"); tx.objectStore("photos").add({day, place, blob, ts: f.lastModified || Date.now(), name: f.name, video: isVid, type: f.type || (isVid ? "video/quicktime" : "image/jpeg")}); tx.oncomplete = res; tx.onerror = res; });
   }
 }
 async function delPhoto(id){
@@ -621,7 +624,8 @@ async function delPhoto(id){
 const slug = t => String(t||"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
 async function shareDay(d){
   const list = await dayPhotos(d.d); if (!list.length) { alert("No photos for this day yet."); return; }
-  const files = list.map((p,i) => new File([p.blob], `${d.d}_${String(i+1).padStart(2,"0")}_${slug(p.place)||"Trip"}.jpg`, {type:"image/jpeg"}));
+  const ext = p => p.video ? ((p.name||"").match(/\.(mov|mp4|m4v)$/i)?.[0] || (/mp4/.test(p.type)?".mp4":".mov")) : ".jpg";
+  const files = list.map((p,i) => new File([p.blob], `${d.d}_${String(i+1).padStart(2,"0")}_${slug(p.place)||"Trip"}${ext(p)}`, {type: p.type || "image/jpeg"}));
   if (navigator.canShare && navigator.canShare({files})) {
     try { await navigator.share({files, title:`UAE trip – ${d.w} ${d.n} ${d.m}`}); } catch(e) {}
   } else {
@@ -631,7 +635,7 @@ async function shareDay(d){
 function lightbox(p, onDel){
   const url = URL.createObjectURL(p.blob);
   const el = document.createElement("div"); el.className = "lb";
-  el.innerHTML = `<img src="${url}"><div class="cap">${esc(p.place||"")}</div><div class="bar"><button class="del">Delete</button><button class="cls">Close</button></div>`;
+  el.innerHTML = `${p.video ? `<video src="${url}" controls playsinline autoplay style="max-width:100%;max-height:76vh;border-radius:10px"></video>` : `<img src="${url}">`}<div class="cap">${esc(p.place||"")}</div><div class="bar"><button class="del">Delete</button><button class="cls">Close</button></div>`;
   const close = () => { URL.revokeObjectURL(url); el.remove(); };
   el.querySelector(".cls").onclick = close;
   el.querySelector(".del").onclick = async () => { if (confirm("Delete this photo?")) { await delPhoto(p.id); close(); onDel(); } };
@@ -650,13 +654,14 @@ async function renderAlbum(d){
   const list = await dayPhotos(d.d);
   if (DAYS[cur] !== d) return;
   box.innerHTML = `<h4>📸 Our photos · ${d.w} ${d.n} ${d.m}</h4>
-    <div class="sub2">${list.length} photo${list.length===1?"":"s"} · saved on this phone</div>
+    <div class="sub2">${list.filter(p=>!p.video).length} photos · ${list.filter(p=>p.video).length} clips · saved on this phone</div>
     <div class="ctl"><select id="albPlace"><option value="">Which place? (optional)</option>${groups.map(([g,arr])=>`<optgroup label="${esc(g)}">${arr.map(p=>`<option>${esc(p)}</option>`).join("")}</optgroup>`).join("")}<option>Other / family moments</option></select>
-      <button class="add" id="albAdd">＋ Add photos</button>
+      <button class="add" id="albAdd">＋ Add photos & clips</button>
       <button class="shr" id="albShare">Share day for video</button></div>
-    <input type="file" id="albFile" accept="image/*" multiple style="display:none">
-    ${list.length ? `<div class="grid">${list.map((p,i)=>`<div class="tile" data-i="${i}"><img data-i="${i}" alt=""><span>${esc(p.place||"")}</span></div>`).join("")}</div>`
-                  : `<div class="empty">No photos yet. Tap <b>Add photos</b> after each stop.</div>`}`;
+    <input type="file" id="albFile" accept="image/*,video/*" multiple style="display:none">
+    ${list.length ? `<div class="grid">${list.map((p,i)=>`<div class="tile" data-i="${i}">${p.video?`<video data-i="${i}" muted playsinline preload="metadata"></video><b class="play">▶</b>`:`<img data-i="${i}" alt="">`}<span>${esc(p.place||"")}</span></div>`).join("")}</div>`
+                  : `<div class="empty">No photos yet. Tap <b>Add photos & clips</b> after each stop. Short clips (5–20 s) work best.</div>`}`;
+  box.querySelectorAll(".tile video").forEach(v => { const p = list[+v.dataset.i]; v.src = URL.createObjectURL(p.blob) + "#t=0.1"; });
   box.querySelectorAll(".tile img").forEach(im => { const p = list[+im.dataset.i]; const u = URL.createObjectURL(p.blob); im.onload = () => URL.revokeObjectURL(u); im.src = u; });
   box.querySelectorAll(".tile").forEach(t => t.onclick = () => lightbox(list[+t.dataset.i], () => renderAlbum(d)));
   const inp = box.querySelector("#albFile");

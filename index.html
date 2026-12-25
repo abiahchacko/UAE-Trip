@@ -94,6 +94,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 .gname h3,.gname b{text-decoration:underline;text-decoration-color:#B8C2CC;text-underline-offset:3px}
 .eb{display:flex;flex-direction:column;gap:6px;flex:none}
 .gbtn{background:#fff;border:1px solid #C9D1DA;color:#34556E;font-weight:700;font-size:12px;padding:6px 10px;border-radius:10px;text-decoration:none;text-align:center}
+.eat .loc{display:block;font-size:12px;color:#34556E;font-weight:600;margin:2px 0 1px}
 .eat .dish.try{color:#6B5A3E}
 .eat .dish{display:block;color:#8A4B4B;font-weight:600;font-size:12.5px;margin:2px 0 3px}
 /* tabs */
@@ -143,7 +144,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v11</small>
+    <small>Family road trip · v12</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -544,6 +545,55 @@ function stopHTML(day, s){
     </div></div>`;
 }
 
+
+/* ---------- WHERE EACH EATERY IS (area · approx. distance) ---------- */
+const EATLOC = {
+ "Qasr Al Shaam (Al Jazeera Al Hamra)":"Al Jazeera Al Hamra, RAK · ~5 min from your hotel",
+ "Al Hamra Mall & Marina":"Al Hamra Village, RAK · ~5 min from your hotel",
+ "UAQ Corniche cafés":"Umm Al Quwain town · on the way, ~50 min from Dubai",
+ "Filli Café (on the way north)":"Umm Al Quwain · on the way, ~50 min from Dubai",
+ "Bakerist, Ras Al Khaimah":"Ras Al Khaimah city · ~25 min from your hotel",
+ "1484 by Puro, Jebel Jais":"Top of Jebel Jais, RAK · ~50 min from your hotel",
+ "Luluat Bahriy":"RAK old town (by the fish market) · ~25 min from your hotel",
+ "Thekryat":"RAK city · ~25 min from your hotel",
+ "Moti Mahal Delux":"RAK city · ~25 min from your hotel",
+ "Risers House, RAK":"RAK city · on the way to Jebel Jais",
+ "Jebel Jais viewing deck kiosks":"Top of Jebel Jais, RAK",
+ "Al Meshwar":"Fujairah city · ~35 min south of Al Aqah",
+ "Emirates Sea Restaurant":"Fujairah city · ~35 min south of Al Aqah",
+ "Turtle Beach Restaurant, Dibba":"Dibba, Fujairah · ~15 min north of Al Aqah",
+ "Masafi Friday Market (roadside)":"Masafi, Fujairah · on the way from RAK",
+ "Resort café, Al Aqah":"Al Aqah beach, Fujairah · at your resort",
+ "Hatta Wadi Hub":"Hatta (Dubai) · next to Hatta Dam",
+ "Hatta Wadi Hub cafés":"Hatta (Dubai) · next to Hatta Dam",
+ "Hatta Honey Bee Garden":"Hatta (Dubai) · ~10 min from Hatta Dam",
+ "Al Fanar Restaurant & Café, Al Ain":"Al Ain city (Abu Dhabi) · ~15 min from the Oasis",
+ "Al Fanar, Al Ain (lunch)":"Al Ain city (Abu Dhabi) · on the way to Liwa",
+ "Solidaire, Al Jimi Mall":"Al Jimi Mall, Al Ain · ~10 min from the Oasis",
+ "Tanjore, Danat Al Ain Resort":"Danat Al Ain Resort, Al Ain",
+ "Saddle Café, Al Ain":"Al Ain city · near the Oasis and Zoo",
+ "Liwa Festival food stalls":"Tal Moreeb, Liwa (Abu Dhabi) · at the festival",
+ "Liwa Festival kiosks":"Tal Moreeb, Liwa (Abu Dhabi) · at the festival",
+ "Mamsha Al Saadiyat":"Saadiyat Island, Abu Dhabi · ~5 min from the Louvre",
+ "Souk Qaryat Al Beri":"Bain Al Jessrain, Abu Dhabi · ~10 min from the Grand Mosque",
+ "Café Arabia, Abu Dhabi":"Al Mushrif, Abu Dhabi city · ~20 min from Saadiyat",
+ "Louvre Abu Dhabi café":"Inside the Louvre, Saadiyat Island",
+ "Gazebo, Sharjah":"Sharjah city · ~10 min from Al Majaz",
+ "Al Bait Al Baghdadi":"Sharjah city · ~10 min from Al Majaz",
+ "Aroos Damascus":"Sharjah city · ~10 min from Al Majaz",
+ "Al Majaz Waterfront":"Al Majaz, Sharjah · ~10 min from Al Noor Island",
+ "Al Rajwah Cafeteria, Sharjah":"Sharjah city",
+ "Al Ashiyah Cafeteria, Sharjah":"Sharjah city",
+ "Calicut Paragon, Karama":"Karama, Dubai · ~15 min from Al Garhoud",
+ "Al Ustad Special Kebab":"Bur Dubai · ~10 min from Al Fahidi",
+ "Arabian Tea House, Al Fahidi":"Al Fahidi, Bur Dubai · in the old quarter",
+ "XVA Café, Al Fahidi":"Al Fahidi, Bur Dubai · in the old quarter",
+ "Al Seef waterfront":"Al Seef, Bur Dubai · next to Al Fahidi",
+ "Global Village food stalls":"Global Village, Dubailand · ~30 min from Al Garhoud",
+ "Global Village dessert stalls":"Global Village, Dubailand · ~30 min from Al Garhoud"
+};
+const locHTML = n => EATLOC[n] ? `<span class="loc">📍 ${esc(EATLOC[n])}</span>` : "";
+
 /* ---------- PHOTOS FOR EATERIES (signature dish) & STAYS (area) ---------- */
 const FOODPIC = {
  "1484 by Puro, Jebel Jais":["Jebel Jais"], "Al Ashiyah Cafeteria, Sharjah":["Chapli kebab"], "Al Bait Al Baghdadi":["Masgouf"],
@@ -570,7 +620,7 @@ const wAttr = arr => arr ? `data-w='${JSON.stringify(arr).replace(/'/g,"&#39;")}
 function snackHTML(list){
   if (!list || !list.length) return "";
   return `<div class="eat snack"><h4>☕ Snacks & coffee</h4>` + list.map(f =>
-    `<div class="row"><div class="ph th" ${wAttr(FOODPIC[f.n])}>🍽️</div><div class="tx"><a class="gname" href="${gmaps(f.q)}" target="_blank" rel="noopener"><b>${esc(f.n)} ↗</b></a><span class="dish try">☕ Try: ${esc(f.dish)}</span>${esc(f.d)}</div><div class="eb"><a class="gbtn" href="${gmaps(f.q)}" target="_blank" rel="noopener">Google</a><a class="wzs" href="${waze(f.q)}" target="_blank" rel="noopener">Waze</a></div></div>`).join("") + `</div>`;
+    `<div class="row"><div class="ph th" ${wAttr(FOODPIC[f.n])}>🍽️</div><div class="tx"><a class="gname" href="${gmaps(f.q)}" target="_blank" rel="noopener"><b>${esc(f.n)} ↗</b></a>${locHTML(f.n)}<span class="dish try">☕ Try: ${esc(f.dish)}</span>${esc(f.d)}</div><div class="eb"><a class="gbtn" href="${gmaps(f.q)}" target="_blank" rel="noopener">Google</a><a class="wzs" href="${waze(f.q)}" target="_blank" rel="noopener">Waze</a></div></div>`).join("") + `</div>`;
 }
 
 
@@ -712,7 +762,7 @@ function renderDay(scroll){
   const d = DAYS[cur];
   renderChips();
   const eat = d.eat && d.eat.length ? `<div class="eat"><h4>🍽 Where to eat · top-rated picks</h4>` + d.eat.map(f =>
-    `<div class="row"><div class="ph th" ${wAttr(FOODPIC[f.n])}>🍽️</div><div class="tx"><a class="gname" href="${gmaps(f.q)}" target="_blank" rel="noopener"><b>${esc(f.n)} ↗${f.top?' <span class="top">★ Top rated</span>':''}</b></a>${f.dish?`<span class="dish">❤️ Most loved: ${esc(f.dish)}</span>`:''}${esc(f.d)}</div><div class="eb"><a class="gbtn" href="${gmaps(f.q)}" target="_blank" rel="noopener">Google</a><a class="wzs" href="${waze(f.q)}" target="_blank" rel="noopener">Waze</a></div></div>`).join("") + `</div>` : "";
+    `<div class="row"><div class="ph th" ${wAttr(FOODPIC[f.n])}>🍽️</div><div class="tx"><a class="gname" href="${gmaps(f.q)}" target="_blank" rel="noopener"><b>${esc(f.n)} ↗${f.top?' <span class="top">★ Top rated</span>':''}</b></a>${locHTML(f.n)}${f.dish?`<span class="dish">❤️ Most loved: ${esc(f.dish)}</span>`:''}${esc(f.d)}</div><div class="eb"><a class="gbtn" href="${gmaps(f.q)}" target="_blank" rel="noopener">Google</a><a class="wzs" href="${waze(f.q)}" target="_blank" rel="noopener">Waze</a></div></div>`).join("") + `</div>` : "";
   document.getElementById("day").innerHTML = `
     <div class="dayhead"><h2>${esc(d.title)}</h2><div class="sub"><span>📍 ${esc(d.area)}</span></div></div>
     <div class="stayline"><div class="ph th" ${wAttr(STAYPIC[d.stay.q])}>🛏️</div><div class="tx"><a class="gname" href="${gmaps(d.stay.q)}" target="_blank" rel="noopener"><b>${esc(d.stay.n)} ↗</b></a>${esc(d.stay.s)}</div><a class="wzs" href="${waze(d.stay.q)}" target="_blank" rel="noopener">Waze</a></div>
@@ -747,7 +797,7 @@ document.getElementById("reset").onclick = () => { if (confirm("Clear all ticks 
 renderDay(false); renderPack();
 
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 11;
+const APPV = 12;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

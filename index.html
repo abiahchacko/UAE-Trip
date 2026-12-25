@@ -139,7 +139,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v9</small>
+    <small>Family road trip · v10</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -704,6 +704,23 @@ document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => {
 });
 document.getElementById("reset").onclick = () => { if (confirm("Clear all ticks (trip and packing)?")) { S = {}; save(); renderDay(false); renderPack(); } };
 renderDay(false); renderPack();
+
+/* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
+const APPV = 10;
+(async () => {
+  if (!/^https?:/.test(location.protocol)) return;
+  try {
+    const r = await fetch(location.pathname + "?check=" + Date.now(), {cache:"no-store"});
+    const m = (await r.text()).match(/const APPV = (\d+);/);
+    if (m && +m[1] > APPV) {
+      const b = document.createElement("div");
+      b.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:60;background:#34556E;color:#fff;border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.2)";
+      b.textContent = "New version available. Tap to update";
+      b.onclick = () => location.replace(location.pathname + "?v=" + m[1]);
+      document.body.appendChild(b);
+    }
+  } catch(e) {}
+})();
 </script>
 </body>
 </html>

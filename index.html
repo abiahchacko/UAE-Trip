@@ -138,7 +138,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v7</small>
+    <small>Family road trip · v8</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -566,6 +566,20 @@ function snackHTML(list){
   return `<div class="eat snack"><h4>☕ Snacks & coffee</h4>` + list.map(f =>
     `<div class="row"><div class="ph th" ${wAttr(FOODPIC[f.n])}>🍽️</div><div class="tx"><a class="gname" href="${gmaps(f.q)}" target="_blank" rel="noopener"><b>${esc(f.n)} ↗</b></a><span class="dish try">☕ Try: ${esc(f.dish)}</span>${esc(f.d)}</div><div class="eb"><a class="gbtn" href="${gmaps(f.q)}" target="_blank" rel="noopener">Google</a><a class="wzs" href="${waze(f.q)}" target="_blank" rel="noopener">Waze</a></div></div>`).join("") + `</div>`;
 }
+
+
+const ROAD = {
+ "2026-12-24":["At home: packing"],
+ "2026-12-25":["Dubai → Umm Al Quwain","Umm Al Quwain → Al Hamra, RAK"],
+ "2026-12-26":["Al Hamra → Jebel Jais","Jebel Jais → Dhayah Fort","Dhayah Fort → Al Hamra"],
+ "2026-12-27":["Al Hamra → Masafi (mountain road)","Masafi → Al Badiyah","Al Badiyah → Al Aqah"],
+ "2026-12-28":["Al Aqah → Fujairah Fort","Fujairah → Hatta","Hatta → Al Ain","Al Ain → Jebel Hafeet"],
+ "2026-12-29":["Al Ain Oasis → Al Ain Zoo","Al Ain → Liwa (desert road)"],
+ "2026-12-30":["Liwa → Abu Dhabi","Saadiyat: museum → Louvre"],
+ "2026-12-31":["Abu Dhabi → Dubai (home)"],
+ "2027-01-01":["Dubai → Ajman","Ajman → Sharjah","Sharjah → Dubai (home)"],
+ "2027-01-02":["Home → Miracle Garden","Miracle Garden → home","Home → Al Fahidi","Al Fahidi → Global Village"]
+};
 /* ---------- PHOTO ALBUM (saved on this phone, in this browser) ---------- */
 let DB = null;
 function openDB(){
@@ -625,12 +639,19 @@ function lightbox(p, onDel){
 }
 async function renderAlbum(d){
   const box = document.getElementById("album"); if (!box) return;
-  const places = d.stops.filter(s => !s.mini || s.q).map(s => s.n.replace(/^(Lunch|Dinner): /,""));
+  const clean = t => t.replace(/^(Lunch|Dinner): /,"");
+  const groups = [
+    ["📍 Places", d.stops.map(s => clean(s.n))],
+    ["🍽 Eateries", (d.eat||[]).map(f => f.n)],
+    ["☕ Snacks & coffee", (SNACK[d.d]||[]).map(f => f.n)],
+    ["🚗 On the road", ROAD[d.d] || []],
+    ["🛏️ Stay", [d.stay.n]]
+  ].map(([g, arr]) => [g, [...new Set(arr)]]).filter(([g, arr]) => arr.length);
   const list = await dayPhotos(d.d);
   if (DAYS[cur] !== d) return;
   box.innerHTML = `<h4>📸 Our photos · ${d.w} ${d.n} ${d.m}</h4>
     <div class="sub2">${list.length} photo${list.length===1?"":"s"} · saved on this phone</div>
-    <div class="ctl"><select id="albPlace"><option value="">Which place? (optional)</option>${places.map(p=>`<option>${esc(p)}</option>`).join("")}</select>
+    <div class="ctl"><select id="albPlace"><option value="">Which place? (optional)</option>${groups.map(([g,arr])=>`<optgroup label="${esc(g)}">${arr.map(p=>`<option>${esc(p)}</option>`).join("")}</optgroup>`).join("")}<option>Other / family moments</option></select>
       <button class="add" id="albAdd">＋ Add photos</button>
       <button class="shr" id="albShare">Share day for video</button></div>
     <input type="file" id="albFile" accept="image/*" multiple style="display:none">

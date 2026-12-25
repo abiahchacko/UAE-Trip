@@ -134,12 +134,16 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 .lb .bar{display:flex;gap:10px}
 .lb button{border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer}
 .lb .del{background:#B3261E;color:#fff}.lb .cls{background:#fff;color:#111}
+.shots summary{list-style:none;cursor:pointer}.shots summary::-webkit-details-marker{display:none}
+.shots summary h4:after{content:" ▾";color:var(--mute)}
+.shots .row.shot{cursor:pointer}.shots .row.shot input{width:20px;height:20px;accent-color:var(--ok);flex:none}
+.shots .row.shot.on .tx{text-decoration:line-through;color:var(--mute)}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v10</small>
+    <small>Family road trip · v11</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -159,6 +163,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
   <section id="v-tips" class="sect hide">
     <h2>💡 Good to know</h2>
     <ul class="tips">
+      <li><b>Every day, for the video:</b> a start-of-day shot, a 5–10 s road clip, a wide shot (0.5×) at each place, one family photo at each stop, unposed kids moments, close-ups of food and details, sunset, and an end-of-day shot. Hold clips steady for 5–10 s, phone sideways.</li>
       <li><b>Time limits</b> (⏱) are the most time to spend at each stop to keep the day on track. If you run over, drop the last optional stop, not the drive.</li>
       <li><b>Waze</b> opens turn-by-turn navigation. Check the pin before you set off.</li>
       <li><b>31 Dec:</b> leave Abu Dhabi by about 11 AM. Traffic into Dubai builds through the afternoon.</li>
@@ -671,6 +676,38 @@ async function renderAlbum(d){
   box.querySelector("#albShare").onclick = () => shareDay(d);
 }
 
+/* ---------- SHOT LIST (what to capture for each day's video) ---------- */
+const SHOTS_EVERY = [
+  "Start of the day: everyone setting off (car, hotel door or breakfast)",
+  "A 5–10 s road clip through the windscreen, plus a road sign with the place name",
+  "A wide shot (0.5×) of every place when you arrive",
+  "One family photo at each stop with all six of you (use the 3-second timer or ask someone)",
+  "Unposed moments: the kids laughing, pointing, running",
+  "Close-ups: food, coffee cups, hands, textures, signs",
+  "Golden hour or sunset, if you're outside",
+  "End of the day: kids asleep in the car, or the night view from your room"
+];
+const SHOTS = {
+ "2026-12-24":["Packed car and bags lined up","Christmas Eve at home: tree, lights, kids"],
+ "2026-12-25":["Shopping bags going into the car (the trip begins!)","Coffee cups and karak at Umm Al Quwain, then a wide shot of the lagoon","Arriving at Madrid Royal Breeze: a clip walking into the room, then the balcony view","Jazirat Al Hamra: a wide shot down an empty lane at sunset","Close-up of the coral-stone walls","Kids walking through an old doorway (shoot from behind)","Family silhouette against the sunset","Christmas dinner table, from above"],
+ "2026-12-26":["Clip of the zig-zag road up Jebel Jais (from the passenger seat)","Wide panorama from the viewing deck","Kids in jackets, breath in the cold air","Jais Sledder ride, filmed from the side or as a POV clip","Lunch at 1484 with the valley behind","Climbing the steps at Dhayah Fort, then the view of the palm groves from the top","Beach sunset at Al Hamra, with the boys running in slow-mo"],
+ "2026-12-27":["Mountain road clip on the way to Masafi","Al Badiyah Mosque from the front with all four domes (be respectful, no filming of people praying)","Snoopy Island from the beach, wide","Boys in snorkel gear, a thumbs-up photo","Slow-mo waves on the beach","Nathania playing in the sand","Resort sunset"],
+ "2026-12-28":["Fujairah Fort, a wide shot with the mountains behind","Hatta Dam: wide shot of the turquoise water","Kayak POV clip with the boys paddling","Honey tasting close-up at the Honey Bee Garden","Jebel Hafeet: the hairpin road from the top","Family silhouette at sunset"],
+ "2026-12-29":["Looking up into the palm canopy at Al Ain Oasis","Close-up of the falaj water channel","Giraffe feeding at the zoo, with the kids' faces reacting","A dead-straight desert road to the horizon (clip)","Liwa festival: lights, crowds, food stalls","Desert motorsport in slow-mo"],
+ "2026-12-30":["Moreeb Dune sunrise: a 20 s steady clip or time-lapse","Footprints in the sand","Kids sliding or rolling down a dune (slow-mo)","Dinosaur skeleton with the kids standing in front for scale","Louvre dome: the 'rain of light' looking up","Louvre reflections on the water at sunset"],
+ "2026-12-31":["Grand Mosque: a centred, symmetrical shot of the main domes","Reflection pools and a chandelier close-up","Family photo in modest dress at the mosque","Last road clip heading home","New Year's: the service, if photos are allowed, or the midnight fireworks"],
+ "2027-01-01":["Footprints on Ajman beach","Butterflies close-up at Al Noor Island (try macro)","Al Noor Island lights at dusk","Lanes of the Heart of Sharjah","Al Majaz fountain show clip"],
+ "2027-01-02":["Miracle Garden: kids under a flower arch, the giant flower plane, the heart tunnel","Butterfly landing on a hand","Abra ride POV across the Creek, with the wind towers","Global Village: Ferris wheel at night, food stalls, a fireworks clip","Final family photo: 'The End'"]
+};
+function shotsHTML(d){
+  const list = SHOTS[d.d] || []; if (!list.length) return "";
+  const done = list.filter((_, i) => S["sh:"+d.d+":"+i]).length;
+  return `<details class="eat shots"><summary><h4>🎬 Shot list for today's video · ${done}/${list.length}</h4></summary>` +
+    list.map((t,i) => { const k = "sh:"+d.d+":"+i, on = !!S[k];
+      return `<label class="row shot ${on?'on':''}"><input type="checkbox" data-k="${k}" ${on?'checked':''}><div class="tx">${esc(t)}</div></label>`; }).join("") +
+    `<div class="row"><div class="tx" style="font-size:12px">Also every day: start, road clip, wide shots, family photo at each stop, close-ups, sunset, end of day. See the Tips tab.</div></div></details>`;
+}
+
 function renderDay(scroll){
   const d = DAYS[cur];
   renderChips();
@@ -680,11 +717,15 @@ function renderDay(scroll){
     <div class="dayhead"><h2>${esc(d.title)}</h2><div class="sub"><span>📍 ${esc(d.area)}</span></div></div>
     <div class="stayline"><div class="ph th" ${wAttr(STAYPIC[d.stay.q])}>🛏️</div><div class="tx"><a class="gname" href="${gmaps(d.stay.q)}" target="_blank" rel="noopener"><b>${esc(d.stay.n)} ↗</b></a>${esc(d.stay.s)}</div><a class="wzs" href="${waze(d.stay.q)}" target="_blank" rel="noopener">Waze</a></div>
     <div class="album" id="album"></div>
+    ${shotsHTML(d)}
     <div class="tl">${d.stops.map(s => stopHTML(d, s)).join("")}</div>${eat}${snackHTML(SNACK[d.d])}`;
   document.querySelectorAll("#day [data-k].btn, #day .ck").forEach(b => b.onclick = () => {
     const k = b.dataset.k; if (S[k]) delete S[k]; else S[k] = 1; save();
     const y = window.scrollY; renderDay(false); window.scrollTo(0, y);
   });
+  document.querySelectorAll("#day .shot input").forEach(cb => cb.onchange = () => { if (cb.checked) S[cb.dataset.k] = 1; else delete S[cb.dataset.k]; save();
+    const det = cb.closest("details"); const n = det.querySelectorAll("input:checked").length, t = det.querySelectorAll("input").length;
+    cb.closest("label").classList.toggle("on", cb.checked); det.querySelector("h4").textContent = `🎬 Shot list for today's video · ${n}/${t}`; });
   document.querySelectorAll("#day .btn.inf").forEach(b => b.onclick = () => b.closest(".card").classList.toggle("open"));
   loadPhotos(); progress(); renderAlbum(d);
   if (scroll) window.scrollTo({top:0, behavior:"smooth"});
@@ -706,7 +747,7 @@ document.getElementById("reset").onclick = () => { if (confirm("Clear all ticks 
 renderDay(false); renderPack();
 
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 10;
+const APPV = 11;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

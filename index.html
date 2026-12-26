@@ -169,13 +169,21 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 .trial{background:#FBF1E4;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:13.5px;line-height:1.45}
 .trial button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 13px;margin:9px 8px 0 0;background:var(--acc);color:#fff;min-height:40px}
 .trial button.g{background:#fff;color:var(--acc);border:1px solid #C9D1DA}
+.carbar{display:flex;gap:8px;margin-bottom:10px}
+.carbar button{flex:1;font:inherit;font-size:14px;font-weight:700;border:0;border-radius:12px;padding:11px 8px;min-height:44px;background:var(--acc);color:#fff;cursor:pointer}
+.carbar button.g{background:#fff;color:var(--acc);border:1px solid #C9D1DA}
+.carbar button.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.carmsg{background:var(--card);border-radius:12px;padding:10px 13px;margin-top:9px;font-size:13.5px;line-height:1.45;box-shadow:0 1px 4px rgba(31,41,51,.06)}
+.car{width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid var(--ok);box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:22px}
+.car.pl{border-color:var(--acc)}
+.car.e span{transform:scaleX(-1)}
 </style>
 <link rel="stylesheet" href="lib/leaflet.css">
 </head>
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v14</small>
+    <small>Family road trip · v15</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -189,7 +197,9 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
   <section id="v-map" class="sect hide">
     <h2>🧭 Route map</h2>
     <div class="mchips" id="mchips"></div>
+    <div class="carbar"><button id="carlive">🚗 Show our car</button><button id="carplay" class="g">▶ Play route</button></div>
     <div id="map"></div>
+    <div id="carmsg" class="carmsg hide" aria-live="polite"></div>
     <p class="note" style="margin:8px 0 0">Tap a day to zoom in, or tap a pin for details. Lines show the order of stops, not the exact roads.</p>
     <div id="trial"></div>
     <div id="mlist"></div>
@@ -925,7 +935,7 @@ function drawMap(fit){
 function bindMoves(root){ root.querySelectorAll("[data-mv]").forEach(x => x.onchange = () => { const id = x.dataset.mv, v = +x.value; if (v === byId[id].i) delete MOV[id]; else MOV[id] = v; saveMov(); if (mday >= 0 && MAP) MAP.closePopup(); renderMapUI(); drawMap(mday >= 0); }); }
 function renderMapUI(){
   document.getElementById("mchips").innerHTML = `<button class="mc ${mday<0?'on':''}" data-m="-1">Whole trip</button>` + DAYS.map((d,i) => `<button class="mc ${mday===i?'on':''}" data-m="${i}"><i style="background:${DC[i]}"></i>${d.n} ${d.m}</button>`).join("");
-  document.querySelectorAll("#mchips .mc").forEach(b => b.onclick = () => { mday = +b.dataset.m; const x = document.getElementById("mchips").scrollLeft; renderMapUI(); document.getElementById("mchips").scrollLeft = x; drawMap(true); });
+  document.querySelectorAll("#mchips .mc").forEach(b => b.onclick = () => { stopPlay(); if (WATCH === null) carMsg(); FOLLOW = false; mday = +b.dataset.m; const x = document.getElementById("mchips").scrollLeft; renderMapUI(); document.getElementById("mchips").scrollLeft = x; drawMap(true); });
   const mv = Object.keys(MOV).filter(id => byId[id]);
   document.getElementById("trial").innerHTML = mv.length ? `<div class="trial"><b>Trying ${mv.length} change${mv.length>1?'s':''}</b><br>${mv.map(id => `${esc(nm(id))}: ${dlab(byId[id].i)} → ${dlab(MOV[id])}`).join("<br>")}<br>The Trip tab still shows the original plan. Copy this and send it to Claude to update it.<br><button id="mcopy">Copy changes</button><button class="g" id="mreset">Undo all</button></div>` : "";
   if (mv.length) {
@@ -959,10 +969,77 @@ function openMap(){
   MAP.fitBounds(shp.getBounds()); 
   MAP.on("zoomend", () => { place(); shp.setStyle({fillOpacity: MAP.getZoom() > 10 ? .22 : .72}); if (!MAP._popup || !MAP._popup.isOpen()) drawMap(false); });
   drawMap(true); place();
+  MAP.on("dragstart", () => { FOLLOW = false; });
 }
 
+/* ---------- OUR CAR ----------
+ Live position comes from this phone's GPS. It stays on this phone: nothing is sent or shared. The trail is kept here for today only. */
+let WATCH = null, CAR = null, TRAIL = [], TLINE = null, ACC = null, FOLLOW = true, PLAY = 0, PCAR = null;
+const today = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`; };
+const carIcon = (east, pl) => L.divIcon({className:"", iconSize:[40,40], iconAnchor:[20,20], html:`<div class="car ${east?'e':''} ${pl?'pl':''}"><span>🚗</span></div>`});
+const carMsg = h => { const m = document.getElementById("carmsg"); m.innerHTML = h || ""; m.classList.toggle("hide", !h); };
+const saveTrail = () => { try { localStorage.setItem("uae-trail", JSON.stringify({d:today(), p:TRAIL})); } catch(e) {} };
+function onPos(p){
+  const at = [p.coords.latitude, p.coords.longitude], last = TRAIL[TRAIL.length-1];
+  if (p.coords.accuracy < 200 && (!last || km(last, at) > .1)) { TRAIL.push([+at[0].toFixed(5), +at[1].toFixed(5)]); if (TRAIL.length > 4000) TRAIL = TRAIL.filter((_,i) => i % 2 === 0); saveTrail(); }
+  const prev = CAR && CAR.getLatLng(), east = prev && Math.abs(at[1]-prev.lng) > .00005 ? at[1] > prev.lng : (CAR ? CAR.east : true);
+  if (!CAR) { CAR = L.marker(at, {icon:carIcon(east), zIndexOffset:2000, title:"Our car"}).addTo(MAP); MAP.setView(at, Math.max(MAP.getZoom(), 12), {animate:false}); }
+  else { CAR.setLatLng(at); if (east !== CAR.east) CAR.setIcon(carIcon(east)); if (FOLLOW) MAP.panTo(at); }
+  CAR.east = east;
+  if (!ACC) ACC = L.circle(at, {radius:p.coords.accuracy, color:"#3F7D5C", weight:1, fillOpacity:.1, interactive:false}).addTo(MAP); else ACC.setLatLng(at).setRadius(p.coords.accuracy);
+  if (!TLINE) TLINE = L.polyline(TRAIL, {color:"#3F7D5C", weight:6, opacity:.85, interactive:false}).addTo(MAP); else TLINE.setLatLngs(TRAIL);
+  const di = DAYS.findIndex(d => d.d === today()), kmh = p.coords.speed > 1 ? Math.round(p.coords.speed*3.6) : 0;
+  let next = "";
+  if (di >= 0) {
+    const id = dayStops(di).find(x => !S[DAYS[byId[x].i].d+":"+x]), t = id ? LOC[id] : STAYLOC[DAYS[di].d], q = id ? byId[id].s.q : DAYS[di].stay.q, k = km(at, t);
+    next = `<br>Next: <b>${esc(id ? nm(id) : t[3])}</b>, about ${k < 10 ? k.toFixed(1) : Math.round(k)} km in a straight line${q ? ` · <a href="${waze(q)}" target="_blank" rel="noopener">Waze</a>` : ""}`;
+  }
+  carMsg(`🟢 <b>Our car is live</b>${kmh ? ` · ${kmh} km/h` : ""}${FOLLOW ? "" : ' · <a href="#" id="carback">Back to car</a>'}${next}`);
+  const cb = document.getElementById("carback"); if (cb) cb.onclick = e => { e.preventDefault(); FOLLOW = true; MAP.setView(CAR.getLatLng(), Math.max(MAP.getZoom(), 12)); cb.remove(); };
+}
+function stopLive(msg){
+  if (WATCH !== null) navigator.geolocation.clearWatch(WATCH); WATCH = null;
+  [CAR, ACC, TLINE].forEach(x => x && x.remove()); CAR = ACC = TLINE = null;
+  const b = document.getElementById("carlive"); b.classList.remove("on"); b.textContent = "🚗 Show our car"; carMsg(msg);
+}
+document.getElementById("carlive").onclick = () => {
+  if (WATCH !== null) { stopLive(); drawMap(true); return; }
+  if (!MAP) { carMsg("The map needs an internet connection first."); return; }
+  if (!navigator.geolocation) { carMsg("This browser can't share its location."); return; }
+  stopPlay();
+  try { const t = JSON.parse(localStorage.getItem("uae-trail") || "null"); TRAIL = t && t.d === today() ? t.p : []; } catch(e) { TRAIL = []; }
+  FOLLOW = true; carMsg("Finding our car… Tap <b>Allow</b> if your phone asks for your location.");
+  const b = document.getElementById("carlive"); b.classList.add("on"); b.textContent = "⏹ Hide our car";
+  WATCH = navigator.geolocation.watchPosition(onPos, e => {
+    if (e.code === 1) stopLive("Location is blocked. On iPhone, open <b>Settings &gt; Privacy &amp; Security &gt; Location Services</b>, allow it for Safari Websites, then try again.");
+    else if (!CAR) carMsg("Still looking for a GPS signal. It works best with a clear view of the sky.");
+  }, {enableHighAccuracy:true, maximumAge:5000, timeout:30000});
+};
+function stopPlay(){ if (PLAY) cancelAnimationFrame(PLAY); PLAY = 0; if (PCAR) PCAR.remove(); PCAR = null; const b = document.getElementById("carplay"); b.textContent = "▶ Play route"; b.classList.remove("on"); }
+document.getElementById("carplay").onclick = () => {
+  if (PLAY) { stopPlay(); if (WATCH === null) carMsg(); return; }
+  if (!MAP) return;
+  if (WATCH !== null) stopLive();
+  const legs = [];
+  (mday < 0 ? DAYS.map((_,i) => i) : [mday]).forEach(i => { const P = [startOf(i), ...dayStops(i).map(id => [...LOC[id].slice(0,3), nm(id)]), STAYLOC[DAYS[i].d]]; for (let j = 1; j < P.length; j++) { const k = km(P[j-1], P[j]); if (k > .3) legs.push({a:P[j-1], b:P[j], k, i}); } });
+  if (!legs.length) { carMsg("No driving on this day."); return; }
+  drawMap(true);
+  const per = mday < 0 ? 30000 : 9000, W = legs.map(l => Math.sqrt(l.k) + 1.2), tot = W.reduce((a,b) => a+b, 0); let t0 = null, cur_ = -1;
+  const b = document.getElementById("carplay"); b.textContent = "⏹ Stop"; b.classList.add("on");
+  PCAR = L.marker([legs[0].a[0], legs[0].a[1]], {icon:carIcon(true, true), zIndexOffset:2000, interactive:false}).addTo(MAP);
+  const step = t => {
+    if (t0 === null) t0 = t;
+    let w = Math.min((t-t0)/per, 1)*tot, j = 0; while (j < legs.length-1 && w > W[j]) { w -= W[j]; j++; }
+    const l = legs[j], f = Math.min(w/W[j]*1.2, 1), u = f*f*(3-2*f);
+    if (j !== cur_) { cur_ = j; PCAR.setIcon(carIcon(l.b[1] >= l.a[1], true)); carMsg(`<b>${dlab(l.i)}</b> · ${esc(l.a[3])} → <b>${esc(l.b[3])}</b> (${esc(l.b[2])})`); }
+    PCAR.setLatLng([l.a[0]+(l.b[0]-l.a[0])*u, l.a[1]+(l.b[1]-l.a[1])*u]);
+    if (t-t0 < per) PLAY = requestAnimationFrame(step); else stopPlay();
+  };
+  PLAY = requestAnimationFrame(step);
+};
+
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 14;
+const APPV = 15;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

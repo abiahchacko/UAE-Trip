@@ -139,12 +139,43 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 .shots summary h4:after{content:" ▾";color:var(--mute)}
 .shots .row.shot{cursor:pointer}.shots .row.shot input{width:20px;height:20px;accent-color:var(--ok);flex:none}
 .shots .row.shot.on .tx{text-decoration:line-through;color:var(--mute)}
+
+/* map tab */
+#map{height:min(56vh,440px);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#DCE8EF;z-index:1}
+#v-map .mchips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+#v-map .mchips::-webkit-scrollbar{display:none}
+.mc{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:40px;font-family:inherit}
+.mc i{width:10px;height:10px;border-radius:50%}
+.mc.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.mk{border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);color:#fff;font:700 12px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.mk.st{border-radius:8px;font-size:13px}
+.mk.v{opacity:.75}
+.elab{background:none!important;border:0!important;box-shadow:none!important;color:#3A4652;font-weight:700;font-size:11px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;white-space:nowrap}
+.elab:before{display:none!important}
+.leaflet-popup-content{font-size:13.5px;line-height:1.45;margin:12px 14px}
+.leaflet-popup-content b.t{font-size:15px}
+.leaflet-popup-content select,.mv select{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:9px;padding:7px;background:#fff;color:var(--ink);max-width:100%}
+.pw{color:#8A4B12;background:#FBF1E4;border-radius:9px;padding:7px 9px;margin:7px 0;font-size:12.5px;line-height:1.4}
+.mcard{background:var(--card);border-radius:16px;padding:13px 14px;margin-top:12px;box-shadow:0 1px 4px rgba(31,41,51,.06)}
+.mcard h3{margin:0 0 3px;font-size:15.5px;display:flex;gap:8px;align-items:center}
+.mcard h3 i{flex:none;width:12px;height:12px;border-radius:4px}
+.mcard .sb{font-size:12.5px;color:var(--mute);margin-bottom:6px}
+.leg{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;align-items:flex-start}
+.leg .no{flex:none;width:23px;height:23px;border-radius:50%;color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.leg .no.st{border-radius:7px}
+.leg .tx{flex:1;min-width:0}.leg small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4}
+.leg .tx b{cursor:pointer}
+.mv{margin-top:6px;font-size:12.5px;color:var(--mute)}
+.trial{background:#FBF1E4;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:13.5px;line-height:1.45}
+.trial button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 13px;margin:9px 8px 0 0;background:var(--acc);color:#fff;min-height:40px}
+.trial button.g{background:#fff;color:var(--acc);border:1px solid #C9D1DA}
 </style>
+<link rel="stylesheet" href="lib/leaflet.css">
 </head>
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v13</small>
+    <small>Family road trip · v14</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -153,6 +184,15 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
   <section id="v-trip">
     <div class="chips" id="chips"></div>
     <div id="day"></div>
+  </section>
+
+  <section id="v-map" class="sect hide">
+    <h2>🧭 Route map</h2>
+    <div class="mchips" id="mchips"></div>
+    <div id="map"></div>
+    <p class="note" style="margin:8px 0 0">Tap a day to zoom in, or tap a pin for details. Lines show the order of stops, not the exact roads.</p>
+    <div id="trial"></div>
+    <div id="mlist"></div>
   </section>
 
   <section id="v-pack" class="sect hide">
@@ -180,10 +220,13 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 
 <nav class="tabbar">
   <button data-v="trip" class="on"><i>🗺️</i>Trip</button>
+  <button data-v="map"><i>🧭</i>Map</button>
   <button data-v="pack"><i>🎒</i>Packing</button>
   <button data-v="tips"><i>💡</i>Tips</button>
 </nav>
 
+<script src="lib/leaflet.js"></script>
+<script src="lib/emirates.js"></script>
 <script>
 /* ---------- DATA ----------
  Stop fields: id, n (name), t (time), lim (time limit), dr (drive), q (Waze search), w (Wikipedia titles to try for the photo),
@@ -790,14 +833,136 @@ function renderPack(){
 }
 document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => {
   document.querySelectorAll(".tabbar button").forEach(x => x.classList.toggle("on", x === b));
-  ["trip","pack","tips"].forEach(v => document.getElementById("v-"+v).classList.toggle("hide", v !== b.dataset.v));
+  ["trip","map","pack","tips"].forEach(v => document.getElementById("v-"+v).classList.toggle("hide", v !== b.dataset.v));
   window.scrollTo(0,0);
+  if (b.dataset.v === "map") openMap();
 });
 document.getElementById("reset").onclick = () => { if (confirm("Clear all ticks (trip and packing)?")) { S = {}; save(); renderDay(false); renderPack(); } };
 renderDay(false); renderPack();
 
+
+/* ---------- ROUTE MAP ----------
+ LOC: stop id -> [lat, lng, emirate]. STAYLOC: date -> [lat, lng, emirate, name]. Approximate pins for planning; Waze/Google buttons use names. */
+const HOME = [25.245,55.345,"Dubai","Home, Al Garhoud"], RB = [25.703,55.786,"Ras Al Khaimah","Madrid Royal Breeze"];
+const LOC = {
+ uaq:[25.590,55.567,"Umm Al Quwain"], hotel25:RB, jazirat:[25.708,55.797,"Ras Al Khaimah"], dinner25:[25.683,55.782,"Ras Al Khaimah"],
+ jais:[25.938,56.131,"Ras Al Khaimah"], puro:[25.944,56.143,"Ras Al Khaimah"], dhayah:[25.884,56.061,"Ras Al Khaimah"], hamra26:[25.697,55.779,"Ras Al Khaimah"],
+ badiyah:[25.439,56.354,"Fujairah"], snoopy:[25.492,56.364,"Fujairah"], fjfort:[25.139,56.337,"Fujairah"],
+ hatta:[24.783,56.115,"Dubai"], wadihub:[24.815,56.160,"Dubai"], hafeet:[24.057,55.778,"Abu Dhabi"],
+ oasis:[24.219,55.762,"Abu Dhabi"], zoo:[24.174,55.736,"Abu Dhabi"], liwafest:[22.980,53.790,"Abu Dhabi"], moreeb:[22.975,53.785,"Abu Dhabi"],
+ mamsha:[24.539,54.410,"Abu Dhabi"], nhm:[24.529,54.403,"Abu Dhabi"], louvre:[24.534,54.398,"Abu Dhabi"], mosque:[24.413,54.475,"Abu Dhabi"],
+ ajman:[25.413,55.434,"Ajman"], alnoor:[25.334,55.385,"Sharjah"], heartsh:[25.360,55.384,"Sharjah"], majaz:[25.327,55.387,"Sharjah"],
+ miracle:[25.060,55.245,"Dubai"], butterfly:[25.058,55.242,"Dubai"], fahidi:[25.264,55.300,"Dubai"], gv:[25.072,55.308,"Dubai"]
+};
+const STAYLOC = {
+ "2026-12-24":HOME, "2026-12-25":RB, "2026-12-26":RB, "2026-12-27":[25.500,56.358,"Fujairah","Al Aqah beach resort"],
+ "2026-12-28":[24.210,55.745,"Abu Dhabi","Al Ain hotel"], "2026-12-29":[23.130,53.770,"Abu Dhabi","Liwa hotel"],
+ "2026-12-30":[24.548,54.435,"Abu Dhabi","Saadiyat hotel"], "2026-12-31":HOME, "2027-01-01":HOME, "2027-01-02":HOME
+};
+const FIXED = {hotel25:1};
+const PNOTE = {
+ jais:"Book Viewing Deck tickets online first. You show the booking at the checkpoint.",
+ puro:"Reported closed in December, with no reopening date. Red Rock BBQ is next to the viewing deck: book ahead, closed Mondays.",
+ jazirat:"Closed Mondays.", alnoor:"Closed Saturdays.", oasis:"Listed as opening at 9 AM.", gv:"Opens at 4 PM.", fjfort:"Closes at 5 PM.",
+ mosque:"Closed to visitors around midday on Fridays."
+};
+const SHUT = {jazirat:[1], alnoor:[6]};
+const DC = ["#7A8590","#B4532A","#2F6DA8","#2E8068","#8A4FA0","#B98514","#C0446A","#4B5BA6","#5C7F2B","#1F8A99"];
+const EC = {"Abu Dhabi":"#E9D9B6","Dubai":"#BFD6E8","Sharjah":"#E7C7C0","Ajman":"#D9C3E3","Umm Al Quwain":"#F3DE9A","Ras Al Khaimah":"#C3DDBE","Fujairah":"#BFE0DC"};
+const ELAB = {"Abu Dhabi":[23.65,54.35],"Dubai":[24.93,55.33],"Sharjah":[25.13,55.78],"Ajman":[25.42,55.60],"Umm Al Quwain":[25.50,55.79],"Ras Al Khaimah":[25.70,56.03],"Fujairah":[25.33,56.22]};
+let MOV = {}; try { MOV = JSON.parse(localStorage.getItem("uae-map-moves") || "{}") || {}; } catch(e) {}
+const saveMov = () => { try { localStorage.setItem("uae-map-moves", JSON.stringify(MOV)); } catch(e) {} };
+let MAP = null, LAY = null, mday = -1;
+const byId = {}; DAYS.forEach((d,i) => d.stops.forEach(s => { if (LOC[s.id]) byId[s.id] = {s, i}; }));
+const dayOf = id => (id in MOV ? MOV[id] : byId[id].i);
+const dlab = i => `${DAYS[i].w} ${DAYS[i].n} ${DAYS[i].m}`;
+const km = (a,b) => { const r = Math.PI/180, x = (b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r), y = (b[0]-a[0])*r; return 6371*Math.hypot(x,y); };
+const startOf = i => i ? STAYLOC[DAYS[i-1].d] : HOME;
+function dayStops(i){ /* original order; a moved stop slots in where it adds the least distance */
+  const out = DAYS[i].stops.filter(s => LOC[s.id] && dayOf(s.id) === i).map(s => s.id), A = startOf(i), B = STAYLOC[DAYS[i].d];
+  Object.keys(MOV).filter(id => byId[id] && MOV[id] === i && byId[id].i !== i).forEach(id => {
+    let best = 1e9, at = 0;
+    for (let j = 0; j <= out.length; j++) { const p = j ? LOC[out[j-1]] : A, n = j < out.length ? LOC[out[j]] : B, c = km(p,LOC[id]) + km(LOC[id],n) - km(p,n); if (c < best) { best = c; at = j; } }
+    out.splice(at, 0, id);
+  });
+  return out;
+}
+const nm = id => byId[id].s.n.replace(/^(Lunch|Dinner|Check in|Coffee & snack stop): /, "");
+const warn = id => { const wd = new Date(DAYS[dayOf(id)].d + "T12:00:00").getDay(); return (SHUT[id]||[]).includes(wd) ? `Closed on the day you've picked (${DAYS[dayOf(id)].w}).` : (PNOTE[id] || ""); };
+const daySel = id => FIXED[id] ? "" : `<div class="mv">Try on: <select data-mv="${id}" aria-label="Try ${esc(nm(id))} on another day">${DAYS.map((d,i) => `<option value="${i}" ${dayOf(id)===i?'selected':''}>${dlab(i)}${byId[id].i===i?' (planned)':''}</option>`).join("")}</select></div>`;
+function icon(txt, col, st, size, done, off){ return L.divIcon({className:"", iconSize:[size,size], iconAnchor:[size/2-off[0], size/2-off[1]], popupAnchor:[off[0], off[1]-size/2], html:`<div class="mk ${st?'st':''} ${done?'v':''}" style="background:${col}">${txt}</div>`}); }
+function drawMap(fit){
+  if (!MAP) return; LAY.clearLayers();
+  const days = mday < 0 ? DAYS.map((_,i) => i) : [mday], all = mday < 0, pins = [], pts = [], stays = {};
+  days.forEach(i => {
+    const ids = dayStops(i), A = startOf(i), B = STAYLOC[DAYS[i].d], line = [A, ...ids.map(id => LOC[id]), B].map(p => [p[0],p[1]]);
+    L.polyline(line, {color:"#fff", weight:all?5:7, opacity:.8}).addTo(LAY);
+    L.polyline(line, {color:DC[i], weight:all?3:4, opacity:.95, dashArray:all?null:"1 8", lineCap:"round"}).addTo(LAY);
+    pts.push(...line);
+    ids.forEach((id,j) => { if (id !== "hotel25") pins.push({ll:LOC[id], t:all?"":(j+1), c:DC[i], sz:all?14:27, id, done:S[DAYS[byId[id].i].d+":"+id]}); });
+    (all ? [B] : [A,B]).forEach(p => { stays[p[3]] = stays[p[3]] || {ll:p, st:1, c:p===HOME?"#1F2933":"#4A5563", t:p===HOME?"🏠":"🛏️", sz:all?22:28, d:[]}; });
+  });
+  DAYS.forEach((d,i) => { const p = STAYLOC[d.d]; if (stays[p[3]]) stays[p[3]].d.push(i); });
+  pins.push(...Object.values(stays));
+  if (fit) MAP.fitBounds(L.latLngBounds(pts).pad(.12), {maxZoom:13, animate:false});
+  /* spread pins that would sit on top of each other at this zoom */
+  const P = pins.map(p => MAP.latLngToLayerPoint([p.ll[0],p.ll[1]])), Q = P.map((p,i) => ({x:p.x+i*.01, y:p.y-i*.013}));
+  for (let r = 0; r < 60; r++) for (let a = 0; a < Q.length; a++) for (let b = a+1; b < Q.length; b++) {
+    const need = (pins[a].sz+pins[b].sz)/2*(all?.8:1.02), dx = Q[b].x-Q[a].x, dy = Q[b].y-Q[a].y, l = Math.hypot(dx,dy)||.01;
+    if (l < need) { const m = (need-l)/2/l; Q[a].x -= dx*m; Q[a].y -= dy*m; Q[b].x += dx*m; Q[b].y += dy*m; }
+  }
+  pins.forEach((p,i) => {
+    const mk = L.marker([p.ll[0],p.ll[1]], {icon:icon(p.t, p.c, p.st, p.sz, p.done, [Q[i].x-P[i].x, Q[i].y-P[i].y]), zIndexOffset:p.st?500:0, title:p.st?p.ll[3]:nm(p.id)}).addTo(LAY);
+    mk.bindPopup(() => {
+      const el = document.createElement("div");
+      if (p.st) el.innerHTML = `<b class="t">${esc(p.ll[3])}</b><br>${esc(p.ll[2])}<br>Sleeping here: ${p.d.map(dlab).join(", ")}`;
+      else { const s = byId[p.id].s, i2 = dayOf(p.id); el.innerHTML = `<b class="t">${esc(nm(p.id))}</b><br>📍 ${esc(LOC[p.id][2])} · ${dlab(i2)}${i2===byId[p.id].i&&s.t?"<br>🕘 "+esc(s.t):""}${warn(p.id)?`<div class="pw">${esc(warn(p.id))}</div>`:""}${daySel(p.id)}${s.q?`<div style="margin-top:9px"><a href="${gmaps(s.q)}" target="_blank" rel="noopener">Google</a> &nbsp;·&nbsp; <a href="${waze(s.q)}" target="_blank" rel="noopener">Waze</a></div>`:""}`; bindMoves(el); }
+      return el;
+    }, {minWidth:200, maxWidth:250});
+    p.id && (byId[p.id].mk = mk);
+  });
+}
+function bindMoves(root){ root.querySelectorAll("[data-mv]").forEach(x => x.onchange = () => { const id = x.dataset.mv, v = +x.value; if (v === byId[id].i) delete MOV[id]; else MOV[id] = v; saveMov(); if (mday >= 0 && MAP) MAP.closePopup(); renderMapUI(); drawMap(mday >= 0); }); }
+function renderMapUI(){
+  document.getElementById("mchips").innerHTML = `<button class="mc ${mday<0?'on':''}" data-m="-1">Whole trip</button>` + DAYS.map((d,i) => `<button class="mc ${mday===i?'on':''}" data-m="${i}"><i style="background:${DC[i]}"></i>${d.n} ${d.m}</button>`).join("");
+  document.querySelectorAll("#mchips .mc").forEach(b => b.onclick = () => { mday = +b.dataset.m; const x = document.getElementById("mchips").scrollLeft; renderMapUI(); document.getElementById("mchips").scrollLeft = x; drawMap(true); });
+  const mv = Object.keys(MOV).filter(id => byId[id]);
+  document.getElementById("trial").innerHTML = mv.length ? `<div class="trial"><b>Trying ${mv.length} change${mv.length>1?'s':''}</b><br>${mv.map(id => `${esc(nm(id))}: ${dlab(byId[id].i)} → ${dlab(MOV[id])}`).join("<br>")}<br>The Trip tab still shows the original plan. Copy this and send it to Claude to update it.<br><button id="mcopy">Copy changes</button><button class="g" id="mreset">Undo all</button></div>` : "";
+  if (mv.length) {
+    document.getElementById("mreset").onclick = () => { MOV = {}; saveMov(); renderMapUI(); drawMap(mday >= 0); };
+    document.getElementById("mcopy").onclick = async e => { const t = "Please update our UAE trip app:\n" + mv.map(id => `- Move ${nm(id)} from ${dlab(byId[id].i)} to ${dlab(MOV[id])}`).join("\n"); try { await navigator.clipboard.writeText(t); e.target.textContent = "Copied"; } catch(_) { prompt("Copy this:", t); } };
+  }
+  const days = mday < 0 ? DAYS.map((_,i) => i) : [mday];
+  const route = days.map(i => {
+    const ids = dayStops(i).filter(id => id !== "hotel25"), A = startOf(i), B = STAYLOC[DAYS[i].d], em = [...new Set([A, ...ids.map(id => LOC[id]), B].map(p => p[2]))];
+    const row = (p,lab) => `<div class="leg"><span class="no st" style="background:#4A5563">${p===HOME?'🏠':'🛏️'}</span><div class="tx"><b style="cursor:default">${esc(p[3])}</b><small>${lab} · ${esc(p[2])}</small></div></div>`;
+    if (mday < 0) return `<div class="leg"><span class="no" style="background:${DC[i]}">${DAYS[i].n}</span><div class="tx"><b data-go="${i}">${A===B&&!ids.length?esc(A[3]):esc(A[3])+" → "+(A===B?(B===HOME?"back home":"back to the hotel"):esc(B[3]))}</b><small>${ids.length?ids.map(id => esc(nm(id))).join(" · "):"No sightseeing stops"}</small><small>${em.join(" → ")}</small></div></div>`;
+    return `<div class="mcard"><h3><i style="background:${DC[i]}"></i>${dlab(i)}</h3><div class="sb">${em.join(" → ")}</div>${row(A,"Start")}${ids.map((id,j) => { const s = byId[id].s; return `<div class="leg"><span class="no" style="background:${DC[i]}">${j+1}</span><div class="tx"><b data-pin="${id}">${esc(nm(id))}</b><small>${esc(LOC[id][2])}${id in MOV?" · moved here":(s.dr?" · 🚗 "+esc(s.dr):"")}</small>${warn(id)?`<div class="pw">${esc(warn(id))}</div>`:""}${daySel(id)}</div></div>`; }).join("")}${row(B,"Sleep")}</div>`;
+  }).join("");
+  const ems = Object.keys(EC).map(e => { const ids = Object.keys(byId).filter(id => LOC[id][2] === e && !FIXED[id]).sort((a,b) => dayOf(a)-dayOf(b)); return `<div class="mcard"><h3><i style="background:${EC[e]};border:1px solid #9AA4AE"></i>${e}</h3>${ids.map(id => `<div class="leg"><span class="no" style="background:${DC[dayOf(id)]}">${DAYS[dayOf(id)].n}</span><div class="tx"><b data-pin="${id}">${esc(nm(id))}</b>${warn(id)?`<div class="pw">${esc(warn(id))}</div>`:""}${daySel(id)}</div></div>`).join("")}</div>`; }).join("");
+  document.getElementById("mlist").innerHTML = mday < 0 ? `<div class="mcard"><h3>From where to where</h3><div class="sb">Tap a day to see its stops</div>${route}</div><h2 style="margin:22px 0 0">Places by emirate</h2><p class="note" style="margin:4px 0 0">The number is the date you visit. Change a day to see how the route would look.</p>${ems}` : route;
+  bindMoves(document.getElementById("mlist"));
+  document.querySelectorAll("#mlist [data-go]").forEach(b => b.onclick = () => { mday = +b.dataset.go; renderMapUI(); drawMap(true); document.getElementById("v-map").scrollIntoView(); });
+  document.querySelectorAll("#mlist [data-pin]").forEach(b => b.onclick = () => { const id = b.dataset.pin; if (!MAP) return; mday = dayOf(id); renderMapUI(); drawMap(true); document.getElementById("v-map").scrollIntoView(); byId[id].mk && byId[id].mk.openPopup(); });
+}
+function openMap(){
+  if (MAP) { MAP.invalidateSize(); drawMap(false); return; }
+  renderMapUI();
+  if (!window.L || !window.EMIRATES) { document.getElementById("map").innerHTML = '<p class="note" style="padding:16px">The map needs an internet connection. The route list below still works.</p>'; return; }
+  MAP = L.map("map", {zoomSnap:.25, minZoom:5.5, maxBounds:[[21,49.5],[27.8,58.5]]});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(MAP);
+  const shp = L.geoJSON(EMIRATES, {interactive:false, style:f => ({color:"#7D8894", weight:1, fillColor:EC[f.properties.n]||"#DDD", fillOpacity:.72})}).addTo(MAP);
+  const OFF = {"Ras Al Khaimah":[25.98,55.42],"Umm Al Quwain":[25.74,55.12],"Ajman":[25.52,55.08],"Fujairah":[24.97,56.42],"Sharjah":[25.02,55.80]}; /* labels move offshore when zoomed out */
+  const labs = Object.keys(ELAB).map(n => [n, L.tooltip({permanent:true, direction:"center", className:"elab", interactive:false}).setLatLng(ELAB[n]).setContent(n).addTo(MAP)]);
+  const place = () => labs.forEach(([n,t]) => t.setLatLng(MAP.getZoom() < 8.5 && OFF[n] ? OFF[n] : ELAB[n]));
+  LAY = L.layerGroup().addTo(MAP);
+  MAP.fitBounds(shp.getBounds()); 
+  MAP.on("zoomend", () => { place(); shp.setStyle({fillOpacity: MAP.getZoom() > 10 ? .22 : .72}); if (!MAP._popup || !MAP._popup.isOpen()) drawMap(false); });
+  drawMap(true); place();
+}
+
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 13;
+const APPV = 14;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

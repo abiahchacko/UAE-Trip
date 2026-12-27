@@ -183,7 +183,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v16</small>
+    <small>Family road trip · v17</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -288,7 +288,7 @@ const DAYS = [
    {n:"Bombay Bungalow, Al Hamra Mall", q:"Bombay Bungalow Al Hamra Mall Ras Al Khaimah", d:"North Indian food, close to the hotel."}
   ]},
 
- {d:"2026-12-27", w:"Sun", n:"27", m:"Dec", title:"Fujairah & Hatta → home", area:"RAK → Fujairah → Hatta → Dubai",
+ {d:"2026-12-27", w:"Sun", n:"27", m:"Dec", title:"Fujairah, Rafisah Dam & Wadi Shees → home", area:"RAK → Fujairah → Khor Fakkan (Sharjah) → Dubai",
   stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
   stops:[
    {id:"checkout27", mini:1, n:"Check out & leave Al Hamra", t:"9:30", tip:"Load the car the night before so the morning is easy."},
@@ -298,14 +298,15 @@ const DAYS = [
    {id:"fjfort", n:"Fujairah Fort", t:"11:30 – 12:00", lim:"30 m", dr:"35 min", q:"Fujairah Fort", w:["Fujairah Fort"], e:"🏰", tag:"Fujairah · Emirate 3 of 7",
     hl:"A restored stone fort on a rocky outcrop, with the old town and mountains around it.",
     h:"One of the oldest and largest forts in the UAE, several centuries old. It defended the coast and was damaged by British naval bombardment in 1925. It was carefully restored in the late 1990s."},
-   {id:"fjlunch", mini:1, n:"Lunch in Fujairah city", t:"12:10 – 13:15", lim:"1 h", q:"Fujairah Corniche", tip:"Al Meshwar or Emirates Sea Restaurant. See Where to eat below."},
-   {id:"hatta", n:"Hatta Dam", t:"14:15 – 15:30", lim:"1 h 15 m", dr:"1 h", q:"Hatta Dam", w:["Hatta Dam","Hatta"], e:"🚣", tag:"Hatta · Dubai's mountains",
-    hl:"Turquoise water ringed by mountains. Hire a kayak or a pedal boat.",
-    h:"Hatta is Dubai's mountain enclave, an old trading stop on the route to Oman. The village has stone watchtowers and a restored heritage village showing traditional mountain life.",
-    tip:"Optional. If everyone's tired, skip it and drive straight home from Fujairah (about 1 h 45 m)."},
-   {id:"honey", n:"Hatta Honey Bee Garden", t:"15:40 – 16:10", lim:"30 m", dr:"10 min", q:"Hatta Honey Bee Garden", w:["Honey"], e:"🐝", tag:"Optional · kids",
-    hl:"Honey tasting and a peek at the bee boxes. Quick and fun for the boys."},
-   {id:"home27", mini:1, n:"Drive home to Al Garhoud", t:"16:15 – 17:30", dr:"1 h 15 m", q:"Al Garhoud Dubai", tip:"Home before dark."}
+   {id:"rafisah", n:"Al Rafisah Dam · lunch & kayak", t:"12:45 – 14:30", lim:"1 h 45 m", dr:"35 min", q:"Al Rafisah Dam Khor Fakkan", w:["Al Rafisah Dam","Khor Fakkan"], e:"🛶", tag:"Sharjah (Khor Fakkan)",
+    hl:"A turquoise lake ringed by the Hajar mountains, with kayaks, pedal boats, a play area and a lake-view restaurant.",
+    h:"Built in the 1980s in the mountains above Khor Fakkan, the dam was turned into a family rest area by Sharjah, with a restaurant, ice-cream shop, mosque and hiking trail.",
+    tip:"Lunch at the lake-view restaurant. Kayaks are about Dh30 for a single. Under-2s can't go on the boats, so Nathania stays ashore with Pritha."},
+   {id:"shees", n:"Wadi Shees & Shees Park", t:"14:50 – 16:00", lim:"1 h 10 m", dr:"20 min", q:"Shees Park Khor Fakkan", w:["Wadi Shees","Khor Fakkan"], e:"⛰️", tag:"Sharjah (Khor Fakkan)",
+    hl:"A man-made waterfall and lake in a green mountain valley, with a viewing deck and a kids' play area.",
+    h:"Wadi Shees is an old mountain village on the route between Masafi and Khor Fakkan, known for its terraced farms and falaj water channels. Shees Park opened beside it, cut into the mountainside.",
+    tip:"Cars park outside and you walk in. Open daily until late evening."},
+   {id:"home27", mini:1, n:"Drive home via Khor Fakkan Road", t:"16:00 – 17:30", dr:"1 h 20 m", q:"Al Garhoud Dubai", tip:"Home before dark."}
   ], eat:[]},
  {d:"2026-12-28", w:"Mon", n:"28", m:"Dec", title:"Rest day at home", area:"Al Garhoud, Dubai",
   stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
@@ -441,9 +442,8 @@ const EAT = {
   {n:"Thekryat", q:"Thekryat Restaurant Ras Al Khaimah", top:1, dish:"Grilled meats & mezze platter", d:"Often rated one of RAK's best Arabic restaurants."},
   {n:"Moti Mahal Delux", q:"Moti Mahal Delux Ras Al Khaimah", dish:"Tandoori chicken & butter chicken", d:"Known for its tandoori specialities."}],
  "2026-12-27":[
-  {n:"Al Meshwar", q:"Al Meshwar Restaurant Fujairah", top:1, dish:"Lebanese mixed grill & mezze", d:"Fujairah's best-known Lebanese restaurant, in a castle-style building."},
-  {n:"Emirates Sea Restaurant", q:"Emirates Sea Restaurant Fujairah", top:1, dish:"Mix grill, lobster masala, biryani", d:"Family favourite with generous portions."},
-  {n:"Hatta Wadi Hub", q:"Hatta Wadi Hub", dish:"Café snack with a view", d:"If you stop at Hatta Dam."}],
+  {n:"Al Rafisah Dam restaurant", q:"Al Rafisah Dam restaurant Khor Fakkan", top:1, dish:"Lunch with a lake view", d:"Right at the dam, next to the kayaks and play area."},
+  {n:"Al Meshwar", q:"Al Meshwar Restaurant Fujairah", top:1, dish:"Lebanese mixed grill & mezze", d:"If you'd rather eat in Fujairah city before the dam."}],
  "2026-12-28":[],
  "2026-12-29":[
   {n:"Al Fanar, Al Ain (lunch)", q:"Al Fanar Restaurant Al Ain", top:1, dish:"Chicken machboos", d:"A hearty lunch before the long drive."},
@@ -473,9 +473,9 @@ const SNACK = {
   {n:"Risers House, RAK", q:"Risers House Ras Al Khaimah", dish:"Specialty coffee & breakfast bites", d:"A local favourite café in RAK city. Grab coffee on the way to Jebel Jais."},
   {n:"Jebel Jais viewing deck kiosks", q:"Jebel Jais Viewing Deck Park", dish:"Hot chocolate in the mountain chill", d:"Warm drinks for the boys at the top."}],
  "2026-12-27":[
-  {n:"Risers House, RAK", q:"Risers House Ras Al Khaimah", dish:"Coffee for the road", d:"Grab coffee before you leave RAK."},
   {n:"Masafi Friday Market (roadside)", q:"Masafi Friday Market", dish:"Fresh fruit, honey & local snacks", d:"On the mountain road."},
-  {n:"Hatta Honey Bee Garden", q:"Hatta Honey Bee Garden", dish:"Honey tasting (try the sidr honey)", d:"Optional stop near Hatta Dam."}],
+  {n:"Rafisah Dam ice-cream shop", q:"Al Rafisah Dam Khor Fakkan", dish:"Ice cream & coffee by the lake", d:"After kayaking."},
+  {n:"Shees Park café", q:"Shees Park Khor Fakkan", dish:"Karak & snacks with mountain views", d:"Before the drive home."}],
  "2026-12-28":[],
  "2026-12-29":[
   {n:"Saddle Café, Al Ain", q:"Saddle Cafe Al Ain", dish:"Coffee & breakfast", d:"A popular café stop before the zoo."},
@@ -582,6 +582,9 @@ function stopHTML(day, s){
 
 /* ---------- WHERE EACH EATERY IS (area · approx. distance) ---------- */
 const EATLOC = {
+ "Al Rafisah Dam restaurant":"Al Rafisah Dam, Khor Fakkan (Sharjah) · at the dam",
+ "Rafisah Dam ice-cream shop":"Al Rafisah Dam, Khor Fakkan (Sharjah)",
+ "Shees Park café":"Shees Park, Khor Fakkan (Sharjah)",
  "Qasr Al Shaam (Al Jazeera Al Hamra)":"Al Jazeera Al Hamra, RAK · ~5 min from your hotel",
  "Bombay Bungalow, Al Hamra Mall":"Al Hamra Mall, RAK · ~5 min from your hotel",
  "UAQ Corniche cafés":"Umm Al Quwain town · on the way, ~50 min from Dubai",
@@ -662,7 +665,7 @@ const ROAD = {
  "2026-12-24":["At home: packing"],
  "2026-12-25":["Dubai → Umm Al Quwain","Umm Al Quwain → Al Hamra, RAK"],
  "2026-12-26":["Al Hamra → Jebel Jais","Jebel Jais → Dhayah Fort","Dhayah Fort → Al Hamra"],
- "2026-12-27":["Al Hamra → Masafi (mountain road)","Masafi → Fujairah","Fujairah → Hatta","Hatta → Dubai (home)"],
+ "2026-12-27":["Al Hamra → Masafi (mountain road)","Masafi → Fujairah","Fujairah → Khor Fakkan","Rafisah Dam → Wadi Shees","Khor Fakkan Road → Dubai (home)"],
  "2026-12-28":["At home: rest day"],
  "2026-12-29":["Al Ain Oasis → Al Ain Zoo","Al Ain → Liwa (desert road)"],
  "2026-12-30":["Liwa → Abu Dhabi","Saadiyat: museum → Louvre"],
@@ -775,7 +778,7 @@ const SHOTS = {
  "2026-12-24":["Packed car and bags lined up","Christmas Eve at home: tree, lights, kids"],
  "2026-12-25":["Shopping bags going into the car (the trip begins!)","Coffee cups and karak at Umm Al Quwain, then a wide shot of the lagoon","Arriving at Madrid Royal Breeze: a clip walking into the room, then the balcony view","Jazirat Al Hamra: a wide shot down an empty lane at sunset","Close-up of the coral-stone walls","Kids walking through an old doorway (shoot from behind)","Family silhouette against the sunset","Christmas dinner table, from above"],
  "2026-12-26":["Clip of the zig-zag road up Jebel Jais (from the passenger seat)","Wide panorama from the viewing deck","Kids in jackets, breath in the cold air","Jais Sledder ride, filmed from the side or as a POV clip","Lunch at 1484 with the valley behind","Climbing the steps at Dhayah Fort, then the view of the palm groves from the top","Beach sunset at Al Hamra, with the boys running in slow-mo"],
- "2026-12-27":["Last look at Al Hamra: balcony view as you leave","Mountain road clip on the way to Masafi","Colourful fruit and pottery stalls at Masafi","Fujairah Fort, a wide shot with the mountains behind","Lunch table in Fujairah","Hatta Dam: turquoise water, wide","Kayak POV clip with the boys paddling","Honey tasting close-up","Kids asleep in the car on the way home"],
+ "2026-12-27":["Last look at Al Hamra as you leave","Mountain road clip on the way to Masafi","Colourful stalls at Masafi","Fujairah Fort, a wide shot","Rafisah Dam: wide shot of the lake and mountains","Kayak POV clip with the boys paddling","Shees Park waterfall","Valley view from the Shees viewing deck","Tunnels on Khor Fakkan Road (passenger only)","Kids asleep in the car"],
  "2026-12-28":["Laundry and repacking: a fun intermission clip for the video"],
  "2026-12-29":["Looking up into the palm canopy at Al Ain Oasis","Close-up of the falaj water channel","Giraffe feeding at the zoo, with the kids' faces reacting","A dead-straight desert road to the horizon (clip)","Liwa festival: lights, crowds, food stalls","Desert motorsport in slow-mo"],
  "2026-12-30":["Moreeb Dune sunrise: a 20 s steady clip or time-lapse","Footprints in the sand","Kids sliding or rolling down a dune (slow-mo)","Dinosaur skeleton with the kids standing in front for scale","Louvre dome: the 'rain of light' looking up","Louvre reflections on the water at sunset"],
@@ -839,7 +842,7 @@ const LOC = {
  uaq:[25.590,55.567,"Umm Al Quwain"], hotel25:RB, jazirat:[25.708,55.797,"Ras Al Khaimah"], dinner25:[25.683,55.782,"Ras Al Khaimah"],
  jais:[25.938,56.131,"Ras Al Khaimah"], puro:[25.944,56.143,"Ras Al Khaimah"], dhayah:[25.884,56.061,"Ras Al Khaimah"], hamra26:[25.697,55.779,"Ras Al Khaimah"],
  badiyah:[25.439,56.354,"Fujairah"], snoopy:[25.492,56.364,"Fujairah"], fjfort:[25.139,56.337,"Fujairah"],
- masafi:[25.316,56.163,"Fujairah"], fjlunch:[25.125,56.350,"Fujairah"], honey:[24.800,56.130,"Dubai"],
+ masafi:[25.316,56.163,"Fujairah"], rafisah:[25.340,56.280,"Sharjah"], shees:[25.296,56.243,"Sharjah"], fjlunch:[25.125,56.350,"Fujairah"], honey:[24.800,56.130,"Dubai"],
  hatta:[24.783,56.115,"Dubai"], wadihub:[24.815,56.160,"Dubai"], hafeet:[24.057,55.778,"Abu Dhabi"],
  oasis:[24.219,55.762,"Abu Dhabi"], zoo:[24.174,55.736,"Abu Dhabi"], liwafest:[22.980,53.790,"Abu Dhabi"], moreeb:[22.975,53.785,"Abu Dhabi"],
  mamsha:[24.539,54.410,"Abu Dhabi"], nhm:[24.529,54.403,"Abu Dhabi"], louvre:[24.534,54.398,"Abu Dhabi"], mosque:[24.413,54.475,"Abu Dhabi"],
@@ -1021,7 +1024,7 @@ document.getElementById("carplay").onclick = () => {
 };
 
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 16;
+const APPV = 17;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

@@ -183,7 +183,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v17</small>
+    <small>Family road trip · v18</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -288,25 +288,22 @@ const DAYS = [
    {n:"Bombay Bungalow, Al Hamra Mall", q:"Bombay Bungalow Al Hamra Mall Ras Al Khaimah", d:"North Indian food, close to the hotel."}
   ]},
 
- {d:"2026-12-27", w:"Sun", n:"27", m:"Dec", title:"Fujairah, Rafisah Dam & Wadi Shees → home", area:"RAK → Fujairah → Khor Fakkan (Sharjah) → Dubai",
+ {d:"2026-12-27", w:"Sun", n:"27", m:"Dec", title:"Wadi Shees & Rafisah Dam → home", area:"RAK → Masafi → Khor Fakkan (Sharjah) → Dubai",
   stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
   stops:[
-   {id:"checkout27", mini:1, n:"Check out & leave Al Hamra", t:"9:30", tip:"Load the car the night before so the morning is easy."},
-   {id:"masafi", n:"Masafi roadside market", t:"10:30 – 10:50", lim:"20 m", dr:"1 h", q:"Masafi Friday Market", w:["Masafi"], e:"🍯", tag:"On the way",
+   {id:"checkout27", mini:1, n:"Lunch in RAK, then leave", t:"13:30", tip:"Lunch done in Ras Al Khaimah."},
+   {id:"masafi", n:"Masafi roadside market", t:"14:30 – 14:40", lim:"10 m (optional)", dr:"1 h", q:"Masafi Friday Market", w:["Masafi"], e:"🍯", tag:"On the way",
     hl:"Roadside stalls with fruit, honey, pottery and plants on the mountain road. A quick leg-stretch.",
     h:"Masafi sits in the Hajar mountains between RAK and the east coast. It's known across the UAE for its spring water, and its roadside market is open every day despite the 'Friday Market' name."},
-   {id:"fjfort", n:"Fujairah Fort", t:"11:30 – 12:00", lim:"30 m", dr:"35 min", q:"Fujairah Fort", w:["Fujairah Fort"], e:"🏰", tag:"Fujairah · Emirate 3 of 7",
-    hl:"A restored stone fort on a rocky outcrop, with the old town and mountains around it.",
-    h:"One of the oldest and largest forts in the UAE, several centuries old. It defended the coast and was damaged by British naval bombardment in 1925. It was carefully restored in the late 1990s."},
-   {id:"rafisah", n:"Al Rafisah Dam · lunch & kayak", t:"12:45 – 14:30", lim:"1 h 45 m", dr:"35 min", q:"Al Rafisah Dam Khor Fakkan", w:["Al Rafisah Dam","Khor Fakkan"], e:"🛶", tag:"Sharjah (Khor Fakkan)",
-    hl:"A turquoise lake ringed by the Hajar mountains, with kayaks, pedal boats, a play area and a lake-view restaurant.",
-    h:"Built in the 1980s in the mountains above Khor Fakkan, the dam was turned into a family rest area by Sharjah, with a restaurant, ice-cream shop, mosque and hiking trail.",
-    tip:"Lunch at the lake-view restaurant. Kayaks are about Dh30 for a single. Under-2s can't go on the boats, so Nathania stays ashore with Pritha."},
-   {id:"shees", n:"Wadi Shees & Shees Park", t:"14:50 – 16:00", lim:"1 h 10 m", dr:"20 min", q:"Shees Park Khor Fakkan", w:["Wadi Shees","Khor Fakkan"], e:"⛰️", tag:"Sharjah (Khor Fakkan)",
+   {id:"shees", n:"Wadi Shees & Shees Park", t:"15:00 – 15:40", lim:"40 m", dr:"20 min", q:"Shees Park Khor Fakkan", w:["Wadi Shees","Khor Fakkan"], e:"⛰️", tag:"Sharjah (Khor Fakkan)",
     hl:"A man-made waterfall and lake in a green mountain valley, with a viewing deck and a kids' play area.",
     h:"Wadi Shees is an old mountain village on the route between Masafi and Khor Fakkan, known for its terraced farms and falaj water channels. Shees Park opened beside it, cut into the mountainside.",
     tip:"Cars park outside and you walk in. Open daily until late evening."},
-   {id:"home27", mini:1, n:"Drive home via Khor Fakkan Road", t:"16:00 – 17:30", dr:"1 h 20 m", q:"Al Garhoud Dubai", tip:"Home before dark."}
+   {id:"rafisah", n:"Al Rafisah Dam · kayak at sunset", t:"16:00 – 17:15", lim:"1 h 15 m", dr:"20 min", q:"Al Rafisah Dam Khor Fakkan", w:["Al Rafisah Dam","Khor Fakkan"], e:"🛶", tag:"Sharjah (Khor Fakkan)",
+    hl:"A turquoise lake ringed by the Hajar mountains, with kayaks, pedal boats, a play area and a lake-view restaurant.",
+    h:"Built in the 1980s in the mountains above Khor Fakkan, the dam was turned into a family rest area by Sharjah, with a restaurant, ice-cream shop, mosque and hiking trail.",
+    tip:"Ice cream at the lakeside shop. Sunset over the lake is around 5:40. Kayaks are about Dh30 for a single. Under-2s can't go on the boats, so Nathania stays ashore with Pritha."},
+   {id:"home27", mini:1, n:"Drive home via Khor Fakkan Road", t:"17:15 – 18:40", dr:"1 h 20 m", q:"Al Garhoud Dubai", tip:"Well-lit highway through the mountain tunnels."}
   ], eat:[]},
  {d:"2026-12-28", w:"Mon", n:"28", m:"Dec", title:"Rest day at home", area:"Al Garhoud, Dubai",
   stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
@@ -1024,7 +1021,7 @@ document.getElementById("carplay").onclick = () => {
 };
 
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 17;
+const APPV = 18;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

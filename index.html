@@ -183,7 +183,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v19</small>
+    <small>Family road trip · v20</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -313,58 +313,59 @@ const DAYS = [
    {id:"carcheck", mini:1, n:"Car check: fuel, tyres, Salik", t:"Afternoon", tip:"Full tank before the long Al Ain → Liwa drive."},
    {id:"early28", mini:1, n:"Early night", t:"Evening", tip:"Leave by 7:30 tomorrow for Al Ain."}
   ], eat:[]},
- {d:"2026-12-29", w:"Tue", n:"29", m:"Dec", title:"Al Ain day trip", area:"Al Ain (Abu Dhabi emirate) · Emirate 4 of 7",
+ {d:"2026-12-29", w:"Tue", n:"29", m:"Dec", title:"Al Ain day trip · zoo & mountain", area:"Al Ain (Abu Dhabi emirate) · Emirate 4 of 7",
   stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
   stops:[
    {id:"leave29", mini:1, n:"Leave Al Garhoud", t:"8:00", dr:"1 h 30 m to Al Ain"},
-   {id:"oasis", n:"Al Ain Oasis", t:"9:30 – 10:30", lim:"1 h", q:"Al Ain Oasis", w:["Al Ain Oasis"], e:"🌴", tag:"UNESCO World Heritage",
-    hl:"Shady paths through about 147,000 date palms, watered by ancient falaj channels.",
-    h:"Part of the Cultural Sites of Al Ain, a UNESCO World Heritage Site since 2011. Its falaj system brings water underground from the mountains and dates back about 3,000 years. Al Ain is Sheikh Zayed's hometown.",
-    tip:"Flat and pram-friendly."},
-   {id:"zoo", n:"Al Ain Zoo", t:"10:45 – 13:00", lim:"2 h 15 m", dr:"15 min", q:"Al Ain Zoo", w:["Al Ain Zoo"], e:"🦒", tag:"Kids' favourite",
-    hl:"Giraffe feeding, big cats, rhinos and an African safari area.",
+   {id:"zoo", n:"Al Ain Zoo · giraffe feeding", t:"9:30 – 12:30", lim:"3 h", q:"Al Ain Zoo", w:["Al Ain Zoo"], e:"🦒", tag:"🎈 Kids' fun",
+    hl:"Feed the giraffes, see big cats, rhinos and hippos, and ride the safari train. The boys' big morning.",
     h:"Founded in 1968 on Sheikh Zayed's initiative, it's one of the largest zoos in the region and is known for its breeding of Arabian wildlife.",
-    tip:"Use the shuttle or train to save little legs."},
-   {id:"lunch29", mini:1, n:"Lunch in Al Ain", t:"13:15 – 14:30", lim:"1 h 15 m", q:"Al Fanar Restaurant Al Ain", tip:"Al Fanar or Solidaire. See Where to eat below."},
-   {id:"rest29", mini:1, n:"Slow afternoon: mall, park or nap in the car", t:"14:30 – 16:15", tip:"Al Jimi Mall is air-conditioned and has a play area."},
-   {id:"hafeet", n:"Jebel Hafeet at sunset", t:"16:45 – 18:00", lim:"1 h 15 m", dr:"30 min", q:"Jebel Hafeet summit", w:["Jebel Hafeet"], e:"🌄", tag:"Al Ain",
-    hl:"Drive about 11 km of hairpin bends up to the summit car park for a huge sunset over Al Ain.",
+    tip:"Go first while it's cool. Buy giraffe-feeding tickets at the gate early, as slots sell out."},
+   {id:"lunch29", mini:1, n:"Lunch in Al Ain", t:"12:45 – 14:00", lim:"1 h 15 m", q:"Al Fanar Restaurant Al Ain", tip:"Al Fanar or Solidaire. See Where to eat below."},
+   {id:"oasis", n:"Al Ain Oasis", t:"14:15 – 15:00", lim:"45 m", dr:"15 min", q:"Al Ain Oasis", w:["Al Ain Oasis"], e:"🌴", tag:"UNESCO World Heritage",
+    hl:"Shady paths through about 147,000 date palms, watered by ancient falaj channels. The boys can follow the little water channels.",
+    h:"Part of the Cultural Sites of Al Ain, a UNESCO World Heritage Site since 2011. Its falaj system brings water underground from the mountains and dates back about 3,000 years. Al Ain is Sheikh Zayed's hometown.",
+    tip:"Flat and pram-friendly. Nap time for Nathania."},
+   {id:"mubazzarah", n:"Green Mubazzarah park & hot springs", t:"15:30 – 16:40", lim:"1 h 10 m", dr:"30 min", q:"Green Mubazzarah Al Ain", w:["Green Mubazzarah","Jebel Hafeet"], e:"🛝", tag:"🎈 Kids' fun",
+    hl:"Big green lawns, play areas and natural warm springs streams at the foot of Jebel Hafeet. Let the kids run and splash their feet.",
+    h:"The hot springs flow out of Jebel Hafeet, and the area was turned into a public park with chalets and picnic lawns."},
+   {id:"hafeet", n:"Jebel Hafeet at sunset", t:"16:50 – 18:00", lim:"1 h 10 m", dr:"20 min", q:"Jebel Hafeet summit", w:["Jebel Hafeet"], e:"🌄", tag:"Al Ain",
+    hl:"Drive the hairpin road up to the summit car park for a huge sunset over Al Ain.",
     h:"At about 1,240 m it's the second-highest mountain in the UAE, on the border with Oman. Around its base are Bronze Age 'beehive' tombs about 5,000 years old.",
     tip:"Sunset is around 5:40 PM."},
    {id:"home29", mini:1, n:"Dinner, then drive home", t:"18:30 – 21:00", dr:"1 h 45 m", q:"Al Garhoud Dubai", tip:"Dinner at Mercure Grand Jebel Hafeet or on the way."}
   ], eat:[]},
- {d:"2026-12-30", w:"Wed", n:"30", m:"Dec", title:"Liwa desert → night in Abu Dhabi", area:"Liwa (Abu Dhabi emirate)",
-  stay:{n:"Abu Dhabi hotel", s:"Abu Dhabi · 1 night (Saadiyat or Corniche)", q:"Saadiyat Island Abu Dhabi"},
+ {d:"2026-12-30", w:"Wed", n:"30", m:"Dec", title:"Abu Dhabi · SeaWorld & Yas Bay", area:"Yas Island, Abu Dhabi",
+  stay:{n:"Abu Dhabi hotel", s:"Yas Island or Saadiyat · 1 night", q:"Yas Island Abu Dhabi"},
   stops:[
-   {id:"leave30", mini:1, n:"Pack overnight bags, leave Al Garhoud", t:"8:00", dr:"About 3 h 45 m to Liwa", tip:"The longest drive of the trip. Stop at a petrol station rest area halfway."},
-   {id:"lunch30", mini:1, n:"Lunch in Liwa", t:"12:00 – 13:00", q:"Liwa Hotel", tip:"Liwa Hotel restaurant, or the festival food stalls once they open."},
-   {id:"moreeb", n:"Moreeb Dune", t:"13:30 – 15:00", lim:"1 h 30 m", dr:"20 min", q:"Moreeb Dune Liwa", w:["Moreeb Dune","Liwa Oasis"], e:"🏜️", tag:"Liwa",
-    hl:"One of the tallest sand dunes in the world, about 300 m high, at the edge of the Empty Quarter.",
-    h:"Its steep 50-degree slope hosts famous hill-climb races during the Liwa festival. Tal Moreeb means 'scary mountain'. Liwa is the ancestral home of the Bani Yas tribe, whose rulers moved to Abu Dhabi island in the 1790s.",
-    tip:"Use the carrier, not the pram, on sand. Ask locally about a short guided buggy ride."},
-   {id:"liwafest", n:"Liwa International Festival", t:"15:30 – 18:00", lim:"2 h 30 m", q:"Tal Moreeb Liwa", w:["Liwa Oasis"], e:"🎪", tag:"Festival · Tal Moreeb",
-    hl:"Desert motorsport, heritage village, camel and falcon displays, food stalls and shows under the dunes. Sunset over the dunes around 5:40.",
-    h:"The festival runs every winter at Tal Moreeb, from mid-December into early January.",
-    tip:"Liwa Village opens in the late afternoon. Wrap up warm as the sun goes down."},
-   {id:"drive30", mini:1, n:"Drive to Abu Dhabi & check in", t:"18:00 – 20:30", dr:"2 h 30 m", q:"Saadiyat Island Abu Dhabi", tip:"Dinner on the way or at the hotel. Early night."}
+   {id:"leave30", mini:1, n:"Pack overnight bags, leave Al Garhoud", t:"8:00", dr:"1 h 20 m to Yas Island"},
+   {id:"seaworld", n:"SeaWorld Yas Island", t:"9:30 – 15:00", lim:"5 h 30 m", q:"SeaWorld Yas Island Abu Dhabi", w:["SeaWorld Yas Island, Abu Dhabi","Yas Island"], e:"🐬", tag:"🎈 Kids' fun",
+    hl:"A huge indoor marine park: sharks, rays, penguins and an Arctic zone, live shows, and gentle rides and play areas for small children.",
+    h:"Opened in 2023 on Yas Island. It was the first SeaWorld outside the US and the first without orcas. Its centrepiece is one of the world's largest aquariums.",
+    tip:"Fully indoor, pram-friendly, and fine for Nathania. Book tickets online beforehand. Lunch inside the park."},
+   {id:"checkin30", mini:1, n:"Check in, pool time & rest", t:"15:30 – 17:30", q:"Yas Island Abu Dhabi", tip:"Let everyone recharge before the evening."},
+   {id:"yasbay", n:"Yas Bay Waterfront", t:"18:00 – 20:30", lim:"2 h 30 m", dr:"10 min", q:"Yas Bay Waterfront Abu Dhabi", w:["Yas Island"], e:"🌃", tag:"🎈 Evening fun",
+    hl:"A lively waterfront promenade with fountains, open space for the kids to run, and plenty of family restaurants.",
+    h:"Yas Bay is part of Yas Island, Abu Dhabi's leisure island, home to the Yas Marina F1 circuit and its theme parks."},
+   {id:"sleep30", mini:1, n:"Back to the hotel", t:"20:45", tip:"Early night: Grand Mosque at 9 tomorrow."}
   ], eat:[]},
- {d:"2026-12-31", w:"Thu", n:"31", m:"Dec", title:"Abu Dhabi → home for New Year", area:"Abu Dhabi → Dubai",
+ {d:"2026-12-31", w:"Thu", n:"31", m:"Dec", title:"Grand Mosque & dinosaurs → home for New Year", area:"Abu Dhabi → Dubai",
   stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
   stops:[
-   {id:"mosque", n:"Sheikh Zayed Grand Mosque", t:"9:00 – 10:15", lim:"1 h 15 m", dr:"20 min", q:"Sheikh Zayed Grand Mosque", w:["Sheikh Zayed Grand Mosque"], e:"🕌", tag:"Abu Dhabi icon",
+   {id:"mosque", n:"Sheikh Zayed Grand Mosque", t:"9:00 – 10:15", lim:"1 h 15 m", dr:"25 min", q:"Sheikh Zayed Grand Mosque", w:["Sheikh Zayed Grand Mosque"], e:"🕌", tag:"Abu Dhabi icon",
     hl:"82 white marble domes, one of the world's largest hand-knotted carpets, and huge crystal chandeliers.",
     h:"Completed in 2007 and envisioned by Sheikh Zayed, the UAE's founding president, who is buried on its grounds. It can hold more than 40,000 worshippers.",
     tip:"Go at opening. Long sleeves and trousers for everyone, and headscarves for the ladies."},
-   {id:"nhm", n:"Natural History Museum Abu Dhabi", t:"10:45 – 12:15", lim:"1 h 30 m", dr:"25 min", q:"Natural History Museum Abu Dhabi", w:["Natural History Museum Abu Dhabi"], e:"🦖", tag:"Boys' highlight",
-    hl:"Dinosaur skeletons, including a famous T. rex, plus meteorites and the story of life on Earth.",
+   {id:"nhm", n:"Natural History Museum Abu Dhabi", t:"10:45 – 12:30", lim:"1 h 45 m", dr:"25 min", q:"Natural History Museum Abu Dhabi", w:["Natural History Museum Abu Dhabi"], e:"🦖", tag:"🎈 Kids' fun",
+    hl:"Giant dinosaur skeletons, including a famous T. rex, real meteorites and hands-on exhibits about life on Earth.",
     h:"Opened in late 2025 in Saadiyat Cultural District. It's one of the largest natural history museums in the region."},
-   {id:"mamsha", n:"Lunch: Mamsha Al Saadiyat", t:"12:20 – 13:15", lim:"55 m", q:"Mamsha Al Saadiyat", w:["Saadiyat Island"], e:"🍽️", tag:"Food",
-    hl:"Beachfront restaurants a short walk from the museums."},
-   {id:"louvre", n:"Louvre Abu Dhabi", t:"13:20 – 14:30", lim:"1 h 10 m", dr:"5 min", q:"Louvre Abu Dhabi", w:["Louvre Abu Dhabi"], e:"🏛️", tag:"Art & architecture",
-    hl:"The 'rain of light' under the giant lace-like dome.",
+   {id:"mamsha", n:"Lunch: Mamsha Al Saadiyat", t:"12:40 – 13:40", lim:"1 h", q:"Mamsha Al Saadiyat", w:["Saadiyat Island"], e:"🍽️", tag:"Food",
+    hl:"Beachfront restaurants a short walk from the museums. The kids can play on the sand after lunch."},
+   {id:"louvre", n:"Louvre Abu Dhabi · Children's Museum", t:"13:45 – 14:45", lim:"1 h", dr:"5 min", q:"Louvre Abu Dhabi", w:["Louvre Abu Dhabi"], e:"🏛️", tag:"🎈 Kids' fun",
+    hl:"The 'rain of light' under the giant dome, plus the Louvre's interactive Children's Museum.",
     h:"Opened in 2017 and designed by architect Jean Nouvel. It's the first museum outside France to carry the Louvre name, and its dome is made of nearly 8,000 metal stars.",
-    tip:"Pram-friendly. Keep it short today."},
-   {id:"drive31", mini:1, n:"Drive home to Dubai", t:"14:45 – 16:15", dr:"1 h 30 m", q:"Al Garhoud Dubai", tip:"Leave by 3 PM. Traffic into Dubai builds through the evening."},
+    tip:"Pram-friendly. Check the Children's Museum's current exhibition and age range at the desk."},
+   {id:"drive31", mini:1, n:"Drive home to Dubai", t:"15:00 – 16:30", dr:"1 h 30 m", q:"Al Garhoud Dubai", tip:"Leave by 3 PM. Traffic into Dubai builds through the evening."},
    {id:"nyservice", mini:1, n:"New Year's service", t:"Evening", tip:"Rest before you go. It's a late night."}
   ], eat:[]},
  {d:"2027-01-01", w:"Fri", n:"1", m:"Jan", title:"Easy day · Ajman & Sharjah", area:"Ajman · Sharjah · Emirate 6 of 7",
@@ -444,8 +445,8 @@ const EAT = {
   {n:"Solidaire, Al Jimi Mall", q:"Solidaire Restaurant Al Jimi Mall Al Ain", top:1, dish:"Butter chicken, Hyderabadi biryani & gulab jamun", d:"Top-rated Indian restaurant in Al Ain."},
   {n:"Mercure Grand Jebel Hafeet", q:"Mercure Grand Jebel Hafeet", dish:"Dinner with a mountain view", d:"Hotel restaurant near the summit, after sunset."}],
  "2026-12-30":[
-  {n:"Liwa Hotel restaurant", q:"Liwa Hotel", dish:"Lunch after the long drive", d:"In Mezaira'a, the main Liwa town."},
-  {n:"Liwa Festival food stalls", q:"Tal Moreeb Liwa", top:1, dish:"Luqaimat (sweet date-syrup dumplings) & karak chai", d:"Emirati street food, food trucks, coffee and dessert kiosks."}],
+  {n:"SeaWorld restaurants", q:"SeaWorld Yas Island Abu Dhabi", dish:"Family lunch inside the park", d:"Several restaurants inside, some with aquarium views."},
+  {n:"Yas Bay Waterfront restaurants", q:"Yas Bay Waterfront Abu Dhabi", top:1, dish:"Dinner by the water", d:"Lots of family-friendly choices along the promenade."}],
  "2027-01-01":[
   {n:"Gazebo, Sharjah", q:"Gazebo Restaurant Sharjah", top:1, dish:"Mutton dum biryani", d:"One of Sharjah's best-known Mughlai restaurants."},
   {n:"Al Bait Al Baghdadi", q:"Al Bait Al Baghdadi Sharjah", top:1, dish:"Masgouf (wood-fired Iraqi fish)", d:"Generous portions."},
@@ -476,9 +477,10 @@ const SNACK = {
   {n:"Shees Park café", q:"Shees Park Khor Fakkan", dish:"Karak & snacks with mountain views", d:"Before the drive home."}],
  "2026-12-28":[],
  "2026-12-29":[
-  {n:"Saddle Café, Al Ain", q:"Saddle Cafe Al Ain", dish:"Coffee & breakfast", d:"A popular café stop before the Oasis."}],
+  {n:"Saddle Café, Al Ain", q:"Saddle Cafe Al Ain", dish:"Coffee & breakfast", d:"A popular café stop."},
+  {n:"Al Ain Zoo kiosks", q:"Al Ain Zoo", dish:"Ice cream & juice for the kids", d:"Inside the zoo."}],
  "2026-12-30":[
-  {n:"Liwa Festival kiosks", q:"Tal Moreeb Liwa", dish:"Luqaimat, karak chai & Arabic coffee with dates", d:"Coffee and dessert kiosks across the festival grounds."}],
+  {n:"Yas Bay ice-cream & dessert spots", q:"Yas Bay Waterfront Abu Dhabi", dish:"Ice cream by the fountains", d:"After dinner."}],
  "2027-01-01":[
   {n:"Al Rajwah Cafeteria, Sharjah", q:"Al Rajwah Cafeteria Sharjah", dish:"Bombay sandwiches & chaat", d:"Famous for Indian street food."},
   {n:"Al Ashiyah Cafeteria, Sharjah", q:"Al Ashiyah Cafeteria Sharjah", dish:"Chapli kebab", d:"Hearty Pakistani snacks at very fair prices."}],
@@ -581,6 +583,12 @@ function stopHTML(day, s){
 
 /* ---------- WHERE EACH EATERY IS (area · approx. distance) ---------- */
 const EATLOC = {
+ "SeaWorld restaurants":"Inside SeaWorld, Yas Island",
+ "Yas Bay Waterfront restaurants":"Yas Bay, Yas Island · ~10 min from SeaWorld",
+ "Yas Bay ice-cream & dessert spots":"Yas Bay, Yas Island",
+ "Al Ain Zoo kiosks":"Inside Al Ain Zoo",
+ "Liwa Hotel restaurant":"Mezaira'a, Liwa · ~20 min from Moreeb Dune",
+ "Mercure Grand Jebel Hafeet":"Near the top of Jebel Hafeet, Al Ain",
  "Liwa Hotel restaurant":"Mezaira'a, Liwa · ~20 min from Moreeb Dune",
  "Mercure Grand Jebel Hafeet":"Near the top of Jebel Hafeet, Al Ain",
  "Al Rafisah Dam restaurant":"Al Rafisah Dam, Khor Fakkan (Sharjah) · at the dam",
@@ -668,8 +676,8 @@ const ROAD = {
  "2026-12-26":["Al Hamra → Jebel Jais","Jebel Jais → Dhayah Fort","Dhayah Fort → Al Hamra"],
  "2026-12-27":["Al Hamra → Masafi (mountain road)","Masafi → Fujairah","Fujairah → Khor Fakkan","Rafisah Dam → Wadi Shees","Khor Fakkan Road → Dubai (home)"],
  "2026-12-28":["At home: rest day"],
- "2026-12-29":["Dubai → Al Ain","Al Ain Oasis → Al Ain Zoo","Al Ain → Jebel Hafeet","Al Ain → Dubai (home)"],
- "2026-12-30":["Dubai → Liwa (desert road)","Moreeb Dune → festival","Liwa → Abu Dhabi"],
+ "2026-12-29":["Dubai → Al Ain","Al Ain Zoo → Oasis","Oasis → Green Mubazzarah","Mubazzarah → Jebel Hafeet","Al Ain → Dubai (home)"],
+ "2026-12-30":["Dubai → Yas Island","Hotel → Yas Bay"],
  "2026-12-31":["Hotel → Grand Mosque","Grand Mosque → Saadiyat","Abu Dhabi → Dubai (home)"],
  "2027-01-01":["Dubai → Ajman","Ajman → Sharjah","Sharjah → Dubai (home)"],
  "2027-01-02":["Home → Miracle Garden","Miracle Garden → home","Home → Al Fahidi","Al Fahidi → Global Village"]
@@ -781,8 +789,8 @@ const SHOTS = {
  "2026-12-26":["Clip of the zig-zag road up Jebel Jais (from the passenger seat)","Wide panorama from the viewing deck","Kids in jackets, breath in the cold air","Jais Sledder ride, filmed from the side or as a POV clip","Lunch at 1484 with the valley behind","Climbing the steps at Dhayah Fort, then the view of the palm groves from the top","Beach sunset at Al Hamra, with the boys running in slow-mo"],
  "2026-12-27":["Last look at Al Hamra as you leave","Mountain road clip on the way to Masafi","Colourful stalls at Masafi","Fujairah Fort, a wide shot","Rafisah Dam: wide shot of the lake and mountains","Kayak POV clip with the boys paddling","Shees Park waterfall","Valley view from the Shees viewing deck","Tunnels on Khor Fakkan Road (passenger only)","Kids asleep in the car"],
  "2026-12-28":["Laundry and repacking: a fun intermission clip for the video"],
- "2026-12-29":["Looking up into the palm canopy at Al Ain Oasis","Close-up of the falaj water channel","Giraffe feeding at the zoo, with the kids reacting","Jebel Hafeet: the hairpin road from the top","Family silhouette at sunset","City lights of Al Ain after dark"],
- "2026-12-30":["A dead-straight desert road to the horizon (clip)","First sight of the giant red dunes","Moreeb Dune with the family small in the frame for scale","Footprints and kids rolling down the sand (slow-mo)","Festival: lights, crowds, food stalls","Sunset over the dunes"],
+ "2026-12-29":["Giraffe feeding at the zoo, with the kids reacting","Safari train ride clip","Looking up into the palm canopy at Al Ain Oasis","Kids splashing their feet at Green Mubazzarah","Jebel Hafeet: the hairpin road from the top","Family silhouette at sunset"],
+ "2026-12-30":["Kids faces lit blue in front of the giant aquarium","Penguins and the Arctic zone","A show moment (slow-mo splash)","Pool time at the hotel","Yas Bay fountains and lights at night","Ice cream by the water"],
  "2026-12-31":["Grand Mosque: a centred, symmetrical shot of the main domes","Reflection pools and a chandelier close-up","Family photo in modest dress at the mosque","Dinosaur skeleton with the kids in front for scale","Louvre dome: the rain of light looking up","Last road clip heading home","New Year: the service, if photos are allowed, or the midnight fireworks"],
  "2027-01-01":["Footprints on Ajman beach","Butterflies close-up at Al Noor Island (try macro)","Al Noor Island lights at dusk","Lanes of the Heart of Sharjah","Al Majaz fountain show clip"],
  "2027-01-02":["Miracle Garden: kids under a flower arch, the giant flower plane, the heart tunnel","Butterfly landing on a hand","Abra ride POV across the Creek, with the wind towers","Global Village: Ferris wheel at night, food stalls, a fireworks clip","Final family photo: 'The End'"]
@@ -844,6 +852,7 @@ const LOC = {
  jais:[25.938,56.131,"Ras Al Khaimah"], puro:[25.944,56.143,"Ras Al Khaimah"], dhayah:[25.884,56.061,"Ras Al Khaimah"], hamra26:[25.697,55.779,"Ras Al Khaimah"],
  badiyah:[25.439,56.354,"Fujairah"], snoopy:[25.492,56.364,"Fujairah"], fjfort:[25.139,56.337,"Fujairah"],
  masafi:[25.316,56.163,"Fujairah"], rafisah:[25.340,56.280,"Sharjah"], shees:[25.296,56.243,"Sharjah"], fjlunch:[25.125,56.350,"Fujairah"], honey:[24.800,56.130,"Dubai"],
+ seaworld:[24.486,54.611,"Abu Dhabi"], yasbay:[24.466,54.604,"Abu Dhabi"], mubazzarah:[24.074,55.758,"Abu Dhabi"],
  hatta:[24.783,56.115,"Dubai"], wadihub:[24.815,56.160,"Dubai"], hafeet:[24.057,55.778,"Abu Dhabi"],
  oasis:[24.219,55.762,"Abu Dhabi"], zoo:[24.174,55.736,"Abu Dhabi"], liwafest:[22.980,53.790,"Abu Dhabi"], moreeb:[22.975,53.785,"Abu Dhabi"],
  mamsha:[24.539,54.410,"Abu Dhabi"], nhm:[24.529,54.403,"Abu Dhabi"], louvre:[24.534,54.398,"Abu Dhabi"], mosque:[24.413,54.475,"Abu Dhabi"],
@@ -853,7 +862,7 @@ const LOC = {
 const STAYLOC = {
  "2026-12-24":HOME, "2026-12-25":RB, "2026-12-26":RB, "2026-12-27":HOME,
  "2026-12-28":HOME, "2026-12-29":HOME,
- "2026-12-30":[24.548,54.435,"Abu Dhabi","Abu Dhabi hotel"], "2026-12-31":HOME, "2027-01-01":HOME, "2027-01-02":HOME
+ "2026-12-30":[24.490,54.605,"Abu Dhabi","Yas Island hotel"], "2026-12-31":HOME, "2027-01-01":HOME, "2027-01-02":HOME
 };
 const FIXED = {hotel25:1};
 const PNOTE = {
@@ -1025,7 +1034,7 @@ document.getElementById("carplay").onclick = () => {
 };
 
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 19;
+const APPV = 20;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

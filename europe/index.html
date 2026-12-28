@@ -837,13 +837,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 
 .alert{margin:10px 14px 4px;background:#FBF1E4;color:#70400F;border-radius:14px;padding:11px 13px;font-size:13.5px;line-height:1.45}
-.who{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:#E3EAF0;color:#34556E;margin-bottom:5px}
+.who{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:#FBE9DE;color:#8F3D0E;margin-bottom:5px}
 .who.g{background:#E2EFE7;color:#2C6146}
-.chip-d.solo:not(.on){border-top:3px solid var(--acc2)}.chip-d.grp:not(.on){border-top:3px solid var(--ok)}
+.chip-d.solo:not(.on){border-top:4px solid #C2571A}.chip-d.grp:not(.on){border-top:4px solid #1F6B52}
 .pill.tt{background:#E2EFE7;color:#2C6146;font-weight:700}
 .pill{white-space:normal}
 .pill.op{background:#FBF1E4;color:#70400F;font-weight:700}
 .reg{font-size:12.5px;color:#34556E;font-weight:600;margin:3px 0 1px;line-height:1.35}
+.lgd{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:13px;font-weight:700;margin:0 2px 9px}.lgd span{display:flex;align-items:center;gap:6px}
+.mc i.sqr{border-radius:2px}
+.ph1{color:#fff;border-radius:14px;padding:12px 14px;margin:20px 0 0}.ph1 b{display:block;font-size:16px}.ph1 span{font-size:13px;line-height:1.4;display:block;margin-top:2px}
+.ow{font-size:12.5px;font-weight:700;margin:3px 0}.ow.o{color:#A3440F}.ow.t{color:#1F6B52}
+#brief{width:100%;font:inherit;font-size:16px;line-height:1.45;border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff;color:var(--ink);resize:vertical}
 .tg{margin:18px 4px 0;font-size:16px}
 .op1{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:14px}
 .op1 small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;margin:3px 0 9px}
@@ -866,12 +871,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .ph .cr{position:absolute;right:8px;bottom:7px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:3px 8px;text-decoration:none}
 .mini .ph.th{width:60px;height:60px}.mini .tx{flex:1 1 130px}
 </style></head><body><div class="app">
- <div class="hero"><small>6 countries + Vatican City · v4</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
+ <div class="hero"><small>6 countries + Vatican City · v5</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
  <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div></div>
  <section id="v-trip"><div class="chips" id="chips"></div><div id="day"></div></section>
- <section id="v-map" class="sect hide"><h2>Route map</h2><div class="mchips" id="mchips"></div><div class="carbar"><button id="play" class="g">▶ Play route</button></div><div id="map"></div><div id="carmsg" class="carmsg hide" aria-live="polite"></div>
-  <p class="note" style="margin:8px 0 16px">Tap a day to zoom in, or a pin for map links. Lines and pins are approximate.</p>
-  <h2>Map and train apps</h2><div class="apps" id="apps"></div><div id="mlist"></div></section>
+ <section id="v-map" class="sect hide"><h2>Route map</h2><div class="mchips" id="mchips"></div><div class="carbar"><button id="play" class="g">▶ Play route</button></div><div class="lgd"><span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" stroke="#C2571A" stroke-width="5" stroke-dasharray="1 8" stroke-linecap="round"/></svg>Our part (we arrange)</span><span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" stroke="#1F6B52" stroke-width="5" stroke-linecap="round"/></svg>Tour company</span></div><div id="map"></div><div id="carmsg" class="carmsg hide" aria-live="polite"></div>
+  <p class="note" style="margin:8px 0 16px">Tap a day to zoom in, or a pin for map links. Square pins are ours, round pins are the tour. Lines and pins are approximate.</p>
+  <div id="mlist"></div><h2 style="margin-top:22px">Map and train apps</h2><div class="apps" id="apps"></div></section>
  <section id="v-tix" class="sect hide"><h2>Tickets we book ourselves</h2>
   <div class="alert" style="margin:0 0 12px">These are the flights and trains <b>we need to book on our own</b>. The group tour runs from Paris on 31 March to Rome on 9 April and doesn't cover them, except perhaps the flight home.</div>
   <div class="note" id="tixText" style="margin:0 0 4px"></div><div id="tix"></div>
@@ -1247,7 +1252,7 @@ async function renderAlbum(d){
 
 function progress(){ const a = DAYS.flatMap(d => d.stops.map(s => key(d,s))), p = a.filter(k => S[k]).length/a.length; $("ringC").setAttribute("stroke-dashoffset",176*(1-p)); $("ringT").textContent = Math.round(p*100)+"%"; }
 function renderChips(){
-  $("chips").innerHTML = DAYS.map((d,i) => `<div class="chip-d ${d.solo?'solo':'grp'} ${i===cur?'on':''} ${d.stops.every(s=>S[key(d,s)])?'done':''}" role="button" tabindex="0" data-i="${i}"><span class="dot"></span><div class="w">${d.w}</div><div class="n">${d.n}</div><div class="m">${d.m}</div></div>`).join("");
+  $("chips").innerHTML = DAYS.map((d,i) => `<div class="chip-d ${own(i)?'solo':'grp'} ${i===cur?'on':''} ${d.stops.every(s=>S[key(d,s)])?'done':''}" role="button" tabindex="0" data-i="${i}"><span class="dot"></span><div class="w">${d.w}</div><div class="n">${d.n}</div><div class="m">${d.m}</div></div>`).join("");
   document.querySelectorAll(".chip-d").forEach(c => { c.onclick = () => { cur = +c.dataset.i; renderDay(true); }; c.onkeydown = e => { if (e.key==="Enter") c.click(); }; });
   const c = $("chips"), on = c.querySelector(".on"); if (on) c.scrollLeft = on.offsetLeft - c.clientWidth/2 + 29;
 }
@@ -1264,7 +1269,7 @@ function shotsHTML(d){ const l = SHOTS[d.d]; if (!l) return ""; const n = l.filt
   return `<details class="eat shots"><summary><h4>🎬 Shot list for the video · ${n}/${l.length}</h4></summary>${l.map((t,i)=>{const k="sh:"+d.d+":"+i;return `<label class="row shot ${S[k]?'on':''}"><input type="checkbox" data-k="${k}" ${S[k]?'checked':''}><div class="tx">${esc(t)}</div></label>`}).join("")}</details>`; }
 function renderDay(scroll){
   const d = DAYS[cur]; renderChips();
-  $("day").innerHTML = `<div class="dayhead"><span class="who ${d.solo?'':'g'}">${d.solo?'Just us':'With the group'}</span><h2>${esc(d.title)}</h2><div class="sub"><span>📍 ${esc(d.area)}</span></div></div>
+  $("day").innerHTML = `<div class="dayhead"><span class="who ${own(cur)?'':'g'}">${d.solo?'🧳 Our part · we arrange this':own(cur)?'🧳 Our plan by day · 🚌 tour from the evening':'🚌 Tour company'}</span><h2>${esc(d.title)}</h2><div class="sub"><span>📍 ${esc(d.area)}</span></div></div>
    ${d.alert?`<div class="alert">⚠️ ${esc(d.alert)}</div>`:""}
    <div class="stayline" style="flex-wrap:wrap"><div class="ph th" ${wAttr(d.stay.w)}>${cur?'🛏️':'✈️'}</div><div class="tx"><b>${esc(d.stay.n)}</b>${regHTML(REGSTAY[d.d])}${esc(d.stay.s)}</div>${d.stay.q?`<div style="flex-basis:100%;margin-top:-6px">${mapsHTML(d.stay)}</div>`:""}</div>
    ${d.meals?`<div class="meals">🍛 ${d.meals.split(" · ").map(esc).join("<br>🍛 ")}</div>`:""}<div class="tl" style="padding-top:14px">${d.stops.map(s=>stopHTML(d,s)).join("")}</div>
@@ -1316,34 +1321,63 @@ function renderTix(){
   $("tix").querySelectorAll(".tick").forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(S[k])delete S[k]; else S[k]=1; save(); const y=scrollY; renderTix(); scrollTo(0,y); });
 }
 /* ---- map ---- */
-const DC = ["#7A8590","#B4532A","#2F6DA8","#2E8068","#8A4FA0","#C0446A","#B98514","#D0581E","#5C7F2B","#1F8A99","#4B5BA6","#A33B3B","#7B5E3B","#6B3FA0"], MD = DAYS.map((d,i)=>i).filter(i => PATH[DAYS[i].d]);
+/* who runs each day: own() = we arrange it (up to Disneyland on 31 March), otherwise the tour company */
+const OURS = "#C2571A", TOUR = "#1F6B52", own = i => DAYS[i].d <= "2027-03-31", DC = DAYS.map((d,i) => own(i) ? OURS : TOUR), MD = DAYS.map((d,i)=>i).filter(i => PATH[DAYS[i].d]);
 let MAP=null, LAY=null, mday=-1, raf=0, TR=null, FIT=false;
 const APPS = [["Google Maps","Walking, trains and places. Download areas offline.","https://www.google.com/maps"],["Apple Maps","Built into iPhone.","https://maps.apple.com/"],["Citymapper","Best for metro and RER in Milan and Paris.","https://citymapper.com"],["SBB","Swiss trains, including Chur → Zurich.","https://www.sbb.ch/en"],["Trenord","Milan ↔ Varenna and Tirano.","https://www.trenord.it/en/"],["Lake Como ferries","Official boat timetable.","https://www.navigazionelaghi.it/en/"],["SNCF Connect","The Paris train.","https://www.sncf-connect.com/en-en/"],["Bonjour RATP","Paris RER and metro.","https://www.bonjour-ratp.fr/en/"]];
 $("apps").innerHTML = APPS.map(a=>`<a href="${a[2]}" target="_blank" rel="noopener">${a[0]} ↗<small>${a[1]}</small></a>`).join("");
+const sel = () => mday===-1 ? MD : mday===-2 ? MD.filter(own) : mday===-3 ? MD.filter(i=>!own(i)) : [mday];
 const pinsOf = i => DAYS[i].stops.filter(s => s.ll);
 function drawMap(fit){
   if (!MAP) return; LAY.clearLayers(); const all = mday<0, pts=[], P=[];
-  (all?MD:[mday]).forEach(i => { const p = PATH[DAYS[i].d]; L.polyline(p,{color:"#fff",weight:7,opacity:.85}).addTo(LAY); L.polyline(p,{color:DC[i],weight:4}).addTo(LAY); pts.push(...p);
+  sel().slice().sort((a,b)=>own(a)-own(b)).forEach(i => { const p = PATH[DAYS[i].d]; L.polyline(p,{color:"#fff",weight:7,opacity:.85}).addTo(LAY); L.polyline(p,{color:DC[i],weight:own(i)?5:4,dashArray:own(i)?"2 9":null,lineCap:"round"}).addTo(LAY); pts.push(...p);
     if (!all) pinsOf(i).forEach((s,j)=>P.push({ll:s.ll,t:j+1,c:DC[i],z:27,h:`<b class="t">${esc(s.n)}</b>${regHTML(REG[s.id])}${s.t?"<br>🕘 "+esc(s.t):""}${mapsHTML(s)}`}));
     const st = DAYS[i].stay; if (st.ll && !all) P.push({ll:st.ll,t:"🛏️",c:"#4A5563",z:28,sq:1,h:`<b class="t">${esc(st.n)}</b>${regHTML(REGSTAY[DAYS[i].d])}<br>${esc(st.s)}${mapsHTML(st)}`}); });
-  if (all) MD.forEach(i=>{ const s=DAYS[i].stops.find(x=>x.hi); if (s) P.push({ll:s.ll,t:DAYS[i].n,c:DC[i],z:25,h:`<b class="t">${esc(s.n)}</b>${regHTML(REG[s.id])}<br>${DAYS[i].w} ${DAYS[i].n} ${DAYS[i].m}${mapsHTML(s)}`}); });
+  if (all) sel().forEach(i=>{ const s=DAYS[i].stops.find(x=>x.hi); if (s) P.push({ll:s.ll,t:DAYS[i].n,c:DC[i],z:25,sq:own(i),h:`<b class="t">${esc(s.n)}</b><div class="ow ${own(i)?"o":"t"}">${own(i)?"🧳 We arrange this":"🚌 Tour company"}</div>${regHTML(REG[s.id])}<br>${DAYS[i].w} ${DAYS[i].n} ${DAYS[i].m}${mapsHTML(s)}`}); });
   if (fit) { FIT=true; MAP.fitBounds(L.latLngBounds(pts).pad(.12),{maxZoom:12,animate:false}); FIT=false; }
   const q = P.map((p,i)=>{const a=MAP.latLngToLayerPoint(p.ll);return{x:a.x+i*.01,y:a.y-i*.013,ox:a.x,oy:a.y}});
   for(let r=0;r<60;r++)for(let a=0;a<q.length;a++)for(let b=a+1;b<q.length;b++){const n=(P[a].z+P[b].z)/2+1,dx=q[b].x-q[a].x,dy=q[b].y-q[a].y,l=Math.hypot(dx,dy)||.01;if(l<n){const m=(n-l)/2/l;q[a].x-=dx*m;q[a].y-=dy*m;q[b].x+=dx*m;q[b].y+=dy*m;}}
   P.forEach((p,i)=>{const ox=q[i].x-q[i].ox,oy=q[i].y-q[i].oy; L.marker(p.ll,{icon:L.divIcon({className:"",iconSize:[p.z,p.z],iconAnchor:[p.z/2-ox,p.z/2-oy],popupAnchor:[ox,oy-p.z/2],html:`<div class="mk ${p.sq?'st':''}" style="background:${p.c}">${p.t}</div>`})}).addTo(LAY).bindPopup(p.h,{minWidth:200,maxWidth:250});});
 }
 function mapUI(){
-  $("mchips").innerHTML = `<button class="mc ${mday<0?'on':''}" data-m="-1">Whole trip</button>`+MD.map(i=>`<button class="mc ${mday===i?'on':''}" data-m="${i}"><i style="background:${DC[i]}"></i>${DAYS[i].n} ${DAYS[i].m}</button>`).join("");
+  $("mchips").innerHTML = `<button class="mc ${mday===-1?'on':''}" data-m="-1">Whole trip</button><button class="mc ${mday===-2?'on':''}" data-m="-2"><i class="sqr" style="background:${OURS}"></i>Our part</button><button class="mc ${mday===-3?'on':''}" data-m="-3"><i style="background:${TOUR}"></i>Tour part</button>`+MD.map(i=>`<button class="mc ${mday===i?'on':''}" data-m="${i}"><i class="${own(i)?'sqr':''}" style="background:${DC[i]}"></i>${DAYS[i].n} ${DAYS[i].m}</button>`).join("");
   document.querySelectorAll("#mchips .mc").forEach(b=>b.onclick=()=>{halt();mday=+b.dataset.m;mapUI();drawMap(true);});
-  $("mlist").innerHTML = (mday<0?MD:[mday]).map(i=>`<div class="mcard"><h3><i style="background:${DC[i]}"></i>${DAYS[i].w} ${DAYS[i].n} ${DAYS[i].m}</h3><div class="sb">${esc(DAYS[i].area)}</div>${pinsOf(i).map((s,j)=>`<div class="leg"><span class="no" style="background:${DC[i]}">${j+1}</span><div class="tx">${esc(s.n)}${regHTML(REG[s.id])}<small>${esc(s.t||(s.opt?"Optional":""))}</small></div>${lk(gm(s.q),"Google Maps","wzs")}</div>`).join("")}</div>`).join("");
+  const card = i => `<div class="mcard" style="border-left:5px solid ${DC[i]}"><h3>${DAYS[i].w} ${DAYS[i].n} ${DAYS[i].m}</h3><div class="sb">${esc(DAYS[i].area)}</div>${pinsOf(i).map((s,j)=>`<div class="leg"><span class="no ${own(i)?'st':''}" style="background:${DC[i]}">${j+1}</span><div class="tx">${esc(s.n)}${regHTML(REG[s.id])}<small>${esc(s.t||(s.opt?"Optional":""))}</small></div>${lk(gm(s.q),"Google Maps","wzs")}</div>`).join("")}</div>`;
+  const L_ = sel(), A = L_.filter(own), B = L_.filter(i=>!own(i));
+  $("mlist").innerHTML = (A.length?`<div class="ph1" style="background:${OURS}"><b>🧳 Our part · we arrange this</b><span>27–31 March: flight, trains, hotels and tickets, with travel operators</span></div>${mday<0?briefHTML():""}${A.map(card).join("")}`:"")
+    +(B.length?`<div class="ph1" style="background:${TOUR}"><b>🚌 Tour part · the tour company does this</b><span>From the evening of 31 March to 9 April: hotels, coach, meals and listed tickets</span></div>${B.map(card).join("")}`:"");
+  bindBrief();
 }
+/* ---- brief to send to travel operators ---- */
+const BRIEF = `Hello, please quote for this Europe trip, 27-31 March 2027.
+
+Travellers: ___ adults, ___ children (ages ___)
+
+1. Flight: Dubai to Milan, one way, landing by about 9:00 on Sunday 28 March. Please quote direct and 1 stop.
+2. 28 March: Milan airport transfer. Day trip to Lake Como with Villa del Balbianello tickets.
+3. Hotel, 28 March (1 night): next to Milano Centrale station.
+4. 29 March: train Milan to Tirano, Bernina Express Tirano to Chur (14:24, reserved seats), then train to Zurich.
+5. Hotel, 29 March (1 night): near Zurich main station.
+6. 30 March: Lindt Home of Chocolate tickets, 10:00. Evening direct train Zurich to Paris (18:34).
+7. Hotel, 30 March (1 night): near Gare de Lyon, Paris.
+8. 31 March: Disneyland Paris tickets, luggage storage, and an evening transfer to our tour hotel near CDG Airport (address to be confirmed).
+
+Our group tour starts in Paris on 31 March, so please do not include anything after that.
+
+Please give the price per person and in total, what is included, and the cancellation terms. If you can only do some of these, please quote for those.`;
+const briefHTML = () => `<div class="mcard"><h3>Brief for travel operators</h3><div class="sb">Send the same message to each one, so the quotes are easy to compare. Fill in the travellers first.</div><textarea id="brief" rows="9" aria-label="Brief for travel operators"></textarea><div class="acts"><button class="btn tick" id="bcopy">Copy</button><button class="btn gg" id="bwa">Send on WhatsApp</button></div></div>`;
+let briefText = BRIEF; try { briefText = localStorage.getItem("eur27-brief") || BRIEF; } catch(e) {}
+function bindBrief(){ const t = $("brief"); if (!t) return; t.value = briefText;
+  t.oninput = () => { briefText = t.value; try { localStorage.setItem("eur27-brief", briefText); } catch(e) {} };
+  $("bcopy").onclick = async () => { try { await navigator.clipboard.writeText(briefText); } catch(e) { t.focus(); t.select(); document.execCommand("copy"); } $("bcopy").textContent = "✓ Copied"; setTimeout(()=>{ if ($("bcopy")) $("bcopy").textContent = "Copy"; }, 2000); };
+  $("bwa").onclick = () => window.open("https://wa.me/?text=" + E(briefText), "_blank", "noopener"); }
 function halt(){ cancelAnimationFrame(raf); raf=0; if(TR)TR.remove(); TR=null; $("play").textContent="▶ Play route"; $("carmsg").classList.add("hide"); }
 $("play").onclick=()=>{ if(raf){halt();return;} if(!MAP)return; drawMap(true);
-  const seg=[]; (mday<0?MD:[mday]).forEach(i=>{const p=PATH[DAYS[i].d];for(let j=1;j<p.length;j++)seg.push([p[j-1],p[j],i,Math.hypot((p[j][1]-p[j-1][1])*.69,p[j][0]-p[j-1][0])+.02]);});
+  const seg=[]; sel().forEach(i=>{const p=PATH[DAYS[i].d];for(let j=1;j<p.length;j++)seg.push([p[j-1],p[j],i,Math.hypot((p[j][1]-p[j-1][1])*.69,p[j][0]-p[j-1][0])+.02]);});
   const tot=seg.reduce((a,s)=>a+s[3],0), T=mday<0?30000:8000; let t0=null, last=-1;
   TR=L.marker(seg[0][0],{interactive:false,zIndexOffset:2000,icon:L.divIcon({className:"",iconSize:[40,40],iconAnchor:[20,20],html:'<div class="car pl"><span>🚆</span></div>'})}).addTo(MAP); $("play").textContent="⏹ Stop";
   const step=t=>{ t0??=t; let w=Math.min((t-t0)/T,1)*tot,j=0; while(j<seg.length-1&&w>seg[j][3]){w-=seg[j][3];j++;} const s=seg[j],f=Math.min(w/s[3],1);
-    TR.setLatLng([s[0][0]+(s[1][0]-s[0][0])*f,s[0][1]+(s[1][1]-s[0][1])*f]); if(s[2]!==last){last=s[2];$("carmsg").classList.remove("hide");$("carmsg").innerHTML=`<b>${DAYS[last].w} ${DAYS[last].n} ${DAYS[last].m}</b> · ${esc(DAYS[last].area)}`;}
+    TR.setLatLng([s[0][0]+(s[1][0]-s[0][0])*f,s[0][1]+(s[1][1]-s[0][1])*f]); if(s[2]!==last){last=s[2];$("carmsg").classList.remove("hide");$("carmsg").innerHTML=`<b>${own(last)?"🧳 Our part":"🚌 Tour"} · ${DAYS[last].w} ${DAYS[last].n} ${DAYS[last].m}</b> · ${esc(DAYS[last].area)}`;}
     if(t-t0<T) raf=requestAnimationFrame(step); else halt(); }; raf=requestAnimationFrame(step); };
 function openMap(){
   if (MAP) { MAP.invalidateSize(); return; } mapUI();
@@ -1351,14 +1385,14 @@ function openMap(){
   const col={France:"#BFD6E8",Switzerland:"#E7C7C0",Italy:"#C3DDBE",Belgium:"#F3DE9A",Netherlands:"#F0CBA0",Germany:"#D9C3E3"};
   const shp=L.geoJSON(GEO,{interactive:false,style:f=>({color:"#7D8894",weight:1,fillColor:col[f.properties.n]||"#E9E6DF",fillOpacity:.9})}).addTo(MAP);
   if (location.protocol==="https:") { const tl=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}); tl.once("tileload",()=>shp.setStyle({fillOpacity:.12})); tl.addTo(MAP); }
-  [["Milan",MIL],["Zurich",ZRH],["Paris",GDL],["Brussels",[50.85,4.35]],["Amsterdam",AMS],["Frankfurt",FRA],["Venice",[45.434,12.34]],["Pisa",[43.72,10.4]],["Rome",[41.9,12.49]]].forEach(([n,p])=>L.tooltip({permanent:true,direction:"center",offset:[0,24],className:"elab",interactive:false}).setLatLng(p).setContent(n).addTo(MAP));
+  [["Milan · start",MIL],["Zurich",ZRH],["Paris · tour starts",GDL],["Brussels",[50.85,4.35]],["Amsterdam",AMS],["Frankfurt",FRA],["Venice",[45.434,12.34]],["Pisa",[43.72,10.4]],["Rome · tour ends",[41.9,12.49]]].forEach(([n,p])=>L.tooltip({permanent:true,direction:"center",offset:[0,24],className:"elab",interactive:false}).setLatLng(p).setContent(n).addTo(MAP));
   LAY=L.layerGroup().addTo(MAP); MAP.setView([47,8],5); drawMap(true); MAP.on("zoomend",()=>{ if(!FIT&&(!MAP._popup||!MAP._popup.isOpen())) drawMap(false); });
 }
 document.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".tabbar button").forEach(x=>x.classList.toggle("on",x===b)); ["trip","map","tix","book","pack","tips"].forEach(v=>$("v-"+v).classList.toggle("hide",v!==b.dataset.v)); scrollTo(0,0); if(b.dataset.v==="map")openMap(); });
 $("reset").onclick=()=>{ if(confirm("Clear all ticks?")){S={};save();renderDay(false);lists();renderTix();} };
 renderDay(false); lists(); renderTix();
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 4;
+const APPV = 5;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

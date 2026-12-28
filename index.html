@@ -184,7 +184,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v21</small>
+    <small>Family road trip · v22</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -336,19 +336,25 @@ const DAYS = [
     tip:"Sunset is around 5:40 PM."},
    {id:"home29", mini:1, n:"Dinner, then drive home", t:"18:30 – 21:00", dr:"1 h 45 m", q:"Al Garhoud Dubai", tip:"Dinner at Mercure Grand Jebel Hafeet or on the way."}
   ], eat:[]},
- {d:"2026-12-30", w:"Wed", n:"30", m:"Dec", title:"Abu Dhabi · SeaWorld & Yas Bay", area:"Yas Island, Abu Dhabi",
-  stay:{n:"Abu Dhabi hotel", s:"Yas Island or Saadiyat · 1 night", q:"Yas Island Abu Dhabi"},
+ {d:"2026-12-30", w:"Wed", n:"30", m:"Dec", title:"Abu Dhabi · mangroves, aquarium & animal barn", area:"Abu Dhabi",
+  stay:{n:"Abu Dhabi hotel", s:"Near the Grand Mosque / Al Maqta · 1 night", q:"Khor Al Maqta Abu Dhabi"},
   stops:[
-   {id:"leave30", mini:1, n:"Pack overnight bags, leave Al Garhoud", t:"8:00", dr:"1 h 20 m to Yas Island"},
-   {id:"seaworld", n:"SeaWorld Yas Island", t:"9:30 – 15:00", lim:"5 h 30 m", q:"SeaWorld Yas Island Abu Dhabi", w:["SeaWorld Yas Island, Abu Dhabi","Yas Island"], e:"🐬", tag:"🎈 Kids' fun",
-    hl:"A huge indoor marine park: sharks, rays, penguins and an Arctic zone, live shows, and gentle rides and play areas for small children.",
-    h:"Opened in 2023 on Yas Island. It was the first SeaWorld outside the US and the first without orcas. Its centrepiece is one of the world's largest aquariums.",
-    tip:"Fully indoor, pram-friendly, and fine for Nathania. Book tickets online beforehand. Lunch inside the park."},
-   {id:"checkin30", mini:1, n:"Check in, pool time & rest", t:"15:30 – 17:30", q:"Yas Island Abu Dhabi", tip:"Let everyone recharge before the evening."},
-   {id:"yasbay", n:"Yas Bay Waterfront", t:"18:00 – 20:30", lim:"2 h 30 m", dr:"10 min", q:"Yas Bay Waterfront Abu Dhabi", w:["Yas Island"], e:"🌃", tag:"🎈 Evening fun",
-    hl:"A lively waterfront promenade with fountains, open space for the kids to run, and plenty of family restaurants.",
-    h:"Yas Bay is part of Yas Island, Abu Dhabi's leisure island, home to the Yas Marina F1 circuit and its theme parks."},
-   {id:"sleep30", mini:1, n:"Back to the hotel", t:"20:45", tip:"Early night: Grand Mosque at 9 tomorrow."}
+   {id:"leave30", mini:1, n:"Pack overnight bags, leave Al Garhoud", t:"8:00", dr:"1 h 20 m to Jubail Island"},
+   {id:"mangrove", n:"Jubail Mangrove Park boardwalk", t:"9:30 – 10:45", lim:"1 h 15 m", q:"Jubail Mangrove Park Abu Dhabi", w:["Jubail Mangrove Park","Mangrove"], e:"🦀", tag:"🎈 Kids' fun",
+    hl:"An elevated boardwalk through the mangrove forest. Spot crabs, fish and herons below, and climb the viewing tower.",
+    h:"Abu Dhabi's first dedicated mangrove nature park, on Jubail Island between Yas and Saadiyat. Mangroves protect the coast, shelter young fish and capture carbon.",
+    tip:"Boardwalk tickets from about Dh5, and children 6 and under go free. More creatures are visible at high tide. No food or drinks on the boardwalk."},
+   {id:"aquarium", n:"The National Aquarium, Al Qana", t:"11:15 – 13:30", lim:"2 h 15 m", dr:"25 min", q:"The National Aquarium Abu Dhabi Al Qana", w:["The National Aquarium (Abu Dhabi)","Aquarium"], e:"🦈", tag:"🎈 Kids' fun",
+    hl:"About 35,000 sea creatures across 10 zones, including sharks, rays and turtles, and one of the longest underwater tunnels in the region.",
+    h:"Opened in 2021 at Al Qana on the Abu Dhabi waterfront. It's billed as the largest aquarium in the Middle East and also runs a wildlife rescue programme.",
+    tip:"Indoor and pram-friendly. Under-3s free, so Nathania needs no ticket. Book online for a discount."},
+   {id:"lunch30", mini:1, n:"Lunch at Al Qana waterfront", t:"13:30 – 14:30", lim:"1 h", q:"Al Qana Abu Dhabi", tip:"Lots of restaurants right outside the aquarium."},
+   {id:"checkin30", mini:1, n:"Check in & rest", t:"14:45 – 16:15", q:"Khor Al Maqta Abu Dhabi", tip:"Nap time before the park."},
+   {id:"ummalemarat", n:"Umm Al Emarat Park · animal barn", t:"16:30 – 19:30", lim:"3 h", dr:"20 min", q:"Umm Al Emarat Park Abu Dhabi", w:["Umm Al Emarat Park"], e:"🐐", tag:"🎈 Kids' fun",
+    hl:"Feed goats and camels at the animal barn, ride a pony or camel, play on the big lawns and sensory playgrounds, and see the park lit up at night.",
+    h:"One of Abu Dhabi's oldest parks, renamed after Sheikha Fatima, the 'Mother of the Nation'. It has a botanic Shade House, a Wisdom Garden and an amphitheatre.",
+    tip:"Entry Dh10 per person (under-3s free). Animal feeding Dh10, pony and camel rides Dh15. Pony rides start at 4:30 PM."},
+   {id:"dinner30", mini:1, n:"Dinner, then back to the hotel", t:"19:30 – 21:00", tip:"Early night: Grand Mosque at 9 tomorrow, just minutes from the hotel."}
   ], eat:[]},
  {d:"2026-12-31", w:"Thu", n:"31", m:"Dec", title:"Grand Mosque & dinosaurs → home for New Year", area:"Abu Dhabi → Dubai",
   stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
@@ -446,8 +452,8 @@ const EAT = {
   {n:"Solidaire, Al Jimi Mall", q:"Solidaire Restaurant Al Jimi Mall Al Ain", top:1, dish:"Butter chicken, Hyderabadi biryani & gulab jamun", d:"Top-rated Indian restaurant in Al Ain."},
   {n:"Mercure Grand Jebel Hafeet", q:"Mercure Grand Jebel Hafeet", dish:"Dinner with a mountain view", d:"Hotel restaurant near the summit, after sunset."}],
  "2026-12-30":[
-  {n:"SeaWorld restaurants", q:"SeaWorld Yas Island Abu Dhabi", dish:"Family lunch inside the park", d:"Several restaurants inside, some with aquarium views."},
-  {n:"Yas Bay Waterfront restaurants", q:"Yas Bay Waterfront Abu Dhabi", top:1, dish:"Dinner by the water", d:"Lots of family-friendly choices along the promenade."}],
+  {n:"Al Qana waterfront restaurants", q:"Al Qana Abu Dhabi", top:1, dish:"Lunch by the water", d:"Family restaurants right outside the aquarium."},
+  {n:"Souk Qaryat Al Beri", q:"Souk Qaryat Al Beri", dish:"Dinner with Grand Mosque views", d:"Canal-side restaurants near your hotel."}],
  "2027-01-01":[
   {n:"Gazebo, Sharjah", q:"Gazebo Restaurant Sharjah", top:1, dish:"Mutton dum biryani", d:"One of Sharjah's best-known Mughlai restaurants."},
   {n:"Al Bait Al Baghdadi", q:"Al Bait Al Baghdadi Sharjah", top:1, dish:"Masgouf (wood-fired Iraqi fish)", d:"Generous portions."},
@@ -481,7 +487,7 @@ const SNACK = {
   {n:"Saddle Café, Al Ain", q:"Saddle Cafe Al Ain", dish:"Coffee & breakfast", d:"A popular café stop."},
   {n:"Al Ain Zoo kiosks", q:"Al Ain Zoo", dish:"Ice cream & juice for the kids", d:"Inside the zoo."}],
  "2026-12-30":[
-  {n:"Yas Bay ice-cream & dessert spots", q:"Yas Bay Waterfront Abu Dhabi", dish:"Ice cream by the fountains", d:"After dinner."}],
+  {n:"Umm Al Emarat Park kiosks", q:"Umm Al Emarat Park Abu Dhabi", dish:"Ice cream & juice", d:"Inside the park."}],
  "2027-01-01":[
   {n:"Al Rajwah Cafeteria, Sharjah", q:"Al Rajwah Cafeteria Sharjah", dish:"Bombay sandwiches & chaat", d:"Famous for Indian street food."},
   {n:"Al Ashiyah Cafeteria, Sharjah", q:"Al Ashiyah Cafeteria Sharjah", dish:"Chapli kebab", d:"Hearty Pakistani snacks at very fair prices."}],
@@ -584,6 +590,8 @@ function stopHTML(day, s){
 
 /* ---------- WHERE EACH EATERY IS (area · approx. distance) ---------- */
 const EATLOC = {
+ "Al Qana waterfront restaurants":"Al Qana, Abu Dhabi · next to the aquarium",
+ "Umm Al Emarat Park kiosks":"Inside Umm Al Emarat Park, Al Mushrif",
  "SeaWorld restaurants":"Inside SeaWorld, Yas Island",
  "Yas Bay Waterfront restaurants":"Yas Bay, Yas Island · ~10 min from SeaWorld",
  "Yas Bay ice-cream & dessert spots":"Yas Bay, Yas Island",
@@ -678,7 +686,7 @@ const ROAD = {
  "2026-12-27":["Al Hamra → Masafi (mountain road)","Masafi → Fujairah","Fujairah → Khor Fakkan","Rafisah Dam → Wadi Shees","Khor Fakkan Road → Dubai (home)"],
  "2026-12-28":["At home: rest day"],
  "2026-12-29":["Dubai → Al Ain","Al Ain Zoo → Oasis","Oasis → Green Mubazzarah","Mubazzarah → Jebel Hafeet","Al Ain → Dubai (home)"],
- "2026-12-30":["Dubai → Yas Island","Hotel → Yas Bay"],
+ "2026-12-30":["Dubai → Jubail Island","Jubail → Al Qana","Al Qana → hotel","Hotel → Umm Al Emarat Park"],
  "2026-12-31":["Hotel → Grand Mosque","Grand Mosque → Saadiyat","Abu Dhabi → Dubai (home)"],
  "2027-01-01":["Dubai → Ajman","Ajman → Sharjah","Sharjah → Dubai (home)"],
  "2027-01-02":["Home → Miracle Garden","Miracle Garden → home","Home → Al Fahidi","Al Fahidi → Global Village"]
@@ -791,7 +799,7 @@ const SHOTS = {
  "2026-12-27":["Last look at Al Hamra as you leave","Mountain road clip on the way to Masafi","Colourful stalls at Masafi","Fujairah Fort, a wide shot","Rafisah Dam: wide shot of the lake and mountains","Kayak POV clip with the boys paddling","Shees Park waterfall","Valley view from the Shees viewing deck","Tunnels on Khor Fakkan Road (passenger only)","Kids asleep in the car"],
  "2026-12-28":["Laundry and repacking: a fun intermission clip for the video"],
  "2026-12-29":["Giraffe feeding at the zoo, with the kids reacting","Safari train ride clip","Looking up into the palm canopy at Al Ain Oasis","Kids splashing their feet at Green Mubazzarah","Jebel Hafeet: the hairpin road from the top","Family silhouette at sunset"],
- "2026-12-30":["Kids faces lit blue in front of the giant aquarium","Penguins and the Arctic zone","A show moment (slow-mo splash)","Pool time at the hotel","Yas Bay fountains and lights at night","Ice cream by the water"],
+ "2026-12-30":["Crabs and fish under the mangrove boardwalk","View from the mangrove viewing tower","Kids faces lit blue in the underwater tunnel","Sharks and rays overhead","Feeding goats and camels at the animal barn","Pony ride clip","Park lit up at night"],
  "2026-12-31":["Grand Mosque: a centred, symmetrical shot of the main domes","Reflection pools and a chandelier close-up","Family photo in modest dress at the mosque","Dinosaur skeleton with the kids in front for scale","Louvre dome: the rain of light looking up","Last road clip heading home","New Year: the service, if photos are allowed, or the midnight fireworks"],
  "2027-01-01":["Footprints on Ajman beach","Butterflies close-up at Al Noor Island (try macro)","Al Noor Island lights at dusk","Lanes of the Heart of Sharjah","Al Majaz fountain show clip"],
  "2027-01-02":["Miracle Garden: kids under a flower arch, the giant flower plane, the heart tunnel","Butterfly landing on a hand","Abra ride POV across the Creek, with the wind towers","Global Village: Ferris wheel at night, food stalls, a fireworks clip","Final family photo: 'The End'"]
@@ -800,7 +808,7 @@ const SHOTS = {
 /* ---------- ESTIMATED COST PER DAY (AED, 3 adults + kids 7, 5, 1) ---------- */
 const COST = {
  "2026-12-29":{t:"Dh 850 – 1,200", items:[["Al Ain Zoo entry (3 adults, 2 kids; Nathania free)","~115"],["Safari / train / giraffe feeding (optional)","100 – 250"],["Lunch + dinner","500 – 700"],["Snacks & coffee","80"],["Fuel (~360 km) + Salik","140 – 170"],["Oasis, Mubazzarah, Jebel Hafeet","Free"]]},
- "2026-12-30":{t:"Dh 3,400 – 4,300", items:[["SeaWorld: 4 × Dh 375 (3 adults + Elnathan) + Jonathan junior Dh 290 if under 1.1 m; Nathania free","~1,790"],["Yas Island hotel, 1 night (family room or 2 rooms, peak week)","900 – 1,600"],["Lunch in the park + dinner at Yas Bay","600 – 850"],["Snacks & ice cream","80"],["Fuel + Salik","80"]]},
+ "2026-12-30":{t:"Dh 1,800 – 2,600", items:[["Mangrove boardwalk (adults from Dh 5; kids 6 and under free)","~25"],["National Aquarium: 5 tickets × ~Dh 94–110 (Nathania free)","470 – 550"],["Umm Al Emarat Park: 5 × Dh 10 entry","50"],["Animal feeding + pony/camel rides","60 – 90"],["Hotel near the Grand Mosque, 1 night","600 – 1,100"],["Lunch + dinner","500 – 750"],["Snacks","50"],["Fuel + Salik","80"]]},
  "2026-12-31":{t:"Dh 850 – 1,050", items:[["Grand Mosque","Free"],["Natural History Museum: 3 adults × Dh 70 (under-18s free)","210"],["Louvre: 3 adults (under-18s free; check online price)","~190"],["Lunch at Mamsha","300 – 400"],["Snacks","60"],["Fuel + Salik","80"]]},
  "2027-01-01":{t:"Dh 450 – 650", items:[["Ajman beach, Heart of Sharjah","Free"],["Al Noor Island tickets (approx.)","~150"],["Dinner at Al Majaz","250 – 400"],["Fuel + parking","50"]]},
  "2027-01-02":{t:"Dh 1,000 – 1,350", items:[["Miracle Garden: residents 3 × Dh 70 + 2 × Dh 50 + VAT (under-3s free)","~325"],["Butterfly Garden (optional)","~200"],["Abra ride","~6"],["Global Village: 5 × Dh 30 weekend tickets","~150"],["Global Village rides & games","150 – 250"],["Dinner at Global Village + snacks","250 – 350"],["Fuel + parking","70"]]}
@@ -870,7 +878,7 @@ const LOC = {
  jais:[25.938,56.131,"Ras Al Khaimah"], puro:[25.944,56.143,"Ras Al Khaimah"], dhayah:[25.884,56.061,"Ras Al Khaimah"], hamra26:[25.697,55.779,"Ras Al Khaimah"],
  badiyah:[25.439,56.354,"Fujairah"], snoopy:[25.492,56.364,"Fujairah"], fjfort:[25.139,56.337,"Fujairah"],
  masafi:[25.316,56.163,"Fujairah"], rafisah:[25.340,56.280,"Sharjah"], shees:[25.296,56.243,"Sharjah"], fjlunch:[25.125,56.350,"Fujairah"], honey:[24.800,56.130,"Dubai"],
- seaworld:[24.486,54.611,"Abu Dhabi"], yasbay:[24.466,54.604,"Abu Dhabi"], mubazzarah:[24.074,55.758,"Abu Dhabi"],
+ mangrove:[24.548,54.495,"Abu Dhabi"], aquarium:[24.401,54.497,"Abu Dhabi"], ummalemarat:[24.452,54.390,"Abu Dhabi"], mubazzarah:[24.074,55.758,"Abu Dhabi"],
  hatta:[24.783,56.115,"Dubai"], wadihub:[24.815,56.160,"Dubai"], hafeet:[24.057,55.778,"Abu Dhabi"],
  oasis:[24.219,55.762,"Abu Dhabi"], zoo:[24.174,55.736,"Abu Dhabi"], liwafest:[22.980,53.790,"Abu Dhabi"], moreeb:[22.975,53.785,"Abu Dhabi"],
  mamsha:[24.539,54.410,"Abu Dhabi"], nhm:[24.529,54.403,"Abu Dhabi"], louvre:[24.534,54.398,"Abu Dhabi"], mosque:[24.413,54.475,"Abu Dhabi"],
@@ -880,7 +888,7 @@ const LOC = {
 const STAYLOC = {
  "2026-12-24":HOME, "2026-12-25":RB, "2026-12-26":RB, "2026-12-27":HOME,
  "2026-12-28":HOME, "2026-12-29":HOME,
- "2026-12-30":[24.490,54.605,"Abu Dhabi","Yas Island hotel"], "2026-12-31":HOME, "2027-01-01":HOME, "2027-01-02":HOME
+ "2026-12-30":[24.405,54.490,"Abu Dhabi","Hotel near the Grand Mosque"], "2026-12-31":HOME, "2027-01-01":HOME, "2027-01-02":HOME
 };
 const FIXED = {hotel25:1};
 const PNOTE = {
@@ -1052,7 +1060,7 @@ document.getElementById("carplay").onclick = () => {
 };
 
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 21;
+const APPV = 22;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

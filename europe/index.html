@@ -854,6 +854,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .wh{border-top:1px solid var(--line);padding:9px 14px;font-size:13.5px;line-height:1.45}.wh b{display:block;color:#34556E}
 .opq{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0;font-size:14px}.opq small{display:block;color:var(--mute);font-size:12.5px}.opq button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 10px;font:inherit;font-size:12.5px;color:#A83A35}
 #own .mcard input{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:11px;padding:10px;margin-top:8px;background:#fff;color:var(--ink)}
+.stp summary{cursor:pointer;font-weight:700;font-size:15px;min-height:32px;display:flex;align-items:center;justify-content:space-between;list-style:none}.stp summary::-webkit-details-marker{display:none}.stp summary:after{content:"Show steps";font-size:12.5px;color:#34556E;flex:none;margin-left:10px}.stp[open] summary:after{content:"Hide"}
+.stp ol{margin:8px 0 10px;padding-left:22px;font-size:14px;line-height:1.5}.stp li{margin-bottom:6px}
 .tg{margin:18px 4px 0;font-size:16px}
 .op1{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:14px}
 .op1 small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;margin:3px 0 9px}
@@ -876,12 +878,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .ph .cr{position:absolute;right:8px;bottom:7px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:3px 8px;text-decoration:none}
 .mini .ph.th{width:60px;height:60px}.mini .tx{flex:1 1 130px}
 </style></head><body><div class="app">
- <div class="hero"><small>6 countries + Vatican City · v6</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
+ <div class="hero"><small>6 countries + Vatican City · v7</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
  <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div></div>
  <section id="v-trip"><div class="chips" id="chips"></div><div id="day"></div></section>
  <section id="v-map" class="sect hide"><h2>Route map</h2><div class="mchips" id="mchips"></div><div class="carbar"><button id="play" class="g">▶ Play route</button></div><div class="lgd"><span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" stroke="#C2571A" stroke-width="5" stroke-dasharray="1 8" stroke-linecap="round"/></svg>Our part (we arrange)</span><span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" stroke="#1F6B52" stroke-width="5" stroke-linecap="round"/></svg>Tour company</span></div><div id="map"></div><div id="carmsg" class="carmsg hide" aria-live="polite"></div>
   <p class="note" style="margin:8px 0 16px">Tap a day to zoom in, or a pin for map links. Square pins are ours, round pins are the tour. Lines and pins are approximate.</p>
-  <div id="mlist"></div><h2 style="margin-top:22px">Map and train apps</h2><div class="apps" id="apps"></div></section>
+  <div id="mlist"></div><h2 style="margin-top:22px" id="offh">Offline maps</h2><div id="off"></div><h2 style="margin-top:22px">Map and train apps</h2><div class="apps" id="apps"></div></section>
  <section id="v-own" class="sect hide"><h2>Own planning</h2>
   <div class="alert" style="margin:0 0 12px;background:#FBE9DE;color:#7A330B">🧳 <b>27–31 March is ours to arrange</b>, ourselves or with travel operators. The tour company takes over in Paris on the evening of 31 March.</div>
   <div class="note" id="ownText" style="margin:0 0 10px"></div><div id="own"></div></section>
@@ -900,7 +902,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <li><b>Phones:</b> many EU data plans leave out Switzerland. Check yours before you go.</li>
   <li><b>Weather:</b> expect cool, changeable days, with snow at the Bernina Pass and on Mount Titlis.</li>
   <li><b>Luggage:</b> you change trains several times, so one medium case each is much easier than one big one.</li>
-  <li><b>Offline maps:</b> in Google Maps, download each city before you fly.</li>
+  <li><b>Offline maps:</b> download each city before you fly. <a href="#" id="gooff" style="color:#34556E;font-weight:700">See the steps</a></li>
   <li><b>Emergency number</b> in every country here: 112.</li></ul>
   <button class="reset" id="reset">Reset all ticks</button><p class="note">Ticks and photos stay on this phone, in this browser. Place photos come from Wikipedia and Wikimedia Commons, belong to their photographers, and need the internet.</p></section>
 </div>
@@ -1328,6 +1330,21 @@ function renderTix(){
   $("tixText").textContent = `${n} of ${t} booked`;
   $("tix").querySelectorAll(".tick").forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(S[k])delete S[k]; else S[k]=1; save(); const y=scrollY; renderTix(); scrollTo(0,y); });
 }
+/* ---- offline maps ---- */
+const AREAS = [["o","Milan","Milan Italy"],["o","Lake Como: Varenna, Lenno and Bellagio","Bellagio Italy"],["o","Tirano","Tirano Italy"],["o","Zurich and Kilchberg","Zurich Switzerland"],["o","Paris, Disneyland and CDG Airport","Paris France"],
+ ["t","Brussels","Brussels Belgium"],["t","Amsterdam and Keukenhof","Amsterdam Netherlands"],["t","Frankfurt","Frankfurt am Main Germany"],["t","Singen and the Rhine Falls","Singen Hohentwiel Germany"],["t","Lucerne and Engelberg","Lucerne Switzerland"],["t","Interlaken and Lauterbrunnen","Interlaken Switzerland"],["t","Sirmione, Lake Garda","Sirmione Italy"],["t","Venice and Padua","Venice Italy"],["t","Pisa","Pisa Italy"],["t","Rome and Vatican City","Rome Italy"]];
+const STEPS = [
+ ["Apple Maps: use this one for walking", ["On Wi-Fi, open Apple Maps and search for the city, such as Milan.","Tap Download on the city's card. If you don't see it, tap More.","Drag the corners of the box to cover the hotel, the station and the places you'll visit.","Tap Download again and wait for it to finish.","To see your saved maps, tap your picture or initials next to the search bar, then Offline Maps."], "Needs iOS 17 or later."],
+ ["Google Maps: a good backup", ["On Wi-Fi, open Google Maps and check you are not in Incognito mode.","Tap your profile picture at the top right.","Tap Offline maps, then Select your own map.","Move and zoom the map until the box covers the whole area.","Tap Download.","In Offline maps, tap Settings and turn on Auto-update offline maps."], "Offline, it shows places and driving routes only. It has no walking or train directions."]];
+function renderOff(open){
+  const n = AREAS.filter((a,i)=>S["of:"+i]).length;
+  $("off").innerHTML = `<div class="alert" style="margin:0 0 12px">Do this at home on Wi-Fi, about a week before you fly, <b>on each phone</b>. Google's maps expire, so don't download them too early.</div>
+   ${STEPS.map(([t,l,note],i)=>`<details class="mcard stp" ${open&&open[i]?'open':''}><summary>${esc(t)}</summary><ol>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><div class="pw">${esc(note)}</div></details>`).join("")}
+   <div class="mcard"><h3>Test it before you leave</h3><ol class="aq"><li>Turn on Airplane Mode and turn off Wi-Fi.</li><li>Open the map app and zoom in on Milan. You should see street names.</li><li>Ask for walking directions from Milano Centrale to your hotel in Apple Maps.</li><li>Turn Airplane Mode off again.</li></ol></div>
+   <div class="pk" style="margin-top:12px"><h3>Areas to download · ${n} of ${AREAS.length}</h3>${[["o","🧳 Our part: do these first",OURS],["t","🚌 Tour part",TOUR]].map(([k,t,c])=>`<div class="lbk" style="color:${c};padding-top:6px">${t}</div>`+AREAS.map((a,i)=>a[0]!==k?"":`<label class="${S["of:"+i]?'on':''}"><input type="checkbox" data-k="of:${i}" ${S["of:"+i]?'checked':''}><div class="bt"><span>${esc(a[1])}</span></div>${lk(am(a[2]),"Apple ↗")}${lk(gm(a[2]),"Google ↗")}</label>`).join("")).join("")}</div>
+   <p class="note" style="margin-top:0">Boats, trains and live times still need the internet. Take a screenshot of each day's train times and hotel address.</p>`;
+  $("off").querySelectorAll("input").forEach(c=>c.onchange=()=>{ if(c.checked)S[c.dataset.k]=1; else delete S[c.dataset.k]; save(); const y=scrollY,o=[...document.querySelectorAll("#off details")].map(d=>d.open); renderOff(o); scrollTo(0,y); });
+}
 /* ---- own planning (27-31 March). Items with a key share their tick with the Tickets and Book tabs ---- */
 const DECIDE = [
  ["who","How many adults and children, and the children's ages","Every price, room and child fare depends on this."],
@@ -1378,7 +1395,7 @@ function renderOwn(){
 /* who runs each day: own() = we arrange it (up to Disneyland on 31 March), otherwise the tour company */
 const OURS = "#C2571A", TOUR = "#1F6B52", own = i => DAYS[i].d <= "2027-03-31", DC = DAYS.map((d,i) => own(i) ? OURS : TOUR), MD = DAYS.map((d,i)=>i).filter(i => PATH[DAYS[i].d]);
 let MAP=null, LAY=null, mday=-1, raf=0, TR=null, FIT=false;
-const APPS = [["Google Maps","Walking, trains and places. Download areas offline.","https://www.google.com/maps"],["Apple Maps","Built into iPhone.","https://maps.apple.com/"],["Citymapper","Best for metro and RER in Milan and Paris.","https://citymapper.com"],["SBB","Swiss trains, including Chur → Zurich.","https://www.sbb.ch/en"],["Trenord","Milan ↔ Varenna and Tirano.","https://www.trenord.it/en/"],["Lake Como ferries","Official boat timetable.","https://www.navigazionelaghi.it/en/"],["SNCF Connect","The Paris train.","https://www.sncf-connect.com/en-en/"],["Bonjour RATP","Paris RER and metro.","https://www.bonjour-ratp.fr/en/"]];
+const APPS = [["Google Maps","Walking, trains and places.","https://www.google.com/maps"],["Apple Maps","Built into iPhone.","https://maps.apple.com/"],["Citymapper","Best for metro and RER in Milan and Paris.","https://citymapper.com"],["SBB","Swiss trains, including Chur → Zurich.","https://www.sbb.ch/en"],["Trenord","Milan ↔ Varenna and Tirano.","https://www.trenord.it/en/"],["Lake Como ferries","Official boat timetable.","https://www.navigazionelaghi.it/en/"],["SNCF Connect","The Paris train.","https://www.sncf-connect.com/en-en/"],["Bonjour RATP","Paris RER and metro.","https://www.bonjour-ratp.fr/en/"]];
 $("apps").innerHTML = APPS.map(a=>`<a href="${a[2]}" target="_blank" rel="noopener">${a[0]} ↗<small>${a[1]}</small></a>`).join("");
 const sel = () => mday===-1 ? MD : mday===-2 ? MD.filter(own) : mday===-3 ? MD.filter(i=>!own(i)) : [mday];
 const pinsOf = i => DAYS[i].stops.filter(s => s.ll);
@@ -1443,10 +1460,11 @@ function openMap(){
   LAY=L.layerGroup().addTo(MAP); MAP.setView([47,8],5); drawMap(true); MAP.on("zoomend",()=>{ if(!FIT&&(!MAP._popup||!MAP._popup.isOpen())) drawMap(false); });
 }
 document.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".tabbar button").forEach(x=>x.classList.toggle("on",x===b)); ["trip","map","own","tix","book","pack","tips"].forEach(v=>$("v-"+v).classList.toggle("hide",v!==b.dataset.v)); scrollTo(0,0); if(b.dataset.v==="map")openMap(); if(b.dataset.v==="own")renderOwn(); if(b.dataset.v==="tix")renderTix(); if(b.dataset.v==="book")lists(); });
-$("reset").onclick=()=>{ if(confirm("Clear all ticks?")){S={};save();renderDay(false);lists();renderTix();renderOwn();} };
-renderDay(false); lists(); renderTix();
+$("reset").onclick=()=>{ if(confirm("Clear all ticks?")){S={};save();renderDay(false);lists();renderTix();renderOwn();renderOff();} };
+renderDay(false); lists(); renderTix(); renderOff();
+$("gooff").onclick = e => { e.preventDefault(); document.querySelector('.tabbar [data-v="map"]').click(); $("offh").scrollIntoView(); };
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 6;
+const APPV = 7;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

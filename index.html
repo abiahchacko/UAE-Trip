@@ -183,7 +183,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v18</small>
+    <small>Family road trip · v19</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -313,63 +313,60 @@ const DAYS = [
    {id:"carcheck", mini:1, n:"Car check: fuel, tyres, Salik", t:"Afternoon", tip:"Full tank before the long Al Ain → Liwa drive."},
    {id:"early28", mini:1, n:"Early night", t:"Evening", tip:"Leave by 7:30 tomorrow for Al Ain."}
   ], eat:[]},
- {d:"2026-12-29", w:"Tue", n:"29", m:"Dec", title:"Dubai → Al Ain → Liwa Festival", area:"Abu Dhabi emirate · Emirate 4 of 7",
-  stay:{n:"Liwa hotel", s:"Liwa · 1 night", q:"Liwa Oasis"},
+ {d:"2026-12-29", w:"Tue", n:"29", m:"Dec", title:"Al Ain day trip", area:"Al Ain (Abu Dhabi emirate) · Emirate 4 of 7",
+  stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
   stops:[
-   {id:"leave29", mini:1, n:"Leave Al Garhoud by 7:30", t:"7:30", dr:"1 h 30 m to Al Ain"},
-   {id:"oasis", n:"Al Ain Oasis", t:"9:15 – 10:00", lim:"45 m", q:"Al Ain Oasis", w:["Al Ain Oasis"], e:"🌴", tag:"UNESCO World Heritage",
+   {id:"leave29", mini:1, n:"Leave Al Garhoud", t:"8:00", dr:"1 h 30 m to Al Ain"},
+   {id:"oasis", n:"Al Ain Oasis", t:"9:30 – 10:30", lim:"1 h", q:"Al Ain Oasis", w:["Al Ain Oasis"], e:"🌴", tag:"UNESCO World Heritage",
     hl:"Shady paths through about 147,000 date palms, watered by ancient falaj channels.",
     h:"Part of the Cultural Sites of Al Ain, a UNESCO World Heritage Site since 2011. Its falaj system brings water underground from the mountains and dates back about 3,000 years. Al Ain is Sheikh Zayed's hometown.",
     tip:"Flat and pram-friendly."},
-   {id:"zoo", n:"Al Ain Zoo", t:"10:15 – 12:00", lim:"1 h 45 m", dr:"15 min", q:"Al Ain Zoo", w:["Al Ain Zoo"], e:"🦒", tag:"Kids' favourite",
+   {id:"zoo", n:"Al Ain Zoo", t:"10:45 – 13:00", lim:"2 h 15 m", dr:"15 min", q:"Al Ain Zoo", w:["Al Ain Zoo"], e:"🦒", tag:"Kids' favourite",
     hl:"Giraffe feeding, big cats, rhinos and an African safari area.",
     h:"Founded in 1968 on Sheikh Zayed's initiative, it's one of the largest zoos in the region and is known for its breeding of Arabian wildlife.",
     tip:"Use the shuttle or train to save little legs."},
-   {id:"drive29", mini:1, n:"Quick lunch, then drive to Liwa", t:"12:00 – 16:00", lim:"45 m lunch", dr:"3 h 30 m", tip:"The longest drive of the trip. Stop at Madinat Zayed if needed."},
-   {id:"liwafest", n:"Liwa International Festival", t:"16:30 – 20:30", lim:"4 h", q:"Tal Moreeb Liwa", w:["Liwa Oasis"], e:"🏜️", tag:"Festival · Tal Moreeb",
-    hl:"Desert motorsport, heritage village, camel and falcon displays, food stalls and shows under the dunes.",
-    h:"Liwa is one of the largest oases on the Arabian Peninsula, at the edge of the Empty Quarter (Rub' al Khali). It's the ancestral home of the Bani Yas tribe, whose rulers moved to Abu Dhabi island in the 1790s.",
-    tip:"Wrap up warm. Desert nights get cold."}
-  ],
-  eat:[
-   {n:"Liwa Festival food stalls", q:"Tal Moreeb Liwa", d:"Emirati street food, international food trucks, coffee and desserts."},
-   {n:"Al Ain Mall food court", q:"Al Ain Mall", d:"A quick lunch before the long drive."}
-  ]},
-
- {d:"2026-12-30", w:"Wed", n:"30", m:"Dec", title:"Moreeb Dune → Abu Dhabi", area:"Abu Dhabi",
-  stay:{n:"Saadiyat", s:"Abu Dhabi · 1 night", q:"Saadiyat Island Abu Dhabi"},
+   {id:"lunch29", mini:1, n:"Lunch in Al Ain", t:"13:15 – 14:30", lim:"1 h 15 m", q:"Al Fanar Restaurant Al Ain", tip:"Al Fanar or Solidaire. See Where to eat below."},
+   {id:"rest29", mini:1, n:"Slow afternoon: mall, park or nap in the car", t:"14:30 – 16:15", tip:"Al Jimi Mall is air-conditioned and has a play area."},
+   {id:"hafeet", n:"Jebel Hafeet at sunset", t:"16:45 – 18:00", lim:"1 h 15 m", dr:"30 min", q:"Jebel Hafeet summit", w:["Jebel Hafeet"], e:"🌄", tag:"Al Ain",
+    hl:"Drive about 11 km of hairpin bends up to the summit car park for a huge sunset over Al Ain.",
+    h:"At about 1,240 m it's the second-highest mountain in the UAE, on the border with Oman. Around its base are Bronze Age 'beehive' tombs about 5,000 years old.",
+    tip:"Sunset is around 5:40 PM."},
+   {id:"home29", mini:1, n:"Dinner, then drive home", t:"18:30 – 21:00", dr:"1 h 45 m", q:"Al Garhoud Dubai", tip:"Dinner at Mercure Grand Jebel Hafeet or on the way."}
+  ], eat:[]},
+ {d:"2026-12-30", w:"Wed", n:"30", m:"Dec", title:"Liwa desert → night in Abu Dhabi", area:"Liwa (Abu Dhabi emirate)",
+  stay:{n:"Abu Dhabi hotel", s:"Abu Dhabi · 1 night (Saadiyat or Corniche)", q:"Saadiyat Island Abu Dhabi"},
   stops:[
-   {id:"moreeb", n:"Moreeb Dune at sunrise", t:"6:50 – 7:50", lim:"1 h", q:"Moreeb Dune Liwa", w:["Moreeb Dune","Liwa Oasis"], e:"🌞", tag:"Liwa",
-    hl:"One of the tallest sand dunes in the world, about 300 m high, glowing orange at dawn.",
-    h:"Its steep 50-degree slope hosts famous hill-climb races during the Liwa festival. Tal Moreeb means 'scary mountain'.",
-    tip:"Use the carrier, not the pram, on sand."},
-   {id:"drive30", mini:1, n:"Breakfast & drive to Abu Dhabi", t:"8:30 – 11:30", dr:"2 h 30 m"},
-   {id:"mamsha", n:"Lunch: Mamsha Al Saadiyat", t:"12:00 – 13:15", lim:"1 h 15 m", q:"Mamsha Al Saadiyat", w:["Saadiyat Island"], e:"🍽️", tag:"Food",
-    hl:"Beachfront restaurants a short walk from the museums."},
-   {id:"nhm", n:"Natural History Museum Abu Dhabi", t:"13:30 – 15:30", lim:"2 h", q:"Natural History Museum Abu Dhabi", w:["Natural History Museum Abu Dhabi"], e:"🦖", tag:"Boys' highlight",
-    hl:"Dinosaur skeletons, including a famous T. rex, plus meteorites and the story of life on Earth.",
-    h:"Opened in late 2025 in Saadiyat Cultural District. It's one of the largest natural history museums in the region."},
-   {id:"louvre", n:"Louvre Abu Dhabi", t:"15:45 – 17:45", lim:"2 h", dr:"5 min", q:"Louvre Abu Dhabi", w:["Louvre Abu Dhabi"], e:"🏛️", tag:"Art & architecture",
-    hl:"The 'rain of light' under the giant lace-like dome. It's magical at sunset.",
-    h:"Opened in 2017 and designed by architect Jean Nouvel. It's the first museum outside France to carry the Louvre name, and its dome is made of nearly 8,000 metal stars.",
-    tip:"Pram-friendly."}
-  ],
-  eat:[
-   {n:"Mamsha Al Saadiyat", q:"Mamsha Al Saadiyat", d:"Beachfront lunch or dinner."},
-   {n:"Souk Qaryat Al Beri", q:"Souk Qaryat Al Beri", d:"Waterfront dinner with Grand Mosque views."}
-  ]},
-
- {d:"2026-12-31", w:"Thu", n:"31", m:"Dec", title:"Grand Mosque · Home for New Year", area:"Abu Dhabi → Dubai",
+   {id:"leave30", mini:1, n:"Pack overnight bags, leave Al Garhoud", t:"8:00", dr:"About 3 h 45 m to Liwa", tip:"The longest drive of the trip. Stop at a petrol station rest area halfway."},
+   {id:"lunch30", mini:1, n:"Lunch in Liwa", t:"12:00 – 13:00", q:"Liwa Hotel", tip:"Liwa Hotel restaurant, or the festival food stalls once they open."},
+   {id:"moreeb", n:"Moreeb Dune", t:"13:30 – 15:00", lim:"1 h 30 m", dr:"20 min", q:"Moreeb Dune Liwa", w:["Moreeb Dune","Liwa Oasis"], e:"🏜️", tag:"Liwa",
+    hl:"One of the tallest sand dunes in the world, about 300 m high, at the edge of the Empty Quarter.",
+    h:"Its steep 50-degree slope hosts famous hill-climb races during the Liwa festival. Tal Moreeb means 'scary mountain'. Liwa is the ancestral home of the Bani Yas tribe, whose rulers moved to Abu Dhabi island in the 1790s.",
+    tip:"Use the carrier, not the pram, on sand. Ask locally about a short guided buggy ride."},
+   {id:"liwafest", n:"Liwa International Festival", t:"15:30 – 18:00", lim:"2 h 30 m", q:"Tal Moreeb Liwa", w:["Liwa Oasis"], e:"🎪", tag:"Festival · Tal Moreeb",
+    hl:"Desert motorsport, heritage village, camel and falcon displays, food stalls and shows under the dunes. Sunset over the dunes around 5:40.",
+    h:"The festival runs every winter at Tal Moreeb, from mid-December into early January.",
+    tip:"Liwa Village opens in the late afternoon. Wrap up warm as the sun goes down."},
+   {id:"drive30", mini:1, n:"Drive to Abu Dhabi & check in", t:"18:00 – 20:30", dr:"2 h 30 m", q:"Saadiyat Island Abu Dhabi", tip:"Dinner on the way or at the hotel. Early night."}
+  ], eat:[]},
+ {d:"2026-12-31", w:"Thu", n:"31", m:"Dec", title:"Abu Dhabi → home for New Year", area:"Abu Dhabi → Dubai",
   stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
   stops:[
-   {id:"mosque", n:"Sheikh Zayed Grand Mosque", t:"9:00 – 10:30", lim:"1 h 30 m", dr:"20 min", q:"Sheikh Zayed Grand Mosque", w:["Sheikh Zayed Grand Mosque"], e:"🕌", tag:"Abu Dhabi icon",
+   {id:"mosque", n:"Sheikh Zayed Grand Mosque", t:"9:00 – 10:15", lim:"1 h 15 m", dr:"20 min", q:"Sheikh Zayed Grand Mosque", w:["Sheikh Zayed Grand Mosque"], e:"🕌", tag:"Abu Dhabi icon",
     hl:"82 white marble domes, one of the world's largest hand-knotted carpets, and huge crystal chandeliers.",
     h:"Completed in 2007 and envisioned by Sheikh Zayed, the UAE's founding president, who is buried on its grounds. It can hold more than 40,000 worshippers.",
     tip:"Go at opening. Long sleeves and trousers for everyone, and headscarves for the ladies."},
-   {id:"drive31", n:"Drive home to Dubai", mini:1, t:"11:00 – 12:30", dr:"1 h 30 m", q:"Al Garhoud Dubai", tip:"Leave by 11. Traffic builds later."},
-   {id:"nyservice", mini:1, n:"New Year's service", t:"Evening", tip:"Rest in the afternoon. It's a late night."}
+   {id:"nhm", n:"Natural History Museum Abu Dhabi", t:"10:45 – 12:15", lim:"1 h 30 m", dr:"25 min", q:"Natural History Museum Abu Dhabi", w:["Natural History Museum Abu Dhabi"], e:"🦖", tag:"Boys' highlight",
+    hl:"Dinosaur skeletons, including a famous T. rex, plus meteorites and the story of life on Earth.",
+    h:"Opened in late 2025 in Saadiyat Cultural District. It's one of the largest natural history museums in the region."},
+   {id:"mamsha", n:"Lunch: Mamsha Al Saadiyat", t:"12:20 – 13:15", lim:"55 m", q:"Mamsha Al Saadiyat", w:["Saadiyat Island"], e:"🍽️", tag:"Food",
+    hl:"Beachfront restaurants a short walk from the museums."},
+   {id:"louvre", n:"Louvre Abu Dhabi", t:"13:20 – 14:30", lim:"1 h 10 m", dr:"5 min", q:"Louvre Abu Dhabi", w:["Louvre Abu Dhabi"], e:"🏛️", tag:"Art & architecture",
+    hl:"The 'rain of light' under the giant lace-like dome.",
+    h:"Opened in 2017 and designed by architect Jean Nouvel. It's the first museum outside France to carry the Louvre name, and its dome is made of nearly 8,000 metal stars.",
+    tip:"Pram-friendly. Keep it short today."},
+   {id:"drive31", mini:1, n:"Drive home to Dubai", t:"14:45 – 16:15", dr:"1 h 30 m", q:"Al Garhoud Dubai", tip:"Leave by 3 PM. Traffic into Dubai builds through the evening."},
+   {id:"nyservice", mini:1, n:"New Year's service", t:"Evening", tip:"Rest before you go. It's a late night."}
   ], eat:[]},
-
  {d:"2027-01-01", w:"Fri", n:"1", m:"Jan", title:"Easy day · Ajman & Sharjah", area:"Ajman · Sharjah · Emirate 6 of 7",
   stay:{n:"Home", s:"Al Garhoud, Dubai", q:"Al Garhoud Dubai"},
   stops:[
@@ -443,11 +440,12 @@ const EAT = {
   {n:"Al Meshwar", q:"Al Meshwar Restaurant Fujairah", top:1, dish:"Lebanese mixed grill & mezze", d:"If you'd rather eat in Fujairah city before the dam."}],
  "2026-12-28":[],
  "2026-12-29":[
-  {n:"Al Fanar, Al Ain (lunch)", q:"Al Fanar Restaurant Al Ain", top:1, dish:"Chicken machboos", d:"A hearty lunch before the long drive."},
-  {n:"Liwa Festival food stalls", q:"Tal Moreeb Liwa", top:1, dish:"Luqaimat (sweet date-syrup dumplings) & karak chai", d:"Emirati street food, food trucks, coffee and dessert kiosks."}],
+  {n:"Al Fanar Restaurant & Café, Al Ain", q:"Al Fanar Restaurant Al Ain", top:1, dish:"Emirati machboos (spiced rice with chicken or lamb)", d:"A crowd favourite for authentic Emirati food in old-village decor."},
+  {n:"Solidaire, Al Jimi Mall", q:"Solidaire Restaurant Al Jimi Mall Al Ain", top:1, dish:"Butter chicken, Hyderabadi biryani & gulab jamun", d:"Top-rated Indian restaurant in Al Ain."},
+  {n:"Mercure Grand Jebel Hafeet", q:"Mercure Grand Jebel Hafeet", dish:"Dinner with a mountain view", d:"Hotel restaurant near the summit, after sunset."}],
  "2026-12-30":[
-  {n:"Mamsha Al Saadiyat", q:"Mamsha Al Saadiyat", dish:"Beachfront lunch", d:"Choice of restaurants a short walk from the museums."},
-  {n:"Souk Qaryat Al Beri", q:"Souk Qaryat Al Beri", top:1, dish:"Waterfront dinner with mosque views", d:"Canal-side restaurants facing the Grand Mosque."}],
+  {n:"Liwa Hotel restaurant", q:"Liwa Hotel", dish:"Lunch after the long drive", d:"In Mezaira'a, the main Liwa town."},
+  {n:"Liwa Festival food stalls", q:"Tal Moreeb Liwa", top:1, dish:"Luqaimat (sweet date-syrup dumplings) & karak chai", d:"Emirati street food, food trucks, coffee and dessert kiosks."}],
  "2027-01-01":[
   {n:"Gazebo, Sharjah", q:"Gazebo Restaurant Sharjah", top:1, dish:"Mutton dum biryani", d:"One of Sharjah's best-known Mughlai restaurants."},
   {n:"Al Bait Al Baghdadi", q:"Al Bait Al Baghdadi Sharjah", top:1, dish:"Masgouf (wood-fired Iraqi fish)", d:"Generous portions."},
@@ -457,7 +455,10 @@ const EAT = {
   {n:"Calicut Paragon, Karama", q:"Calicut Paragon Karama", top:1, dish:"Malabar biryani & appam with stew", d:"The famous Kerala restaurant."},
   {n:"Al Ustad Special Kebab", q:"Al Ustad Special Kebab", top:1, dish:"Chelo kebab with saffron rice", d:"A Bur Dubai classic since 1978, 10 min from Al Fahidi."},
   {n:"Arabian Tea House, Al Fahidi", q:"Arabian Tea House Al Fahidi", top:1, dish:"Emirati breakfast & luqaimat", d:"A courtyard café in the old quarter."},
-  {n:"Global Village food stalls", q:"Global Village Dubai", dish:"Churros, luqaimat & world street food", d:"Dinner on the go."}]
+  {n:"Global Village food stalls", q:"Global Village Dubai", dish:"Churros, luqaimat & world street food", d:"Dinner on the go."}],
+ "2026-12-31":[
+  {n:"Mamsha Al Saadiyat", q:"Mamsha Al Saadiyat", dish:"Beachfront lunch", d:"A short walk from the museums."},
+  {n:"Souk Qaryat Al Beri", q:"Souk Qaryat Al Beri", top:1, dish:"Waterfront brunch with mosque views", d:"Canal-side restaurants facing the Grand Mosque."}]
 };
 DAYS.forEach(d => { if (EAT[d.d]) d.eat = EAT[d.d]; });
 
@@ -475,18 +476,19 @@ const SNACK = {
   {n:"Shees Park café", q:"Shees Park Khor Fakkan", dish:"Karak & snacks with mountain views", d:"Before the drive home."}],
  "2026-12-28":[],
  "2026-12-29":[
-  {n:"Saddle Café, Al Ain", q:"Saddle Cafe Al Ain", dish:"Coffee & breakfast", d:"A popular café stop before the zoo."},
-  {n:"Liwa Festival kiosks", q:"Tal Moreeb Liwa", dish:"Luqaimat, karak chai & Arabic coffee with dates", d:"Coffee and dessert kiosks across the festival grounds."}],
+  {n:"Saddle Café, Al Ain", q:"Saddle Cafe Al Ain", dish:"Coffee & breakfast", d:"A popular café stop before the Oasis."}],
  "2026-12-30":[
-  {n:"Café Arabia, Abu Dhabi", q:"Cafe Arabia Abu Dhabi", dish:"Camel-milk latte & Arabic breakfast", d:"A cosy Abu Dhabi favourite in a villa."},
-  {n:"Louvre Abu Dhabi café", q:"Louvre Abu Dhabi", dish:"Coffee under the dome", d:"Break between galleries."}],
+  {n:"Liwa Festival kiosks", q:"Tal Moreeb Liwa", dish:"Luqaimat, karak chai & Arabic coffee with dates", d:"Coffee and dessert kiosks across the festival grounds."}],
  "2027-01-01":[
   {n:"Al Rajwah Cafeteria, Sharjah", q:"Al Rajwah Cafeteria Sharjah", dish:"Bombay sandwiches & chaat", d:"Famous for Indian street food."},
   {n:"Al Ashiyah Cafeteria, Sharjah", q:"Al Ashiyah Cafeteria Sharjah", dish:"Chapli kebab", d:"Hearty Pakistani snacks at very fair prices."}],
  "2027-01-02":[
   {n:"XVA Café, Al Fahidi", q:"XVA Cafe Al Fahidi", dish:"Mint lemonade & vegetarian bites", d:"A quiet courtyard café inside an art gallery in the old quarter."},
   {n:"Al Seef waterfront", q:"Al Seef Dubai", dish:"Karak chai & luqaimat by the Creek", d:"Heritage-style promenade with cafés, next to Al Fahidi."},
-  {n:"Global Village dessert stalls", q:"Global Village Dubai", dish:"Luqaimat, churros & Turkish ice cream", d:"Sweet end to the trip."}]
+  {n:"Global Village dessert stalls", q:"Global Village Dubai", dish:"Luqaimat, churros & Turkish ice cream", d:"Sweet end to the trip."}],
+ "2026-12-31":[
+  {n:"Café Arabia, Abu Dhabi", q:"Cafe Arabia Abu Dhabi", dish:"Camel-milk latte & Arabic breakfast", d:"A cosy Abu Dhabi favourite, if you want breakfast out."},
+  {n:"Louvre Abu Dhabi café", q:"Louvre Abu Dhabi", dish:"Coffee under the dome", d:"A quick break."}]
 };
 
 
@@ -579,6 +581,8 @@ function stopHTML(day, s){
 
 /* ---------- WHERE EACH EATERY IS (area · approx. distance) ---------- */
 const EATLOC = {
+ "Liwa Hotel restaurant":"Mezaira'a, Liwa · ~20 min from Moreeb Dune",
+ "Mercure Grand Jebel Hafeet":"Near the top of Jebel Hafeet, Al Ain",
  "Al Rafisah Dam restaurant":"Al Rafisah Dam, Khor Fakkan (Sharjah) · at the dam",
  "Rafisah Dam ice-cream shop":"Al Rafisah Dam, Khor Fakkan (Sharjah)",
  "Shees Park café":"Shees Park, Khor Fakkan (Sharjah)",
@@ -664,9 +668,9 @@ const ROAD = {
  "2026-12-26":["Al Hamra → Jebel Jais","Jebel Jais → Dhayah Fort","Dhayah Fort → Al Hamra"],
  "2026-12-27":["Al Hamra → Masafi (mountain road)","Masafi → Fujairah","Fujairah → Khor Fakkan","Rafisah Dam → Wadi Shees","Khor Fakkan Road → Dubai (home)"],
  "2026-12-28":["At home: rest day"],
- "2026-12-29":["Al Ain Oasis → Al Ain Zoo","Al Ain → Liwa (desert road)"],
- "2026-12-30":["Liwa → Abu Dhabi","Saadiyat: museum → Louvre"],
- "2026-12-31":["Abu Dhabi → Dubai (home)"],
+ "2026-12-29":["Dubai → Al Ain","Al Ain Oasis → Al Ain Zoo","Al Ain → Jebel Hafeet","Al Ain → Dubai (home)"],
+ "2026-12-30":["Dubai → Liwa (desert road)","Moreeb Dune → festival","Liwa → Abu Dhabi"],
+ "2026-12-31":["Hotel → Grand Mosque","Grand Mosque → Saadiyat","Abu Dhabi → Dubai (home)"],
  "2027-01-01":["Dubai → Ajman","Ajman → Sharjah","Sharjah → Dubai (home)"],
  "2027-01-02":["Home → Miracle Garden","Miracle Garden → home","Home → Al Fahidi","Al Fahidi → Global Village"]
 };
@@ -777,9 +781,9 @@ const SHOTS = {
  "2026-12-26":["Clip of the zig-zag road up Jebel Jais (from the passenger seat)","Wide panorama from the viewing deck","Kids in jackets, breath in the cold air","Jais Sledder ride, filmed from the side or as a POV clip","Lunch at 1484 with the valley behind","Climbing the steps at Dhayah Fort, then the view of the palm groves from the top","Beach sunset at Al Hamra, with the boys running in slow-mo"],
  "2026-12-27":["Last look at Al Hamra as you leave","Mountain road clip on the way to Masafi","Colourful stalls at Masafi","Fujairah Fort, a wide shot","Rafisah Dam: wide shot of the lake and mountains","Kayak POV clip with the boys paddling","Shees Park waterfall","Valley view from the Shees viewing deck","Tunnels on Khor Fakkan Road (passenger only)","Kids asleep in the car"],
  "2026-12-28":["Laundry and repacking: a fun intermission clip for the video"],
- "2026-12-29":["Looking up into the palm canopy at Al Ain Oasis","Close-up of the falaj water channel","Giraffe feeding at the zoo, with the kids' faces reacting","A dead-straight desert road to the horizon (clip)","Liwa festival: lights, crowds, food stalls","Desert motorsport in slow-mo"],
- "2026-12-30":["Moreeb Dune sunrise: a 20 s steady clip or time-lapse","Footprints in the sand","Kids sliding or rolling down a dune (slow-mo)","Dinosaur skeleton with the kids standing in front for scale","Louvre dome: the 'rain of light' looking up","Louvre reflections on the water at sunset"],
- "2026-12-31":["Grand Mosque: a centred, symmetrical shot of the main domes","Reflection pools and a chandelier close-up","Family photo in modest dress at the mosque","Last road clip heading home","New Year's: the service, if photos are allowed, or the midnight fireworks"],
+ "2026-12-29":["Looking up into the palm canopy at Al Ain Oasis","Close-up of the falaj water channel","Giraffe feeding at the zoo, with the kids reacting","Jebel Hafeet: the hairpin road from the top","Family silhouette at sunset","City lights of Al Ain after dark"],
+ "2026-12-30":["A dead-straight desert road to the horizon (clip)","First sight of the giant red dunes","Moreeb Dune with the family small in the frame for scale","Footprints and kids rolling down the sand (slow-mo)","Festival: lights, crowds, food stalls","Sunset over the dunes"],
+ "2026-12-31":["Grand Mosque: a centred, symmetrical shot of the main domes","Reflection pools and a chandelier close-up","Family photo in modest dress at the mosque","Dinosaur skeleton with the kids in front for scale","Louvre dome: the rain of light looking up","Last road clip heading home","New Year: the service, if photos are allowed, or the midnight fireworks"],
  "2027-01-01":["Footprints on Ajman beach","Butterflies close-up at Al Noor Island (try macro)","Al Noor Island lights at dusk","Lanes of the Heart of Sharjah","Al Majaz fountain show clip"],
  "2027-01-02":["Miracle Garden: kids under a flower arch, the giant flower plane, the heart tunnel","Butterfly landing on a hand","Abra ride POV across the Creek, with the wind towers","Global Village: Ferris wheel at night, food stalls, a fireworks clip","Final family photo: 'The End'"]
 };
@@ -848,8 +852,8 @@ const LOC = {
 };
 const STAYLOC = {
  "2026-12-24":HOME, "2026-12-25":RB, "2026-12-26":RB, "2026-12-27":HOME,
- "2026-12-28":HOME, "2026-12-29":[23.130,53.770,"Abu Dhabi","Liwa hotel"],
- "2026-12-30":[24.548,54.435,"Abu Dhabi","Saadiyat hotel"], "2026-12-31":HOME, "2027-01-01":HOME, "2027-01-02":HOME
+ "2026-12-28":HOME, "2026-12-29":HOME,
+ "2026-12-30":[24.548,54.435,"Abu Dhabi","Abu Dhabi hotel"], "2026-12-31":HOME, "2027-01-01":HOME, "2027-01-02":HOME
 };
 const FIXED = {hotel25:1};
 const PNOTE = {
@@ -1021,7 +1025,7 @@ document.getElementById("carplay").onclick = () => {
 };
 
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 18;
+const APPV = 19;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

@@ -135,6 +135,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 .lb .bar{display:flex;gap:10px}
 .lb button{border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer}
 .lb .del{background:#B3261E;color:#fff}.lb .cls{background:#fff;color:#111}
+.cost summary{list-style:none;cursor:pointer}.cost summary::-webkit-details-marker{display:none}.cost summary h4:after{content:" ▾";color:var(--mute)}
 .shots summary{list-style:none;cursor:pointer}.shots summary::-webkit-details-marker{display:none}
 .shots summary h4:after{content:" ▾";color:var(--mute)}
 .shots .row.shot{cursor:pointer}.shots .row.shot input{width:20px;height:20px;accent-color:var(--ok);flex:none}
@@ -183,7 +184,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-syst
 <body>
 <div class="app">
   <div class="hero">
-    <small>Family road trip · v20</small>
+    <small>Family road trip · v21</small>
     <h1>All 7 Emirates</h1>
     <p>24 Dec 2026 – 2 Jan 2027 · Elijah, Abiah, Elnathan, Jonathan, Nathania &amp; Pritha</p>
     <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div>
@@ -795,6 +796,22 @@ const SHOTS = {
  "2027-01-01":["Footprints on Ajman beach","Butterflies close-up at Al Noor Island (try macro)","Al Noor Island lights at dusk","Lanes of the Heart of Sharjah","Al Majaz fountain show clip"],
  "2027-01-02":["Miracle Garden: kids under a flower arch, the giant flower plane, the heart tunnel","Butterfly landing on a hand","Abra ride POV across the Creek, with the wind towers","Global Village: Ferris wheel at night, food stalls, a fireworks clip","Final family photo: 'The End'"]
 };
+
+/* ---------- ESTIMATED COST PER DAY (AED, 3 adults + kids 7, 5, 1) ---------- */
+const COST = {
+ "2026-12-29":{t:"Dh 850 – 1,200", items:[["Al Ain Zoo entry (3 adults, 2 kids; Nathania free)","~115"],["Safari / train / giraffe feeding (optional)","100 – 250"],["Lunch + dinner","500 – 700"],["Snacks & coffee","80"],["Fuel (~360 km) + Salik","140 – 170"],["Oasis, Mubazzarah, Jebel Hafeet","Free"]]},
+ "2026-12-30":{t:"Dh 3,400 – 4,300", items:[["SeaWorld: 4 × Dh 375 (3 adults + Elnathan) + Jonathan junior Dh 290 if under 1.1 m; Nathania free","~1,790"],["Yas Island hotel, 1 night (family room or 2 rooms, peak week)","900 – 1,600"],["Lunch in the park + dinner at Yas Bay","600 – 850"],["Snacks & ice cream","80"],["Fuel + Salik","80"]]},
+ "2026-12-31":{t:"Dh 850 – 1,050", items:[["Grand Mosque","Free"],["Natural History Museum: 3 adults × Dh 70 (under-18s free)","210"],["Louvre: 3 adults (under-18s free; check online price)","~190"],["Lunch at Mamsha","300 – 400"],["Snacks","60"],["Fuel + Salik","80"]]},
+ "2027-01-01":{t:"Dh 450 – 650", items:[["Ajman beach, Heart of Sharjah","Free"],["Al Noor Island tickets (approx.)","~150"],["Dinner at Al Majaz","250 – 400"],["Fuel + parking","50"]]},
+ "2027-01-02":{t:"Dh 1,000 – 1,350", items:[["Miracle Garden: residents 3 × Dh 70 + 2 × Dh 50 + VAT (under-3s free)","~325"],["Butterfly Garden (optional)","~200"],["Abra ride","~6"],["Global Village: 5 × Dh 30 weekend tickets","~150"],["Global Village rides & games","150 – 250"],["Dinner at Global Village + snacks","250 – 350"],["Fuel + parking","70"]]}
+};
+function costHTML(d){
+  const c = COST[d.d]; if (!c) return "";
+  return `<details class="eat cost"><summary><h4>💰 Estimated cost today · ${esc(c.t)}</h4></summary>` +
+    c.items.map(([a,b]) => `<div class="row"><div class="tx">${esc(a)}</div><div style="font-weight:700;white-space:nowrap">${/Free/.test(b)?esc(b):"Dh "+esc(b)}</div></div>`).join("") +
+    `<div class="row"><div class="tx" style="font-size:12px">Rough guide only. Ticket prices from official sites where available; food, hotel and fuel are estimates.</div></div></details>`;
+}
+
 function shotsHTML(d){
   const list = SHOTS[d.d] || []; if (!list.length) return "";
   const done = list.filter((_, i) => S["sh:"+d.d+":"+i]).length;
@@ -813,6 +830,7 @@ function renderDay(scroll){
     <div class="dayhead"><h2>${esc(d.title)}</h2><div class="sub"><span>📍 ${esc(d.area)}</span></div></div>
     <div class="stayline"><div class="ph th" ${wAttr(STAYPIC[d.stay.q])}>🛏️</div><div class="tx"><a class="gname" href="${gmaps(d.stay.q)}" target="_blank" rel="noopener"><b>${esc(d.stay.n)} ↗</b></a>${esc(d.stay.s)}</div><a class="wzs" href="${waze(d.stay.q)}" target="_blank" rel="noopener">Waze</a></div>
     <div class="album" id="album"></div>
+    ${costHTML(d)}
     ${shotsHTML(d)}
     <div class="tl">${d.stops.map(s => stopHTML(d, s)).join("")}</div>${eat}${snackHTML(SNACK[d.d])}`;
   document.querySelectorAll("#day [data-k].btn, #day .ck").forEach(b => b.onclick = () => {
@@ -1034,7 +1052,7 @@ document.getElementById("carplay").onclick = () => {
 };
 
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 20;
+const APPV = 21;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

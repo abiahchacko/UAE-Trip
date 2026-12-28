@@ -844,6 +844,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .pill{white-space:normal}
 .pill.op{background:#FBF1E4;color:#70400F;font-weight:700}
 .reg{font-size:12.5px;color:#34556E;font-weight:600;margin:3px 0 1px;line-height:1.35}
+.tg{margin:18px 4px 0;font-size:16px}
+.op1{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:14px}
+.op1 small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;margin:3px 0 9px}
+.op1 .wzs{display:inline-block;padding:9px 12px}
+.r1{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:3px}
+.kd{font-size:12px;font-weight:700;color:#34556E}.pr{font-size:16px;white-space:nowrap}
+.tk .pw{margin-top:12px}.tk.on .btn.tick{background:var(--ok);color:#fff}
 .meals{margin:8px 14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5}
 .maps{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .maps a{flex:1 1 auto;text-align:center;min-height:42px;display:flex;align-items:center;justify-content:center;border:1px solid #C9D1DA;border-radius:11px;padding:8px 9px;font-size:12.5px;font-weight:700;color:#34556E;text-decoration:none;background:#fff;white-space:nowrap}
@@ -859,12 +866,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .ph .cr{position:absolute;right:8px;bottom:7px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:3px 8px;text-decoration:none}
 .mini .ph.th{width:60px;height:60px}.mini .tx{flex:1 1 130px}
 </style></head><body><div class="app">
- <div class="hero"><small>6 countries + Vatican City · v3</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
+ <div class="hero"><small>6 countries + Vatican City · v4</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
  <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div></div>
  <section id="v-trip"><div class="chips" id="chips"></div><div id="day"></div></section>
  <section id="v-map" class="sect hide"><h2>Route map</h2><div class="mchips" id="mchips"></div><div class="carbar"><button id="play" class="g">▶ Play route</button></div><div id="map"></div><div id="carmsg" class="carmsg hide" aria-live="polite"></div>
   <p class="note" style="margin:8px 0 16px">Tap a day to zoom in, or a pin for map links. Lines and pins are approximate.</p>
   <h2>Map and train apps</h2><div class="apps" id="apps"></div><div id="mlist"></div></section>
+ <section id="v-tix" class="sect hide"><h2>Tickets we book ourselves</h2>
+  <div class="alert" style="margin:0 0 12px">These are the flights and trains <b>we need to book on our own</b>. The group tour runs from Paris on 31 March to Rome on 9 April and doesn't cover them, except perhaps the flight home.</div>
+  <div class="note" id="tixText" style="margin:0 0 4px"></div><div id="tix"></div>
+  <p class="note">Guide prices for one adult, one way, looked up on 28 December 2026. Some are for nearby dates. Fares change daily, and bags may cost extra.</p></section>
  <section id="v-book" class="sect hide"><h2>Things to book</h2><div class="note" id="bookText" style="margin:-6px 0 12px"></div><div id="book"></div></section>
  <section id="v-pack" class="sect hide"><h2>Packing list</h2><div class="note" id="packText" style="margin:-6px 0 12px"></div><div id="pack"></div></section>
  <section id="v-tips" class="sect hide"><h2>Good to know</h2><ul class="tips">
@@ -880,7 +891,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <li><b>Emergency number</b> in every country here: 112.</li></ul>
   <button class="reset" id="reset">Reset all ticks</button><p class="note">Ticks and photos stay on this phone, in this browser. Place photos come from Wikipedia and Wikimedia Commons, belong to their photographers, and need the internet.</p></section>
 </div>
-<nav class="tabbar"><button data-v="trip" class="on"><i>🗺️</i>Trip</button><button data-v="map"><i>🧭</i>Map</button><button data-v="book"><i>🎟️</i>Book</button><button data-v="pack"><i>🎒</i>Packing</button><button data-v="tips"><i>💡</i>Tips</button></nav>
+<nav class="tabbar"><button data-v="trip" class="on"><i>🗺️</i>Trip</button><button data-v="map"><i>🧭</i>Map</button><button data-v="tix"><i>✈️</i>Tickets</button><button data-v="book"><i>🎟️</i>Book</button><button data-v="pack"><i>🎒</i>Packing</button><button data-v="tips"><i>💡</i>Tips</button></nav>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -1038,7 +1049,7 @@ const DAYS = [
 const BOOK = [
  {g:"Do first", items:[
   ["Schengen visa dates","The tour package includes the visa. Ask for it to run from 28 March to 10 April at least, not just the tour dates.",""],
-  ["Flights: ask the tour company first","Airline tickets are in the package, up to a budget. Ask for Dubai → Milan landing 28 March, and Rome → Dubai on the evening of 9 April.",""],
+  ["Flights: ask the tour company first","Airline tickets are in the package, up to a budget. Ask if they can switch ours to Dubai → Milan and Rome → Dubai. Don't skip a flight on their ticket, or the return may be cancelled. Prices are in the Tickets tab.",""],
   ["Bernina Express seats, 29 March 14:24","Reservation plus ticket for each person. Easter fills up.","https://tickets.rhb.ch/en"],
   ["Villa del Balbianello, 28 March","Booking is required. 2027 dates were not out when this was made.","https://www.villadelbalbianello.it"]]},
  {g:"Trains", items:[
@@ -1272,6 +1283,38 @@ function lists(){
     $(box).querySelectorAll("input").forEach(c => c.onchange = () => { if(c.checked)S[c.dataset.k]=1; else delete S[c.dataset.k]; save(); const y=scrollY; lists(); scrollTo(0,y); }); };
   go("book","bookText",BOOK,"bk:","done"); go("pack","packText",PACK,"pk:","packed");
 }
+
+/* ---- tickets we book ourselves: guide prices per adult, one way, looked up 28 Dec 2026 ---- */
+const GF = (a,b,d) => "https://www.google.com/travel/flights?q=" + encodeURIComponent(`One way flights from ${a} to ${b} on ${d}`);
+const TIX = [
+ {g:"✈️ Flights", items:[
+  {id:"dxbmil", n:"Dubai → Milan", when:"Sun 28 March · early morning", live:GF("DXB","Milan","2027-03-28"),
+   note:"Lands early enough for Lake Como only if you arrive by about 9:00.",
+   o:[{k:"Direct", a:"Emirates to Malpensa", p:"from AED 1,300", d:"Leaves about 04:20, lands 8:20–9:00. The price was for another date.", u:"https://www.emirates.com/ae/english/", best:1},
+      {k:"1 stop", a:"Pegasus to Bergamo, via Istanbul", p:"about AED 665", d:"Price seen for 26 March. Check the landing time and the bag fee.", u:"https://www.flypgs.com/en"},
+      {k:"Direct, day before", a:"Air Arabia, Sharjah to Bergamo", p:"about AED 1,106", d:"Price seen for 23 March. Last winter the Saturday flight was 16:40 → 20:40. On 27 March it means one extra hotel night in Milan.", u:"https://www.airarabia.com/en"}]},
+  {id:"romdxb", n:"Rome → Dubai", when:"Fri 9 April · after 20:30", live:GF("FCO","DXB","2027-04-09"), ask:1,
+   note:"The tour package lists airline tickets, so this may already be covered. Book it only if the tour company says it isn't.",
+   o:[{k:"Direct", a:"ITA Airways", p:"about AED 1,547", d:"Price seen for 10 April. Emirates also flies direct, usually at 22:10 in summer.", u:"https://www.ita-airways.com/en_ae"},
+      {k:"1 stop", a:"Wizz Air Malta", p:"about AED 660", d:"Price seen for 10 April. Check the departure time and the bag fee.", u:"https://wizzair.com/en-gb"}]}]},
+ {g:"🚆 Trains", items:[
+  {id:"miltir", n:"Milan → Tirano", when:"Mon 29 March · 9:20", o:[{k:"Direct", a:"Trenord regional train", p:"€12.50", d:"Fixed price, so no rush. Normally direct, but check for track work.", u:"https://www.trenord.it/en/", best:1}]},
+  {id:"tirzrh", n:"Tirano → Zurich", when:"Mon 29 March · 14:24", note:"Children under 6 travel free without their own seat, and under 16 pay half on normal tickets. The Bernina Express seat fee is full price for everyone.",
+   o:[{k:"Fewest changes", a:"Bernina Express, one change in Chur", p:"from CHF 92", d:"Saver Day Pass from CHF 52 plus the CHF 40 seat fee.", u:"https://tickets.rhb.ch/en", best:1},
+      {k:"More changes", a:"Regional trains, same scenic line", p:"from CHF 52", d:"Saver Day Pass, no seat fee. Ordinary windows and 2 or more changes.", u:"https://www.sbb.ch/en"}]},
+  {id:"zrhpar", n:"Zurich → Paris", when:"Tue 30 March · 18:34", note:"The cheapest seats sell out first, so book this one early.",
+   o:[{k:"Direct", a:"TGV Lyria", p:"from CHF 47", d:"4 h 10. A limited starting price, not on every train.", u:"https://www.tgv-lyria.com/", best:1},
+      {k:"2–3 changes", a:"SBB, regional and TGV mix", p:"about US$199", d:"Slower and dearer on the date checked, so not worth it.", u:"https://www.sbb.ch/en"}]}]}
+];
+function renderTix(){
+  let t=0,n=0;
+  $("tix").innerHTML = TIX.map(g=>`<h3 class="tg">${g.g}</h3>`+g.items.map(x=>{ const k="tk:"+x.id,on=!!S[k]; t++; if(on)n++;
+    return `<div class="mcard tk ${on?'on':''}"><h3>${esc(x.n)}</h3><div class="sb">${esc(x.when)}</div><span class="pill ${x.ask?'op':'tt'}">${x.ask?'Ask the tour company first':'We book this ourselves'}</span>
+     ${x.o.map(o=>`<div class="op1"><div class="r1"><span class="kd">${esc(o.k)}</span><b class="pr">${esc(o.p)}</b></div><b>${esc(o.a)}</b>${o.best?' <span class="pill lim">Suggested</span>':''}<small>${esc(o.d)}</small>${lk(o.u,"Open site ↗","wzs")}</div>`).join("")}
+     ${x.note?`<div class="pw">${esc(x.note)}</div>`:""}<div class="acts">${x.live?lk(x.live,"Live prices ↗","btn gg"):""}<button class="btn tick" data-k="${k}">${on?'✓ Booked':'Mark booked'}</button></div></div>`; }).join("")).join("");
+  $("tixText").textContent = `${n} of ${t} booked`;
+  $("tix").querySelectorAll(".tick").forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(S[k])delete S[k]; else S[k]=1; save(); const y=scrollY; renderTix(); scrollTo(0,y); });
+}
 /* ---- map ---- */
 const DC = ["#7A8590","#B4532A","#2F6DA8","#2E8068","#8A4FA0","#C0446A","#B98514","#D0581E","#5C7F2B","#1F8A99","#4B5BA6","#A33B3B","#7B5E3B","#6B3FA0"], MD = DAYS.map((d,i)=>i).filter(i => PATH[DAYS[i].d]);
 let MAP=null, LAY=null, mday=-1, raf=0, TR=null, FIT=false;
@@ -1311,11 +1354,11 @@ function openMap(){
   [["Milan",MIL],["Zurich",ZRH],["Paris",GDL],["Brussels",[50.85,4.35]],["Amsterdam",AMS],["Frankfurt",FRA],["Venice",[45.434,12.34]],["Pisa",[43.72,10.4]],["Rome",[41.9,12.49]]].forEach(([n,p])=>L.tooltip({permanent:true,direction:"center",offset:[0,24],className:"elab",interactive:false}).setLatLng(p).setContent(n).addTo(MAP));
   LAY=L.layerGroup().addTo(MAP); MAP.setView([47,8],5); drawMap(true); MAP.on("zoomend",()=>{ if(!FIT&&(!MAP._popup||!MAP._popup.isOpen())) drawMap(false); });
 }
-document.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".tabbar button").forEach(x=>x.classList.toggle("on",x===b)); ["trip","map","book","pack","tips"].forEach(v=>$("v-"+v).classList.toggle("hide",v!==b.dataset.v)); scrollTo(0,0); if(b.dataset.v==="map")openMap(); });
-$("reset").onclick=()=>{ if(confirm("Clear all ticks?")){S={};save();renderDay(false);lists();} };
-renderDay(false); lists();
+document.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".tabbar button").forEach(x=>x.classList.toggle("on",x===b)); ["trip","map","tix","book","pack","tips"].forEach(v=>$("v-"+v).classList.toggle("hide",v!==b.dataset.v)); scrollTo(0,0); if(b.dataset.v==="map")openMap(); });
+$("reset").onclick=()=>{ if(confirm("Clear all ticks?")){S={};save();renderDay(false);lists();renderTix();} };
+renderDay(false); lists(); renderTix();
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 3;
+const APPV = 4;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

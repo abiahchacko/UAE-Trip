@@ -856,6 +856,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #own .mcard input{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:11px;padding:10px;margin-top:8px;background:#fff;color:var(--ink)}
 .stp summary{cursor:pointer;font-weight:700;font-size:15px;min-height:32px;display:flex;align-items:center;justify-content:space-between;list-style:none}.stp summary::-webkit-details-marker{display:none}.stp summary:after{content:"Show steps";font-size:12.5px;color:#34556E;flex:none;margin-left:10px}.stp[open] summary:after{content:"Hide"}
 .stp ol{margin:8px 0 10px;padding-left:22px;font-size:14px;line-height:1.5}.stp li{margin-bottom:6px}
+.cys{display:flex;flex-wrap:wrap;gap:7px}.cy{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:13.5px;font-weight:700}.cy i{display:inline-flex;gap:3px}
+.cty u{display:inline-block;width:9px;height:9px;text-decoration:none}.cty u.a{background:#C2571A;border-radius:2px}.cty u.b{background:#1F6B52;border-radius:50%}
+.cty summary{cursor:pointer;font-size:13px;font-weight:700;color:#34556E;padding:13px 0 3px}.cr2{border-top:1px solid var(--line);padding:8px 0;margin-top:6px;font-size:14px}.cr2 small{display:block;color:var(--mute);font-size:13px;line-height:1.5}
 .tg{margin:18px 4px 0;font-size:16px}
 .op1{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:14px}
 .op1 small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;margin:3px 0 9px}
@@ -878,10 +881,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .ph .cr{position:absolute;right:8px;bottom:7px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:3px 8px;text-decoration:none}
 .mini .ph.th{width:60px;height:60px}.mini .tx{flex:1 1 130px}
 </style></head><body><div class="app">
- <div class="hero"><small>6 countries + Vatican City · v7</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
+ <div class="hero"><small>7 countries · v8</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
  <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div></div>
  <section id="v-trip"><div class="chips" id="chips"></div><div id="day"></div></section>
- <section id="v-map" class="sect hide"><h2>Route map</h2><div class="mchips" id="mchips"></div><div class="carbar"><button id="play" class="g">▶ Play route</button></div><div class="lgd"><span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" stroke="#C2571A" stroke-width="5" stroke-dasharray="1 8" stroke-linecap="round"/></svg>Our part (we arrange)</span><span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" stroke="#1F6B52" stroke-width="5" stroke-linecap="round"/></svg>Tour company</span></div><div id="map"></div><div id="carmsg" class="carmsg hide" aria-live="polite"></div>
+ <section id="v-map" class="sect hide"><div class="mcard cty" style="margin:0 0 16px"><h3>7 countries</h3><div class="sb"><u class=a></u> Our part: 3 &nbsp; <u class=b></u> Tour: all 7</div><div class="cys"><span class="cy">🇮🇹 Italy<i><u class=a></u><u class=b></u></i></span><span class="cy">🇨🇭 Switzerland<i><u class=a></u><u class=b></u></i></span><span class="cy">🇫🇷 France<i><u class=a></u><u class=b></u></i></span><span class="cy">🇧🇪 Belgium<i><u class=b></u></i></span><span class="cy">🇳🇱 Netherlands<i><u class=b></u></i></span><span class="cy">🇩🇪 Germany<i><u class=b></u></i></span><span class="cy">🇻🇦 Vatican City<i><u class=b></u></i></span></div><details><summary>Places in each country</summary><div class="cr2"><b>🇮🇹 Italy</b><small><u class=a></u> Milan, Lake Como, Tirano</small><small><u class=b></u> Lake Garda, Venice, Padua, Pisa, Rome</small></div><div class="cr2"><b>🇨🇭 Switzerland</b><small><u class=a></u> Bernina Express, Zurich</small><small><u class=b></u> Rhine Falls, Lucerne, Mount Titlis, Interlaken</small></div><div class="cr2"><b>🇫🇷 France</b><small><u class=a></u> Paris, Disneyland</small><small><u class=b></u> Paris city tour</small></div><div class="cr2"><b>🇧🇪 Belgium</b><small><u class=b></u> Brussels</small></div><div class="cr2"><b>🇳🇱 Netherlands</b><small><u class=b></u> Amsterdam, Keukenhof</small></div><div class="cr2"><b>🇩🇪 Germany</b><small><u class=b></u> Frankfurt, Black Forest, Singen</small></div><div class="cr2"><b>🇻🇦 Vatican City</b><small><u class=b></u> St. Peter's Basilica</small></div></details></div><h2>Route map</h2><div class="mchips" id="mchips"></div><div class="carbar"><button id="play" class="g">▶ Play route</button></div><div class="lgd"><span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" stroke="#C2571A" stroke-width="5" stroke-dasharray="1 8" stroke-linecap="round"/></svg>Our part (we arrange)</span><span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" stroke="#1F6B52" stroke-width="5" stroke-linecap="round"/></svg>Tour company</span></div><div id="map"></div><div id="carmsg" class="carmsg hide" aria-live="polite"></div>
   <p class="note" style="margin:8px 0 16px">Tap a day to zoom in, or a pin for map links. Square pins are ours, round pins are the tour. Lines and pins are approximate.</p>
   <div id="mlist"></div><h2 style="margin-top:22px" id="offh">Offline maps</h2><div id="off"></div><h2 style="margin-top:22px">Map and train apps</h2><div class="apps" id="apps"></div></section>
  <section id="v-own" class="sect hide"><h2>Own planning</h2>
@@ -1464,7 +1467,7 @@ $("reset").onclick=()=>{ if(confirm("Clear all ticks?")){S={};save();renderDay(f
 renderDay(false); lists(); renderTix(); renderOff();
 $("gooff").onclick = e => { e.preventDefault(); document.querySelector('.tabbar [data-v="map"]').click(); $("offh").scrollIntoView(); };
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 7;
+const APPV = 8;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

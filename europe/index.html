@@ -843,6 +843,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .pill.tt{background:#E2EFE7;color:#2C6146;font-weight:700}
 .pill{white-space:normal}
 .pill.op{background:#FBF1E4;color:#70400F;font-weight:700}
+.reg{font-size:12.5px;color:#34556E;font-weight:600;margin:3px 0 1px;line-height:1.35}
 .meals{margin:8px 14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5}
 .maps{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .maps a{flex:1 1 auto;text-align:center;min-height:42px;display:flex;align-items:center;justify-content:center;border:1px solid #C9D1DA;border-radius:11px;padding:8px 9px;font-size:12.5px;font-weight:700;color:#34556E;text-decoration:none;background:#fff;white-space:nowrap}
@@ -858,7 +859,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .ph .cr{position:absolute;right:8px;bottom:7px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:3px 8px;text-decoration:none}
 .mini .ph.th{width:60px;height:60px}.mini .tx{flex:1 1 130px}
 </style></head><body><div class="app">
- <div class="hero"><small>6 countries + Vatican City · v2</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
+ <div class="hero"><small>6 countries + Vatican City · v3</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
  <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div></div>
  <section id="v-trip"><div class="chips" id="chips"></div><div id="day"></div></section>
  <section id="v-map" class="sect hide"><h2>Route map</h2><div class="mchips" id="mchips"></div><div class="carbar"><button id="play" class="g">▶ Play route</button></div><div id="map"></div><div id="carmsg" class="carmsg hide" aria-live="polite"></div>
@@ -1098,6 +1099,9 @@ const PATH = {
  "2027-04-09":[ROM,[41.9022,12.4539],[41.8902,12.4922],[41.9009,12.4833],[41.9060,12.4828],[41.7999,12.2462]]
 };
 
+/* state / region and country */
+const REG = {"packup": "Dubai, United Arab Emirates", "dxb": "Dubai, United Arab Emirates", "mxp": "Lombardy, Italy", "drop": "Lombardy, Italy", "tovar": "Lombardy, Italy", "varenna": "Lombardy, Italy", "villa": "Lombardy, Italy", "bellagio": "Lombardy, Italy", "tomil": "Lombardy, Italy", "totir": "Lombardy, Italy", "tirano": "Lombardy, Italy", "garda": "Lombardy, Italy", "bernina": "Lombardy, Italy → Canton of Graubünden, Switzerland", "chur": "Canton of Graubünden, Switzerland → Canton of Zurich, Switzerland", "zhnight": "Canton of Zurich, Switzerland", "bags30": "Canton of Zurich, Switzerland", "lindt": "Canton of Zurich, Switzerland", "oldtown": "Canton of Zurich, Switzerland", "lakezh": "Canton of Zurich, Switzerland", "tgv": "Canton of Zurich, Switzerland → Île-de-France, France", "rer": "Île-de-France, France", "lock": "Île-de-France, France", "disney": "Île-de-France, France", "bagsout": "Île-de-France, France", "tourhotel": "Île-de-France, France", "eiffel": "Île-de-France, France", "seine": "Île-de-France, France", "champs": "Île-de-France, France", "notredame": "Île-de-France, France", "eiffelnight": "Île-de-France, France", "grandplace": "Brussels-Capital Region, Belgium", "manneken": "Brussels-Capital Region, Belgium", "atomium": "Brussels-Capital Region, Belgium", "toams": "Brussels-Capital Region, Belgium → North Holland, Netherlands", "keukenhof": "South Holland, Netherlands", "canal": "North Holland, Netherlands", "tofra": "North Holland, Netherlands → Hesse, Germany", "frankfurt": "Hesse, Germany", "cuckoo": "Baden-Württemberg, Germany", "rhinefalls": "Canton of Schaffhausen, Switzerland", "brunnen": "Canton of Schwyz → Canton of Lucerne, Switzerland", "lucerne": "Canton of Lucerne, Switzerland", "titlis": "Canton of Obwalden, Switzerland", "interlaken": "Canton of Bern, Switzerland", "grindelwald": "Canton of Bern, Switzerland", "lauterbrunnen": "Canton of Bern, Switzerland", "grandcanal": "Veneto, Italy", "stmarks": "Veneto, Italy", "gondola": "Veneto, Italy", "anthony": "Veneto, Italy", "pisa": "Tuscany, Italy", "torome": "Tuscany, Italy → Lazio, Italy", "vatican": "Vatican City (its own country, inside Rome)", "colosseum": "Lazio, Italy", "trevi": "Lazio, Italy", "spanish": "Lazio, Italy", "fco": "Lazio, Italy"}, REGSTAY = {"2027-03-28": "Lombardy, Italy", "2027-03-29": "Canton of Zurich, Switzerland", "2027-03-30": "Île-de-France, France", "2027-03-31": "Île-de-France, France", "2027-04-01": "Île-de-France, France", "2027-04-02": "North Holland, Netherlands", "2027-04-03": "Hesse, Germany", "2027-04-04": "Baden-Württemberg, Germany", "2027-04-05": "Baden-Württemberg, Germany", "2027-04-06": "Lombardy, Italy", "2027-04-07": "Veneto, Italy", "2027-04-08": "Lazio, Italy"}, REGEAT = {"Mercato Centrale Milano": "Lombardy, Italy", "Lakeside lunch in Varenna": "Lombardy, Italy", "Pizzoccheri in Tirano": "Lombardy, Italy", "Zeughauskeller, Zurich": "Canton of Zurich, Switzerland", "Confiserie Sprüngli, Paradeplatz": "Canton of Zurich, Switzerland", "Food hall at Zürich HB": "Canton of Zurich, Switzerland", "Disney Village": "Île-de-France, France"};
+const regHTML = r => r ? `<div class="reg">📍 ${esc(r)}</div>` : "";
 let S = {}; try { S = JSON.parse(localStorage.getItem("eur27") || "{}") || {}; } catch(e) {}
 const save = () => { try { localStorage.setItem("eur27", JSON.stringify(S)); } catch(e) {} };
 const $ = id => document.getElementById(id), E = encodeURIComponent;
@@ -1239,9 +1243,9 @@ function renderChips(){
 function stopHTML(d,s){
   const k = key(d,s), done = !!S[k];
   const pills = `${s.inc?`<span class="pill tt">✓ In the tour</span>`:""}${s.opt?`<span class="pill op">Optional · extra cost</span>`:""}${s.t?`<span class="pill ${s.tt?'tt':''}">🕘 ${esc(s.t)}</span>`:""}${s.dr?`<span class="pill">${esc(s.dr)}</span>`:""}`;
-  if (s.mini) return `<div class="item ${done?'done':''}"><span class="pin"></span><div class="mini"><div class="ck" role="checkbox" aria-checked="${done}" aria-label="Done: ${esc(s.n)}" tabindex="0" data-k="${k}">${done?'✓':''}</div>${s.p?`<div class="ph th" ${wAttr(s.w)} data-s="${esc(s.p)}">📷</div>`:""}<div class="tx"><b>${esc(s.n)}</b><div class="meta" style="margin:4px 0 3px">${pills}</div>${s.tip?`<span>${esc(s.tip)}</span>`:""}</div>${mapsHTML(s)}</div></div>`;
+  if (s.mini) return `<div class="item ${done?'done':''}"><span class="pin"></span><div class="mini"><div class="ck" role="checkbox" aria-checked="${done}" aria-label="Done: ${esc(s.n)}" tabindex="0" data-k="${k}">${done?'✓':''}</div>${s.p?`<div class="ph th" ${wAttr(s.w)} data-s="${esc(s.p)}">📷</div>`:""}<div class="tx"><b>${esc(s.n)}</b>${regHTML(REG[s.id])}<div class="meta" style="margin:4px 0 3px">${pills}</div>${s.tip?`<span>${esc(s.tip)}</span>`:""}</div>${mapsHTML(s)}</div></div>`;
   return `<div class="item ${done?'done':''}"><span class="pin"></span><div class="card"><div class="ph" ${wAttr(s.w)} data-s="${esc(s.p||s.q||s.n)}">${s.e||"📍"}${s.tag?`<span class="tag">${esc(s.tag)}</span>`:""}${s.lim?`<span class="lim">⏱ ${esc(s.lim)}</span>`:""}</div><div class="cb">
-    <a class="gname" href="${gs(s.q||s.n)}" target="_blank" rel="noopener"><h3>${esc(s.n)} ↗</h3></a><div class="meta">${pills}</div>
+    <a class="gname" href="${gs(s.q||s.n)}" target="_blank" rel="noopener"><h3>${esc(s.n)} ↗</h3></a>${regHTML(REG[s.id])}<div class="meta">${pills}</div>
     <div class="hl">${esc(s.hl)}</div>${s.tip?`<div class="tip">💡 ${esc(s.tip)}</div>`:""}${s.h?`<div class="more"><b>A little history</b><br>${esc(s.h)}</div>`:""}
     ${mapsHTML(s)}<div class="acts" style="margin-top:8px"><button class="btn tick" data-k="${k}">${done?'✓ Done':'Mark done'}</button>${lk("https://www.youtube.com/results?search_query="+E((s.q||s.n)+" travel"),"▶ YouTube","btn gg")}${s.h?`<button class="btn inf" aria-label="History">📖</button>`:""}</div></div></div></div>`;
 }
@@ -1251,9 +1255,9 @@ function renderDay(scroll){
   const d = DAYS[cur]; renderChips();
   $("day").innerHTML = `<div class="dayhead"><span class="who ${d.solo?'':'g'}">${d.solo?'Just us':'With the group'}</span><h2>${esc(d.title)}</h2><div class="sub"><span>📍 ${esc(d.area)}</span></div></div>
    ${d.alert?`<div class="alert">⚠️ ${esc(d.alert)}</div>`:""}
-   <div class="stayline" style="flex-wrap:wrap"><div class="ph th" ${wAttr(d.stay.w)}>${cur?'🛏️':'✈️'}</div><div class="tx"><b>${esc(d.stay.n)}</b>${esc(d.stay.s)}</div>${d.stay.q?`<div style="flex-basis:100%;margin-top:-6px">${mapsHTML(d.stay)}</div>`:""}</div>
+   <div class="stayline" style="flex-wrap:wrap"><div class="ph th" ${wAttr(d.stay.w)}>${cur?'🛏️':'✈️'}</div><div class="tx"><b>${esc(d.stay.n)}</b>${regHTML(REGSTAY[d.d])}${esc(d.stay.s)}</div>${d.stay.q?`<div style="flex-basis:100%;margin-top:-6px">${mapsHTML(d.stay)}</div>`:""}</div>
    ${d.meals?`<div class="meals">🍛 ${d.meals.split(" · ").map(esc).join("<br>🍛 ")}</div>`:""}<div class="tl" style="padding-top:14px">${d.stops.map(s=>stopHTML(d,s)).join("")}</div>
-   ${d.eat?`<div class="eat"><h4>🍽 Where to eat</h4>${d.eat.map(f=>`<div class="row"><div class="ph th" data-s="${esc(f.p)}">🍽️</div><div class="tx"><a class="gname" href="${gs(f.q)}" target="_blank" rel="noopener"><b>${esc(f.n)} ↗</b></a><span class="dish">Try: ${esc(f.dish)}</span>${esc(f.d)}</div><div class="eb">${lk(gm(f.q),"Google Maps","wzs")}</div></div>`).join("")}</div>`:""}
+   ${d.eat?`<div class="eat"><h4>🍽 Where to eat</h4>${d.eat.map(f=>`<div class="row"><div class="ph th" data-s="${esc(f.p)}">🍽️</div><div class="tx"><a class="gname" href="${gs(f.q)}" target="_blank" rel="noopener"><b>${esc(f.n)} ↗</b></a>${regHTML(REGEAT[f.n])}<span class="dish">Try: ${esc(f.dish)}</span>${esc(f.d)}</div><div class="eb">${lk(gm(f.q),"Google Maps","wzs")}</div></div>`).join("")}</div>`:""}
    ${shotsHTML(d)}<div class="album" id="album"></div>`;
   const tog = b => { const k = b.dataset.k; if (S[k]) delete S[k]; else S[k]=1; save(); const y = scrollY; renderDay(false); scrollTo(0,y); };
   document.querySelectorAll("#day .btn.tick, #day .ck").forEach(b => { b.onclick = () => tog(b); if (b.className==="ck") b.onkeydown = e => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); tog(b); } }; });
@@ -1277,9 +1281,9 @@ const pinsOf = i => DAYS[i].stops.filter(s => s.ll);
 function drawMap(fit){
   if (!MAP) return; LAY.clearLayers(); const all = mday<0, pts=[], P=[];
   (all?MD:[mday]).forEach(i => { const p = PATH[DAYS[i].d]; L.polyline(p,{color:"#fff",weight:7,opacity:.85}).addTo(LAY); L.polyline(p,{color:DC[i],weight:4}).addTo(LAY); pts.push(...p);
-    if (!all) pinsOf(i).forEach((s,j)=>P.push({ll:s.ll,t:j+1,c:DC[i],z:27,h:`<b class="t">${esc(s.n)}</b>${s.t?"<br>🕘 "+esc(s.t):""}${mapsHTML(s)}`}));
-    const st = DAYS[i].stay; if (st.ll && !all) P.push({ll:st.ll,t:"🛏️",c:"#4A5563",z:28,sq:1,h:`<b class="t">${esc(st.n)}</b><br>${esc(st.s)}${mapsHTML(st)}`}); });
-  if (all) MD.forEach(i=>{ const s=DAYS[i].stops.find(x=>x.hi); if (s) P.push({ll:s.ll,t:DAYS[i].n,c:DC[i],z:25,h:`<b class="t">${esc(s.n)}</b><br>${DAYS[i].w} ${DAYS[i].n} ${DAYS[i].m}${mapsHTML(s)}`}); });
+    if (!all) pinsOf(i).forEach((s,j)=>P.push({ll:s.ll,t:j+1,c:DC[i],z:27,h:`<b class="t">${esc(s.n)}</b>${regHTML(REG[s.id])}${s.t?"<br>🕘 "+esc(s.t):""}${mapsHTML(s)}`}));
+    const st = DAYS[i].stay; if (st.ll && !all) P.push({ll:st.ll,t:"🛏️",c:"#4A5563",z:28,sq:1,h:`<b class="t">${esc(st.n)}</b>${regHTML(REGSTAY[DAYS[i].d])}<br>${esc(st.s)}${mapsHTML(st)}`}); });
+  if (all) MD.forEach(i=>{ const s=DAYS[i].stops.find(x=>x.hi); if (s) P.push({ll:s.ll,t:DAYS[i].n,c:DC[i],z:25,h:`<b class="t">${esc(s.n)}</b>${regHTML(REG[s.id])}<br>${DAYS[i].w} ${DAYS[i].n} ${DAYS[i].m}${mapsHTML(s)}`}); });
   if (fit) { FIT=true; MAP.fitBounds(L.latLngBounds(pts).pad(.12),{maxZoom:12,animate:false}); FIT=false; }
   const q = P.map((p,i)=>{const a=MAP.latLngToLayerPoint(p.ll);return{x:a.x+i*.01,y:a.y-i*.013,ox:a.x,oy:a.y}});
   for(let r=0;r<60;r++)for(let a=0;a<q.length;a++)for(let b=a+1;b<q.length;b++){const n=(P[a].z+P[b].z)/2+1,dx=q[b].x-q[a].x,dy=q[b].y-q[a].y,l=Math.hypot(dx,dy)||.01;if(l<n){const m=(n-l)/2/l;q[a].x-=dx*m;q[a].y-=dy*m;q[b].x+=dx*m;q[b].y+=dy*m;}}
@@ -1288,7 +1292,7 @@ function drawMap(fit){
 function mapUI(){
   $("mchips").innerHTML = `<button class="mc ${mday<0?'on':''}" data-m="-1">Whole trip</button>`+MD.map(i=>`<button class="mc ${mday===i?'on':''}" data-m="${i}"><i style="background:${DC[i]}"></i>${DAYS[i].n} ${DAYS[i].m}</button>`).join("");
   document.querySelectorAll("#mchips .mc").forEach(b=>b.onclick=()=>{halt();mday=+b.dataset.m;mapUI();drawMap(true);});
-  $("mlist").innerHTML = (mday<0?MD:[mday]).map(i=>`<div class="mcard"><h3><i style="background:${DC[i]}"></i>${DAYS[i].w} ${DAYS[i].n} ${DAYS[i].m}</h3><div class="sb">${esc(DAYS[i].area)}</div>${pinsOf(i).map((s,j)=>`<div class="leg"><span class="no" style="background:${DC[i]}">${j+1}</span><div class="tx">${esc(s.n)}<small>${esc(s.t||(s.opt?"Optional":""))}</small></div>${lk(gm(s.q),"Google Maps","wzs")}</div>`).join("")}</div>`).join("");
+  $("mlist").innerHTML = (mday<0?MD:[mday]).map(i=>`<div class="mcard"><h3><i style="background:${DC[i]}"></i>${DAYS[i].w} ${DAYS[i].n} ${DAYS[i].m}</h3><div class="sb">${esc(DAYS[i].area)}</div>${pinsOf(i).map((s,j)=>`<div class="leg"><span class="no" style="background:${DC[i]}">${j+1}</span><div class="tx">${esc(s.n)}${regHTML(REG[s.id])}<small>${esc(s.t||(s.opt?"Optional":""))}</small></div>${lk(gm(s.q),"Google Maps","wzs")}</div>`).join("")}</div>`).join("");
 }
 function halt(){ cancelAnimationFrame(raf); raf=0; if(TR)TR.remove(); TR=null; $("play").textContent="▶ Play route"; $("carmsg").classList.add("hide"); }
 $("play").onclick=()=>{ if(raf){halt();return;} if(!MAP)return; drawMap(true);
@@ -1311,7 +1315,7 @@ document.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>{ document.
 $("reset").onclick=()=>{ if(confirm("Clear all ticks?")){S={};save();renderDay(false);lists();} };
 renderDay(false); lists();
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 2;
+const APPV = 3;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

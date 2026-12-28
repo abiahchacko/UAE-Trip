@@ -849,6 +849,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .ph1{color:#fff;border-radius:14px;padding:12px 14px;margin:20px 0 0}.ph1 b{display:block;font-size:16px}.ph1 span{font-size:13px;line-height:1.4;display:block;margin-top:2px}
 .ow{font-size:12.5px;font-weight:700;margin:3px 0}.ow.o{color:#A3440F}.ow.t{color:#1F6B52}
 #brief{width:100%;font:inherit;font-size:16px;line-height:1.45;border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff;color:var(--ink);resize:vertical}
+.owd{border-left:5px solid #C2571A}.owd ul,.aq{margin:2px 14px 10px;padding-left:18px;font-size:13.5px;line-height:1.5}.aq{margin:4px 0 0}.owd li,.aq li{margin-bottom:5px}
+.lbk{font-size:12px;font-weight:700;color:#8F3D0E;padding:2px 14px 6px}
+.wh{border-top:1px solid var(--line);padding:9px 14px;font-size:13.5px;line-height:1.45}.wh b{display:block;color:#34556E}
+.opq{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0;font-size:14px}.opq small{display:block;color:var(--mute);font-size:12.5px}.opq button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 10px;font:inherit;font-size:12.5px;color:#A83A35}
+#own .mcard input{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:11px;padding:10px;margin-top:8px;background:#fff;color:var(--ink)}
 .tg{margin:18px 4px 0;font-size:16px}
 .op1{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:14px}
 .op1 small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;margin:3px 0 9px}
@@ -862,7 +867,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .maps a.g{background:#EAF6FA;border-color:#A9D6E5;color:#1E5468}
 .mini{flex-wrap:wrap}.mini .maps{flex-basis:100%;margin-top:0}.mini .tx{flex:1 1 200px}
 .mini .ck{width:36px;height:36px}
-.tabbar button{max-width:120px;min-height:48px}
+.tabbar button{max-width:120px;min-height:48px;min-width:0;padding:4px 0;font-size:10.5px;white-space:nowrap}
 .apps{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 14px}
 .apps a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
 .apps small{display:block;font-weight:400;color:var(--mute);font-size:12px;margin-top:2px;line-height:1.35}
@@ -871,12 +876,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .ph .cr{position:absolute;right:8px;bottom:7px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:3px 8px;text-decoration:none}
 .mini .ph.th{width:60px;height:60px}.mini .tx{flex:1 1 130px}
 </style></head><body><div class="app">
- <div class="hero"><small>6 countries + Vatican City · v5</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
+ <div class="hero"><small>6 countries + Vatican City · v6</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
  <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div></div>
  <section id="v-trip"><div class="chips" id="chips"></div><div id="day"></div></section>
  <section id="v-map" class="sect hide"><h2>Route map</h2><div class="mchips" id="mchips"></div><div class="carbar"><button id="play" class="g">▶ Play route</button></div><div class="lgd"><span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" stroke="#C2571A" stroke-width="5" stroke-dasharray="1 8" stroke-linecap="round"/></svg>Our part (we arrange)</span><span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" stroke="#1F6B52" stroke-width="5" stroke-linecap="round"/></svg>Tour company</span></div><div id="map"></div><div id="carmsg" class="carmsg hide" aria-live="polite"></div>
   <p class="note" style="margin:8px 0 16px">Tap a day to zoom in, or a pin for map links. Square pins are ours, round pins are the tour. Lines and pins are approximate.</p>
   <div id="mlist"></div><h2 style="margin-top:22px">Map and train apps</h2><div class="apps" id="apps"></div></section>
+ <section id="v-own" class="sect hide"><h2>Own planning</h2>
+  <div class="alert" style="margin:0 0 12px;background:#FBE9DE;color:#7A330B">🧳 <b>27–31 March is ours to arrange</b>, ourselves or with travel operators. The tour company takes over in Paris on the evening of 31 March.</div>
+  <div class="note" id="ownText" style="margin:0 0 10px"></div><div id="own"></div></section>
  <section id="v-tix" class="sect hide"><h2>Tickets we book ourselves</h2>
   <div class="alert" style="margin:0 0 12px">These are the flights and trains <b>we need to book on our own</b>. The group tour runs from Paris on 31 March to Rome on 9 April and doesn't cover them, except perhaps the flight home.</div>
   <div class="note" id="tixText" style="margin:0 0 4px"></div><div id="tix"></div>
@@ -896,7 +904,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <li><b>Emergency number</b> in every country here: 112.</li></ul>
   <button class="reset" id="reset">Reset all ticks</button><p class="note">Ticks and photos stay on this phone, in this browser. Place photos come from Wikipedia and Wikimedia Commons, belong to their photographers, and need the internet.</p></section>
 </div>
-<nav class="tabbar"><button data-v="trip" class="on"><i>🗺️</i>Trip</button><button data-v="map"><i>🧭</i>Map</button><button data-v="tix"><i>✈️</i>Tickets</button><button data-v="book"><i>🎟️</i>Book</button><button data-v="pack"><i>🎒</i>Packing</button><button data-v="tips"><i>💡</i>Tips</button></nav>
+<nav class="tabbar"><button data-v="trip" class="on"><i>🗺️</i>Trip</button><button data-v="map"><i>🧭</i>Map</button><button data-v="own"><i>🧳</i>Own plan</button><button data-v="tix"><i>✈️</i>Tickets</button><button data-v="book"><i>🎟️</i>Book</button><button data-v="pack"><i>🎒</i>Packing</button><button data-v="tips"><i>💡</i>Tips</button></nav>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -1283,7 +1291,7 @@ function renderDay(scroll){
 }
 function lists(){
   const go = (box, txt, groups, pre, word) => { let t=0,n=0;
-    $(box).innerHTML = groups.map((g,gi)=>`<div class="pk"><h3>${esc(g.g)}</h3>${g.items.map((x,i)=>{ const a=Array.isArray(x)?x:[x], k=pre+gi+"-"+i; t++; if(S[k])n++; return `<label class="${S[k]?'on':''}"><input type="checkbox" data-k="${k}" ${S[k]?'checked':''}><div class="bt"><span>${esc(a[0])}</span>${a[1]?`<small>${esc(a[1])}</small>`:""}</div>${a[2]?lk(a[2],"Open ↗"):""}</label>`; }).join("")}</div>`).join("");
+    $(box).innerHTML = groups.map((g,gi)=>`<div class="pk"><h3>${esc(g.g)}</h3>${g.items.map((x,i)=>{ const a=Array.isArray(x)?x:[x], k0=pre+gi+"-"+i, k=({"bk:0-2":"tk:tirzrh","bk:1-0":"tk:zrhpar"})[k0]||k0; t++; if(S[k])n++; return `<label class="${S[k]?'on':''}"><input type="checkbox" data-k="${k}" ${S[k]?'checked':''}><div class="bt"><span>${esc(a[0])}</span>${a[1]?`<small>${esc(a[1])}</small>`:""}</div>${a[2]?lk(a[2],"Open ↗"):""}</label>`; }).join("")}</div>`).join("");
     $(txt).textContent = `${n} of ${t} ${word}`;
     $(box).querySelectorAll("input").forEach(c => c.onchange = () => { if(c.checked)S[c.dataset.k]=1; else delete S[c.dataset.k]; save(); const y=scrollY; lists(); scrollTo(0,y); }); };
   go("book","bookText",BOOK,"bk:","done"); go("pack","packText",PACK,"pk:","packed");
@@ -1320,6 +1328,52 @@ function renderTix(){
   $("tixText").textContent = `${n} of ${t} booked`;
   $("tix").querySelectorAll(".tick").forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(S[k])delete S[k]; else S[k]=1; save(); const y=scrollY; renderTix(); scrollTo(0,y); });
 }
+/* ---- own planning (27-31 March). Items with a key share their tick with the Tickets and Book tabs ---- */
+const DECIDE = [
+ ["who","How many adults and children, and the children's ages","Every price, room and child fare depends on this."],
+ ["fly","Fly early on Sunday 28 March, or on the evening of the 27th","The evening flight needs one more hotel night in Milan, but you start Lake Como rested."],
+ ["how","One travel operator for everything, or book parts ourselves","Trains are easy to book online. Operators help most with flights, hotels and transfers."],
+ ["dis","Disneyland with the group or on our own","The tour lists it as an optional extra on 31 March. Ask before buying tickets."],
+ ["bud","Our budget for these days","Tell operators the figure, so they don't quote too high."]];
+const TASK = [
+ ["bk:4-0","Can we join the group in Paris on 31 March, and is there a charge?"],
+ ["own:swap","Can their flight ticket be changed to Dubai → Milan and Rome → Dubai? If not, what do we lose?"],
+ ["bk:0-0","Can the visa start by 28 March and run to at least 10 April? When do they need our papers?","Their terms ask for visa papers at least 60 days before departure. That is 30 January 2027."],
+ ["bk:4-1","What is the Paris hotel's name and address, and can we check in late?"]];
+const OWN = [
+ {t:"Sat 27 – Sun 28 March · Fly to Milan", need:["A flight after midnight is dated 28 March, not the 27th.","To enjoy Lake Como, land by about 9:00.","Milan has two airports for this route: Malpensa (Emirates) and Bergamo (flydubai, Air Arabia, Pegasus). The transfer is different for each.","Italy's clocks go forward one hour that morning."],
+  todo:[["tk:dxbmil","Flight Dubai → Milan"],["own:mxp","Airport to Milano Centrale, by train, bus or car"]]},
+ {t:"Sun 28 March · Lake Como", need:["It's Easter Sunday, so expect crowds and some closed shops.","The villa must be booked ahead, and its 2027 calendar wasn't out in December. Check in January and February.","The last guided villa tour was at 16:00 in 2026.","Boats from Varenna to Lenno are not frequent. Check the spring timetable in March, when it should be out.","The hotel room won't be ready in the morning. Ask them to hold the bags."],
+  todo:[["bk:0-3","Villa del Balbianello tickets"],["bk:2-0","Hotel next to Milano Centrale, 28 March"],["bk:1-1","Milan ↔ Varenna train, bought on the day"]]},
+ {t:"Mon 29 March · Bernina Express to Zurich", need:["Easter Monday is a holiday in Italy and Switzerland.","Only one Bernina Express goes through to Chur that day, at 14:24. If you miss it, use the regional trains.","Take the 9:20 from Milan. The 11:20 is too tight.","Every passenger needs a seat reservation as well as a ticket.","There's no dining car, so have lunch in Tirano.","You reach Zurich at about 20:00."],
+  todo:[["tk:tirzrh","Bernina Express seats and Swiss tickets"],["tk:miltir","Milan → Tirano train"],["bk:2-1","Hotel near Zürich HB, 29 March"]]},
+ {t:"Tue 30 March · Zurich, then Paris", need:["Lindt opens at 10:00. Book the first slot.","The last direct train to Paris leaves at 18:34 and arrives at 22:44.","The tour hotel doesn't start until the 31st, so you need your own Paris hotel tonight. Tell them you will check in late."],
+  todo:[["bk:3-0","Lindt Home of Chocolate, 10:00"],["tk:zrhpar","Train Zurich → Paris"],["bk:2-2","Hotel near Gare de Lyon, 30 March"]]},
+ {t:"Wed 31 March · Disneyland, then join the tour", need:["Park hours for March aren't out yet.","Station lockers at the park close at 22:00.","The included group dinner is in Paris that evening. You miss it if you stay late.","The usual tour hotel is by CDG Airport, about 40–60 minutes by taxi."],
+  todo:[["bk:3-1","Disneyland Paris tickets"],["own:cdg","Evening transfer from Disneyland to the tour hotel"]]}];
+const WHEN = [["Now","Ask the tour company the four questions. Settle who is travelling. Send the brief to operators."],["Early January","Compare quotes. Once the tour company replies, book the flight, Bernina seats and the Paris train. Choose tickets you can change or refund, because the visa won't be approved yet."],["By 30 January","Visa papers with the tour company, covering our extra days too."],["January – February","Book the three hotels, Lindt and the villa. Choose free cancellation until the visa is approved."],["March","Check train times, boat times and Disneyland hours again."]];
+const ASKOP = ["Is the price per person or for all of us, with taxes?","Are checked bags included on the flight?","Hotel names, room size, breakfast and extra beds for children?","Are the Bernina Express seats confirmed or only requested?","What if the visa is refused or a flight is cancelled?","When do we pay, and who do we call during the trip?"];
+let OPS = []; try { OPS = JSON.parse(localStorage.getItem("eur27-ops") || "[]") || []; } catch(e) {}
+const saveOps = () => { try { localStorage.setItem("eur27-ops", JSON.stringify(OPS)); } catch(e) {} };
+const tick = (k,t,n) => `<label class="${S[k]?'on':''}"><input type="checkbox" data-k="${k}" ${S[k]?'checked':''}><div class="bt"><span>${esc(t)}</span>${n?`<small>${esc(n)}</small>`:""}</div></label>`;
+function renderOwn(){
+  $("own").innerHTML = `
+   <div class="pk"><h3>1. Decide first</h3>${DECIDE.map(x=>tick("own:"+x[0],x[1],x[2])).join("")}</div>
+   <div class="pk"><h3>2. Ask the tour company</h3>${TASK.map(x=>tick(...x)).join("")}</div>
+   <h3 class="tg" style="margin-bottom:10px">3. Day by day: what to know and book</h3>
+   ${OWN.map(d=>`<div class="pk owd"><h3>${esc(d.t)}</h3><ul>${d.need.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="lbk">To book</div>${d.todo.map(x=>tick(...x)).join("")}</div>`).join("")}
+   <div class="pk"><h3>4. When to do it</h3>${WHEN.map(x=>`<div class="wh"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>
+   <h3 class="tg">5. Travel operators</h3>${briefHTML()}
+   <div class="mcard"><h3>Ask every operator</h3><ul class="aq">${ASKOP.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+   <div class="mcard"><h3>Compare quotes</h3><div class="sb">Saved on this phone only.</div><div id="ops">${OPS.map((o,i)=>`<div class="opq"><div><b>${esc(o.n)}</b>${o.p?` · ${esc(o.p)}`:""}${o.c?`<small>${esc(o.c)}</small>`:""}</div><button data-i="${i}" aria-label="Remove ${esc(o.n)}">Remove</button></div>`).join("")}</div>
+    <input id="opn" placeholder="Operator name" aria-label="Operator name"><input id="opp" placeholder="Total price, e.g. AED 9,500" aria-label="Total price"><input id="opc" placeholder="What's included" aria-label="What's included"><div class="acts"><button class="btn tick" id="opadd">Add quote</button></div></div>`;
+  const all = [...$("own").querySelectorAll("input[data-k]")]; $("ownText").textContent = `${all.filter(c=>c.checked).length} of ${all.length} done`;
+  const re = () => { const y = scrollY; renderOwn(); scrollTo(0,y); };
+  all.forEach(c => c.onchange = () => { if (c.checked) S[c.dataset.k]=1; else delete S[c.dataset.k]; save(); re(); });
+  $("opadd").onclick = () => { const n = $("opn").value.trim(); if (!n) { $("opn").focus(); return; } OPS.push({n, p:$("opp").value.trim(), c:$("opc").value.trim()}); saveOps(); re(); };
+  $("own").querySelectorAll(".opq button").forEach(b => b.onclick = () => { if (confirm("Remove this quote?")) { OPS.splice(+b.dataset.i,1); saveOps(); re(); } });
+  bindBrief();
+}
 /* ---- map ---- */
 /* who runs each day: own() = we arrange it (up to Disneyland on 31 March), otherwise the tour company */
 const OURS = "#C2571A", TOUR = "#1F6B52", own = i => DAYS[i].d <= "2027-03-31", DC = DAYS.map((d,i) => own(i) ? OURS : TOUR), MD = DAYS.map((d,i)=>i).filter(i => PATH[DAYS[i].d]);
@@ -1344,9 +1398,9 @@ function mapUI(){
   document.querySelectorAll("#mchips .mc").forEach(b=>b.onclick=()=>{halt();mday=+b.dataset.m;mapUI();drawMap(true);});
   const card = i => `<div class="mcard" style="border-left:5px solid ${DC[i]}"><h3>${DAYS[i].w} ${DAYS[i].n} ${DAYS[i].m}</h3><div class="sb">${esc(DAYS[i].area)}</div>${pinsOf(i).map((s,j)=>`<div class="leg"><span class="no ${own(i)?'st':''}" style="background:${DC[i]}">${j+1}</span><div class="tx">${esc(s.n)}${regHTML(REG[s.id])}<small>${esc(s.t||(s.opt?"Optional":""))}</small></div>${lk(gm(s.q),"Google Maps","wzs")}</div>`).join("")}</div>`;
   const L_ = sel(), A = L_.filter(own), B = L_.filter(i=>!own(i));
-  $("mlist").innerHTML = (A.length?`<div class="ph1" style="background:${OURS}"><b>🧳 Our part · we arrange this</b><span>27–31 March: flight, trains, hotels and tickets, with travel operators</span></div>${mday<0?briefHTML():""}${A.map(card).join("")}`:"")
+  $("mlist").innerHTML = (A.length?`<div class="ph1" style="background:${OURS}"><b>🧳 Our part · we arrange this</b><span>27–31 March: flight, trains, hotels and tickets, with travel operators</span></div>${mday<0?`<button class="reset" id="goown" style="margin:12px 0 0">Open own planning and the operator brief</button>`:""}${A.map(card).join("")}`:"")
     +(B.length?`<div class="ph1" style="background:${TOUR}"><b>🚌 Tour part · the tour company does this</b><span>From the evening of 31 March to 9 April: hotels, coach, meals and listed tickets</span></div>${B.map(card).join("")}`:"");
-  bindBrief();
+  if ($("goown")) $("goown").onclick = () => document.querySelector('.tabbar [data-v="own"]').click();
 }
 /* ---- brief to send to travel operators ---- */
 const BRIEF = `Hello, please quote for this Europe trip, 27-31 March 2027.
@@ -1388,11 +1442,11 @@ function openMap(){
   [["Milan · start",MIL],["Zurich",ZRH],["Paris · tour starts",GDL],["Brussels",[50.85,4.35]],["Amsterdam",AMS],["Frankfurt",FRA],["Venice",[45.434,12.34]],["Pisa",[43.72,10.4]],["Rome · tour ends",[41.9,12.49]]].forEach(([n,p])=>L.tooltip({permanent:true,direction:"center",offset:[0,24],className:"elab",interactive:false}).setLatLng(p).setContent(n).addTo(MAP));
   LAY=L.layerGroup().addTo(MAP); MAP.setView([47,8],5); drawMap(true); MAP.on("zoomend",()=>{ if(!FIT&&(!MAP._popup||!MAP._popup.isOpen())) drawMap(false); });
 }
-document.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".tabbar button").forEach(x=>x.classList.toggle("on",x===b)); ["trip","map","tix","book","pack","tips"].forEach(v=>$("v-"+v).classList.toggle("hide",v!==b.dataset.v)); scrollTo(0,0); if(b.dataset.v==="map")openMap(); });
-$("reset").onclick=()=>{ if(confirm("Clear all ticks?")){S={};save();renderDay(false);lists();renderTix();} };
+document.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".tabbar button").forEach(x=>x.classList.toggle("on",x===b)); ["trip","map","own","tix","book","pack","tips"].forEach(v=>$("v-"+v).classList.toggle("hide",v!==b.dataset.v)); scrollTo(0,0); if(b.dataset.v==="map")openMap(); if(b.dataset.v==="own")renderOwn(); if(b.dataset.v==="tix")renderTix(); if(b.dataset.v==="book")lists(); });
+$("reset").onclick=()=>{ if(confirm("Clear all ticks?")){S={};save();renderDay(false);lists();renderTix();renderOwn();} };
 renderDay(false); lists(); renderTix();
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 5;
+const APPV = 6;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

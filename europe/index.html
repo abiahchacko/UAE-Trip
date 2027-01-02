@@ -860,6 +860,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .cty u{display:inline-block;width:9px;height:9px;text-decoration:none}.cty u.a{background:#C2571A;border-radius:2px}.cty u.b{background:#1F6B52;border-radius:50%}
 .cty summary{cursor:pointer;font-size:13px;font-weight:700;color:#34556E;padding:13px 0 3px}.cr2{border-top:1px solid var(--line);padding:8px 0;margin-top:6px;font-size:14px}.cr2 small{display:block;color:var(--mute);font-size:13px;line-height:1.5}
 .tg{margin:18px 4px 0;font-size:16px}
+.vr{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 14px;font-size:14px}.vr>u{flex:none;width:6px;align-self:stretch;border-radius:3px}.vr>div{flex:1;min-width:0}.vr small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;margin-top:1px}.vr .nt{flex:none;font-weight:700;color:#34556E;font-size:13px;text-align:right}.vr .nt.st{color:var(--mute);font-weight:400}.vr.top{background:#E2EFE7}.vr.sum{font-weight:700}
+.vx{padding:0 14px 12px;font-size:13.5px;line-height:1.5}.vx a{color:#34556E;font-weight:700;display:block;padding:7px 0}
+@media(max-width:420px){.tabbar button{font-size:10px;letter-spacing:-.1px}}
 .op1{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:14px}
 .op1 small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;margin:3px 0 9px}
 .op1 .wzs{display:inline-block;padding:9px 12px}
@@ -881,7 +884,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .ph .cr{position:absolute;right:8px;bottom:7px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:3px 8px;text-decoration:none}
 .mini .ph.th{width:60px;height:60px}.mini .tx{flex:1 1 130px}
 </style></head><body><div class="app">
- <div class="hero"><small>7 countries · v9</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
+ <div class="hero"><small>7 countries · v10</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
  <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div></div>
  <section id="v-trip"><div class="chips" id="chips"></div><div id="day"></div></section>
  <section id="v-map" class="sect hide"><div class="mcard cty" style="margin:0 0 16px"><h3>7 countries</h3><div class="sb"><u class=a></u> Our part: 3 &nbsp; <u class=b></u> Tour: all 7</div><div class="cys"><span class="cy">🇮🇹 Italy<i><u class=a></u><u class=b></u></i></span><span class="cy">🇨🇭 Switzerland<i><u class=a></u><u class=b></u></i></span><span class="cy">🇫🇷 France<i><u class=a></u><u class=b></u></i></span><span class="cy">🇧🇪 Belgium<i><u class=b></u></i></span><span class="cy">🇳🇱 Netherlands<i><u class=b></u></i></span><span class="cy">🇩🇪 Germany<i><u class=b></u></i></span><span class="cy">🇻🇦 Vatican City<i><u class=b></u></i></span></div><details><summary>Places in each country</summary><div class="cr2"><b>🇮🇹 Italy</b><small><u class=a></u> Tirano, Milan</small><small><u class=b></u> Lake Garda, Venice, Padua, Pisa, Rome</small></div><div class="cr2"><b>🇨🇭 Switzerland</b><small><u class=a></u> Zurich, Chur, Bernina Express</small><small><u class=b></u> Rhine Falls, Lucerne, Mount Titlis, Interlaken</small></div><div class="cr2"><b>🇫🇷 France</b><small><u class=a></u> Paris, Disneyland</small><small><u class=b></u> Paris city tour</small></div><div class="cr2"><b>🇧🇪 Belgium</b><small><u class=b></u> Brussels</small></div><div class="cr2"><b>🇳🇱 Netherlands</b><small><u class=b></u> Amsterdam, Keukenhof</small></div><div class="cr2"><b>🇩🇪 Germany</b><small><u class=b></u> Frankfurt, Black Forest, Singen</small></div><div class="cr2"><b>🇻🇦 Vatican City</b><small><u class=b></u> St. Peter's Basilica</small></div></details></div><h2>Route map</h2><div class="mchips" id="mchips"></div><div class="carbar"><button id="play" class="g">▶ Play route</button></div><div class="lgd"><span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" stroke="#C2571A" stroke-width="5" stroke-dasharray="1 8" stroke-linecap="round"/></svg>Our part (we arrange)</span><span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" stroke="#1F6B52" stroke-width="5" stroke-linecap="round"/></svg>Tour company</span></div><div id="map"></div><div id="carmsg" class="carmsg hide" aria-live="polite"></div>
@@ -890,6 +893,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
  <section id="v-own" class="sect hide"><h2>Own planning</h2>
   <div class="alert" style="margin:0 0 12px;background:#FBE9DE;color:#7A330B">🧳 <b>27–31 March is ours to arrange</b>, ourselves or with travel operators. The tour company takes over in Paris on the evening of 31 March.</div>
   <div class="note" id="ownText" style="margin:0 0 10px"></div><div id="own"></div></section>
+ <section id="v-visa" class="sect hide"><h2>Visa</h2><div id="visa"></div></section>
  <section id="v-tix" class="sect hide"><h2>Tickets we book ourselves</h2>
   <div class="alert" style="margin:0 0 12px">These are the flights and trains <b>we need to book on our own</b>. The group tour runs from Paris on 31 March to Rome on 9 April and doesn't cover them, except perhaps the flight home.</div>
   <div class="note" id="tixText" style="margin:0 0 4px"></div><div id="tix"></div>
@@ -909,7 +913,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <li><b>Emergency number</b> in every country here: 112.</li></ul>
   <button class="reset" id="reset">Reset all ticks</button><p class="note">Ticks and photos stay on this phone, in this browser. Place photos come from Wikipedia and Wikimedia Commons, belong to their photographers, and need the internet.</p></section>
 </div>
-<nav class="tabbar"><button data-v="trip" class="on"><i>🗺️</i>Trip</button><button data-v="map"><i>🧭</i>Map</button><button data-v="own"><i>🧳</i>Own plan</button><button data-v="tix"><i>✈️</i>Tickets</button><button data-v="book"><i>🎟️</i>Book</button><button data-v="pack"><i>🎒</i>Packing</button><button data-v="tips"><i>💡</i>Tips</button></nav>
+<nav class="tabbar"><button data-v="trip" class="on"><i>🗺️</i>Trip</button><button data-v="map"><i>🧭</i>Map</button><button data-v="own"><i>🧳</i>Own plan</button><button data-v="visa"><i>🛂</i>Visa</button><button data-v="tix"><i>✈️</i>Tickets</button><button data-v="book"><i>🎟️</i>Book</button><button data-v="pack"><i>🎒</i>Packing</button><button data-v="tips"><i>💡</i>Tips</button></nav>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -1358,7 +1362,7 @@ const DECIDE = [
 const TASK = [
  ["bk:4-0","Can we join the group in Paris on 31 March, and is there a charge?"],
  ["own:swap","Can their flight ticket be changed to Dubai → Zurich and Rome → Dubai? If not, what do we lose?"],
- ["bk:0-0","Can the visa start by 28 March and run to at least 10 April? When do they need our papers?","Their terms ask for visa papers at least 60 days before departure. That is 30 January 2027."],
+ ["bk:0-0","Can the visa start by 28 March and run to at least 10 April? When do they need our papers?","Their terms ask for visa papers at least 60 days before departure. Counting from our flight on 28 March, that is 27 January 2027."],
  ["bk:4-1","What is the Paris hotel's name and address, and can we check in late?"]];
 const OWN = [
  {t:"Sat 27 – Sun 28 March · Fly to Zurich", need:["A flight after midnight is dated 28 March, not the 27th.","SWISS lands at about 6:10. Emirates lands at about 13:20.","Clocks go forward one hour that morning."],
@@ -1371,7 +1375,7 @@ const OWN = [
   todo:[["bk:3-2","Milan Duomo and rooftop tickets"],["tk:milpar","Train Milan → Paris"],["bk:2-2","Hotel near Gare de Lyon, 30 March"]]},
  {t:"Wed 31 March · Disneyland, then join the tour", need:["Park hours for March aren't out yet.","Station lockers at the park close at 22:00.","The included group dinner is in Paris that evening. You miss it if you stay late.","The usual tour hotel is by CDG Airport, about 40–60 minutes by taxi."],
   todo:[["bk:3-1","Disneyland Paris tickets"],["own:cdg","Evening transfer from Disneyland to the tour hotel"]]}];
-const WHEN = [["Now","Ask the tour company the four questions. Settle who is travelling. Send the brief to operators."],["Early January","Compare quotes. Once the tour company replies, book the flight, Bernina seats and the Paris train. Choose tickets you can change or refund, because the visa won't be approved yet."],["By 30 January","Visa papers with the tour company, covering our extra days too."],["January – February","Book the three hotels, Lindt and the Duomo. Choose free cancellation until the visa is approved."],["March","Check train times and Disneyland hours again."]];
+const WHEN = [["Now","Ask the tour company the four questions. Settle who is travelling. Send the brief to operators."],["Early January","Compare quotes. Once the tour company replies, book the flight, Bernina seats and the Paris train. Choose tickets you can change or refund, because the visa won't be approved yet."],["By 27 January","Visa papers with the tour company, covering our extra days too."],["January – February","Book the three hotels, Lindt and the Duomo. Choose free cancellation until the visa is approved."],["March","Check train times and Disneyland hours again."]];
 const ASKOP = ["Is the price per person or for all of us, with taxes?","Are checked bags included on the flight?","Hotel names, room size, breakfast and extra beds for children?","Are the Bernina Express seats confirmed or only requested?","What if the visa is refused or a flight is cancelled?","When do we pay, and who do we call during the trip?"];
 let OPS = []; try { OPS = JSON.parse(localStorage.getItem("eur27-ops") || "[]") || []; } catch(e) {}
 const saveOps = () => { try { localStorage.setItem("eur27-ops", JSON.stringify(OPS)); } catch(e) {} };
@@ -1393,6 +1397,80 @@ function renderOwn(){
   $("opadd").onclick = () => { const n = $("opn").value.trim(); if (!n) { $("opn").focus(); return; } OPS.push({n, p:$("opp").value.trim(), c:$("opc").value.trim()}); saveOps(); re(); };
   $("own").querySelectorAll(".opq button").forEach(b => b.onclick = () => { if (confirm("Remove this quote?")) { OPS.splice(+b.dataset.i,1); saveOps(); re(); } });
   bindBrief();
+}
+/* ---- visa. who: o = ours, t = tour, b = both. n = nights, 0 = stop on the way ---- */
+const STAYS = [
+ ["🇨🇭","Zurich and Lindt","Sun 28 March",0,"o"],
+ ["🇨🇭","Chur","28 – 29 March",1,"o"],
+ ["🇮🇹","Tirano, by Bernina Express","Mon 29 March",0,"o"],
+ ["🇮🇹","Milan","29 – 30 March",1,"o"],
+ ["🇫🇷","Paris and Disneyland","30 March – 2 April · first night ours, then 2 with the tour",3,"b"],
+ ["🇧🇪","Brussels","Fri 2 April",0,"t"],
+ ["🇳🇱","Amsterdam and Keukenhof","2 – 3 April",1,"t"],
+ ["🇩🇪","Frankfurt","3 – 4 April",1,"t"],
+ ["🇩🇪","Singen","4 – 6 April · trips to Rhine Falls, Lucerne and Mount Titlis in Switzerland",2,"t"],
+ ["🇨🇭","Interlaken and Lauterbrunnen","Tue 6 April",0,"t"],
+ ["🇮🇹","Milan","6 – 7 April",1,"t"],
+ ["🇮🇹","Lake Garda and Venice","Wed 7 April",0,"t"],
+ ["🇮🇹","Padua","7 – 8 April",1,"t"],
+ ["🇮🇹","Pisa","Thu 8 April",0,"t"],
+ ["🇮🇹","Rome and Vatican City","8 – 9 April, then fly home",1,"t"]];
+/* days = calendar dates we are in that country, even for part of the day */
+const CDAYS = [["🇮🇹","Italy",6,"29 – 30 March, 6 – 9 April"],["🇫🇷","France",4,"30 March – 2 April"],["🇩🇪","Germany",4,"3 – 6 April"],["🇨🇭","Switzerland",5,"28 – 29 March, 4 – 6 April"],["🇳🇱","Netherlands",2,"2 – 3 April"],["🇧🇪","Belgium",1,"2 April"]]
+ .map(c => [...c, STAYS.filter(x=>x[0]===c[0]).reduce((a,x)=>a+x[3],0)]).sort((a,b)=>b[4]-a[4]||b[2]-a[2]);
+const nt = n => n===1 ? "1 night" : n+" nights";
+const VASK = [
+ ["vs:where","Which consulate will you apply to?","By our count it should be Italy. If they say France or another country, ask why."],
+ ["bk:0-0","Will the visa cover our extra days, from 28 March to at least 10 April?","The tour itself only starts on 31 March."],
+ ["vs:extra","Do you need our own flight, hotel and train bookings for 28 – 30 March?","The application should show where we sleep every night."],
+ ["vs:letter","Will you give the group letter with all our names and passport numbers?","The Italian checklist asks for one for organised group trips."],
+ ["vs:ins","Does your travel insurance start on 28 March, not 31 March?",""]];
+const VDOC = [
+ ["👤 Each person", [
+  ["vs:form","Schengen application form, filled in and signed","One for each person, children too."],
+  ["vs:photo","One passport-size colour photo","White background, less than 6 months old."],
+  ["vs:pass","Passport and a copy","Issued in the last 10 years, 2 blank pages, no damage, and valid until at least mid-July 2027."],
+  ["vs:res","UAE residence visa copy","Valid until at least mid-July 2027, which is 90 days after we return. Add copies of older UAE visas."],
+  ["vs:eid","Emirates ID copy","Not on the consulate's list, but agents usually ask for it."],
+  ["vs:old","Copies of any earlier Schengen, US or UK visas",""]]],
+ ["💼 Work and money", [
+  ["vs:noc","No-objection letter from the employer or sponsor","With job title, start date, salary, leave dates and trip purpose, plus a copy of the signer's passport and UAE visa."],
+  ["vs:con","Employment contract",""],
+  ["vs:lic","Trade licence copy","For anyone who owns a business."],
+  ["vs:bank","Last 3 months of bank statements, payslips and card statements","Must be a UAE bank account, on the bank's letterhead. Online printouts need the bank's original stamp."]]],
+ ["🧒 Each child", [
+  ["vs:birth","Birth certificate, original and a copy","Translated if it isn't in English or Italian. One issued outside the UAE may need an apostille or legalisation, which takes time, so check this first."],
+  ["vs:par","Copies of both parents' passports and visas",""],
+  ["vs:cons","Consent letter signed by both parents","With the purpose, places and exact dates. Both parents sign it at the visa centre."]]],
+ ["🧳 The trip", [
+  ["vs:flt","Flight reservation","Dubai → Zurich on 28 March and Rome → Dubai on 9 April."],
+  ["vs:hot","Hotel booking for every night","Our 3: Chur, Milan and Paris. The tour company gives the rest."],
+  ["vs:insd","Travel medical insurance, 28 March to 10 April","At least €30,000, with unlimited hospital cover and repatriation. Include the table of benefits."],
+  ["vs:plan","Day-by-day plan","Use the Copy button under the plan above."]]]];
+const VWHEN = [["Now","Check every passport and UAE visa date, and the children's birth certificates. Ask the tour company the questions above."],["By mid-January","Hold the flight and the 3 hotels with free cancellation. Don't pay for anything you can't refund until the visa is approved."],["By 27 January","Give all papers to the tour company. Their terms ask for them at least 60 days before departure."],["13 March","Last day the consulate accepts an application for a 28 March trip. Don't leave it this late: a decision normally takes 15 days, but can take up to 45."]];
+const planText = () => "Our Europe trip, 28 March - 9 April 2027\n\n" + STAYS.map(x=>`- ${x[1]}: ${x[2].replace(/ · .*/,"")} (${x[3]?nt(x[3]):"day stop"})`).join("\n") + `\n\nTotal: ${nt(STAYS.reduce((a,x)=>a+x[3],0))}\n` + CDAYS.map(c=>`${c[1]}: ${nt(c[4])}`).join(", ");
+function renderVisa(){
+  const tot = STAYS.reduce((a,x)=>a+x[3],0), col = w => w==="o" ? OURS : w==="t" ? TOUR : `linear-gradient(${OURS} 33%,${TOUR} 33%)`;
+  $("visa").innerHTML = `
+   <div class="alert" style="margin:0 0 12px;background:#E2EFE7;color:#1F4D38">🛂 <b>One Schengen visa covers the whole trip.</b> By our nights, we apply to <b>Italy</b>. The tour package includes the visa, so the tour company should file it. Check that it covers our extra days too.</div>
+   <div class="pk"><h3>1. Our plan: nights in each place</h3><div class="vx" style="padding-bottom:8px;color:var(--mute);font-size:12.5px"><b style="color:${OURS}">Orange</b> is our part, <b style="color:${TOUR}">green</b> is the tour.</div>
+    ${STAYS.map(x=>`<div class="vr"><u style="background:${col(x[4])}"></u><div>${x[0]} <b>${esc(x[1])}</b><small>${esc(x[2])}</small></div><span class="nt ${x[3]?'':'st'}">${x[3]?nt(x[3]):"day stop"}</span></div>`).join("")}
+    <div class="vr sum"><div>Total, 28 March – 9 April</div><span class="nt">${nt(tot)}</span></div>
+    <div class="vx" style="padding-top:4px"><button class="btn tick" id="vcopy" style="width:100%">Copy this plan</button></div></div>
+   <div class="pk"><h3>2. Days in each country</h3>${CDAYS.map((c,i)=>`<div class="vr ${i?'':'top'}"><div>${c[0]} <b>${c[1]}</b><small>${c[3]}</small></div><span class="nt">${c[4]?nt(c[4]):"no nights"}<small>${c[2]} day${c[2]>1?'s':''}</small></span></div>`).join("")}
+    <div class="vx" style="padding-top:10px">Days include part days, so a travel day counts in both countries. Vatican City needs no separate visa.</div></div>
+   <div class="mcard" style="margin:0 0 14px"><h3>3. Where to apply: Italy</h3><div style="font-size:13.5px;line-height:1.5">The rule is to apply to the country where you spend the most time. That is Italy, with ${nt(CDAYS[0][4])}. Landing in Zurich first doesn't change this, because the first country only counts when there's a tie.<br><br>In Dubai, Italy's visa centre is VFS Global at The Gate, DIFC. It takes residents whose visa was issued in Dubai or the Northern Emirates. Abu Dhabi visas go through BLS. Families travelling together must apply together.<br><br>If the tour company changes a hotel city, count the nights again.</div></div>
+   <div class="pk"><h3>4. Ask the tour company</h3>${VASK.map(x=>tick(...x)).join("")}</div>
+   <h3 class="tg" style="margin-bottom:10px">5. Papers to collect</h3><div class="note" id="visaText" style="margin:0 0 10px"></div>
+   ${VDOC.map(([g,l])=>`<div class="pk vdoc"><h3>${g}</h3>${l.map(x=>tick(...x)).join("")}</div>`).join("")}
+   <div class="pk"><h3>6. Visa fee</h3><div class="vr"><div>Adults and children 12 or over</div><span class="nt">€90</span></div><div class="vr"><div>Children 6 to 11</div><span class="nt">€45</span></div><div class="vr"><div>Children under 6</div><span class="nt">Free</span></div><div class="vx" style="padding-top:8px">The visa centre adds a service charge. Ask the tour company if the package covers all of this.</div></div>
+   <div class="pk"><h3>7. When to do it</h3>${VWHEN.map(x=>`<div class="wh"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>
+   <div class="pk"><h3>8. Good to know</h3><div class="wh"><b>Fingerprints</b><span>Taken at the visa appointment. Children under 12 don't give them, but should still attend.</span></div><div class="wh"><b>When the visa arrives</b><span>Check each name, passport number, the dates and the number of days. We need at least 13 days, from 28 March.</span></div><div class="wh"><b>At Zurich Airport</b><span>Europe now records a photo and fingerprints at the border, with no fingerprints for under 12s. The line may be slow. Keep hotel and return flight papers in your hand luggage.</span></div></div>
+   <div class="pk"><h3>Official pages</h3><div class="vx">${lk("https://consdubai.esteri.it/wp-content/uploads/2026/06/Tourism_202606.pdf","Italy tourist visa checklist, Dubai (June 2026) ↗")}${lk("https://consdubai.esteri.it/wp-content/uploads/2026/05/CommonGuidelines.pdf","Rules for children and certificates (May 2026) ↗")}${lk("https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en","EU: how to apply for a Schengen visa ↗")}</div></div>
+   <p class="note">Checked on 2 January 2027, for UAE residents who need a visa. Rules can change and the consulate can ask for more, so follow the tour company's or consulate's latest list.</p>`;
+  const docs=[...$("visa").querySelectorAll(".vdoc input")]; $("visaText").textContent = `${docs.filter(c=>c.checked).length} of ${docs.length} ready`;
+  $("visa").querySelectorAll("input[data-k]").forEach(c=>c.onchange=()=>{ if(c.checked)S[c.dataset.k]=1; else delete S[c.dataset.k]; save(); const y=scrollY; renderVisa(); scrollTo(0,y); });
+  $("vcopy").onclick = async () => { const t=planText(); try { await navigator.clipboard.writeText(t); } catch(e) { const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); } $("vcopy").textContent="✓ Copied"; setTimeout(()=>{ if($("vcopy")) $("vcopy").textContent="Copy this plan"; },2000); };
 }
 /* ---- map ---- */
 /* who runs each day: own() = we arrange it (up to Disneyland on 31 March), otherwise the tour company */
@@ -1462,12 +1540,12 @@ function openMap(){
   [["Milan",MIL],["Zurich · start",ZRH],["Paris · tour starts",GDL],["Brussels",[50.85,4.35]],["Amsterdam",AMS],["Frankfurt",FRA],["Venice",[45.434,12.34]],["Pisa",[43.72,10.4]],["Rome · tour ends",[41.9,12.49]]].forEach(([n,p])=>L.tooltip({permanent:true,direction:"center",offset:[0,24],className:"elab",interactive:false}).setLatLng(p).setContent(n).addTo(MAP));
   LAY=L.layerGroup().addTo(MAP); MAP.setView([47,8],5); drawMap(true); MAP.on("zoomend",()=>{ if(!FIT&&(!MAP._popup||!MAP._popup.isOpen())) drawMap(false); });
 }
-document.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".tabbar button").forEach(x=>x.classList.toggle("on",x===b)); ["trip","map","own","tix","book","pack","tips"].forEach(v=>$("v-"+v).classList.toggle("hide",v!==b.dataset.v)); scrollTo(0,0); if(b.dataset.v==="map")openMap(); if(b.dataset.v==="own")renderOwn(); if(b.dataset.v==="tix")renderTix(); if(b.dataset.v==="book")lists(); });
-$("reset").onclick=()=>{ if(confirm("Clear all ticks?")){S={};save();renderDay(false);lists();renderTix();renderOwn();renderOff();} };
+document.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".tabbar button").forEach(x=>x.classList.toggle("on",x===b)); ["trip","map","own","visa","tix","book","pack","tips"].forEach(v=>$("v-"+v).classList.toggle("hide",v!==b.dataset.v)); scrollTo(0,0); if(b.dataset.v==="map")openMap(); if(b.dataset.v==="own")renderOwn(); if(b.dataset.v==="visa")renderVisa(); if(b.dataset.v==="tix")renderTix(); if(b.dataset.v==="book")lists(); });
+$("reset").onclick=()=>{ if(confirm("Clear all ticks?")){S={};save();renderDay(false);lists();renderTix();renderOwn();renderOff();renderVisa();} };
 renderDay(false); lists(); renderTix(); renderOff();
 $("gooff").onclick = e => { e.preventDefault(); document.querySelector('.tabbar [data-v="map"]').click(); $("offh").scrollIntoView(); };
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 9;
+const APPV = 10;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {

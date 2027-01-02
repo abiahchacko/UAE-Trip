@@ -884,7 +884,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .ph .cr{position:absolute;right:8px;bottom:7px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.5);border-radius:99px;padding:3px 8px;text-decoration:none}
 .mini .ph.th{width:60px;height:60px}.mini .tx{flex:1 1 130px}
 </style></head><body><div class="app">
- <div class="hero"><small>7 countries · v10</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
+ <div class="hero"><small>7 countries · v11</small><h1>Europe Trip 2027</h1><p>27 March – 9 April · us, then the tour</p>
  <div class="ring"><svg width="66" height="66"><circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.3)" stroke-width="6" fill="none"/><circle id="ringC" cx="33" cy="33" r="28" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg><b id="ringT">0%</b></div></div>
  <section id="v-trip"><div class="chips" id="chips"></div><div id="day"></div></section>
  <section id="v-map" class="sect hide"><div class="mcard cty" style="margin:0 0 16px"><h3>7 countries</h3><div class="sb"><u class=a></u> Our part: 3 &nbsp; <u class=b></u> Tour: all 7</div><div class="cys"><span class="cy">🇮🇹 Italy<i><u class=a></u><u class=b></u></i></span><span class="cy">🇨🇭 Switzerland<i><u class=a></u><u class=b></u></i></span><span class="cy">🇫🇷 France<i><u class=a></u><u class=b></u></i></span><span class="cy">🇧🇪 Belgium<i><u class=b></u></i></span><span class="cy">🇳🇱 Netherlands<i><u class=b></u></i></span><span class="cy">🇩🇪 Germany<i><u class=b></u></i></span><span class="cy">🇻🇦 Vatican City<i><u class=b></u></i></span></div><details><summary>Places in each country</summary><div class="cr2"><b>🇮🇹 Italy</b><small><u class=a></u> Tirano, Milan</small><small><u class=b></u> Lake Garda, Venice, Padua, Pisa, Rome</small></div><div class="cr2"><b>🇨🇭 Switzerland</b><small><u class=a></u> Zurich, Chur, Bernina Express</small><small><u class=b></u> Rhine Falls, Lucerne, Mount Titlis, Interlaken</small></div><div class="cr2"><b>🇫🇷 France</b><small><u class=a></u> Paris, Disneyland</small><small><u class=b></u> Paris city tour</small></div><div class="cr2"><b>🇧🇪 Belgium</b><small><u class=b></u> Brussels</small></div><div class="cr2"><b>🇳🇱 Netherlands</b><small><u class=b></u> Amsterdam, Keukenhof</small></div><div class="cr2"><b>🇩🇪 Germany</b><small><u class=b></u> Frankfurt, Black Forest, Singen</small></div><div class="cr2"><b>🇻🇦 Vatican City</b><small><u class=b></u> St. Peter's Basilica</small></div></details></div><h2>Route map</h2><div class="mchips" id="mchips"></div><div class="carbar"><button id="play" class="g">▶ Play route</button></div><div class="lgd"><span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" stroke="#C2571A" stroke-width="5" stroke-dasharray="1 8" stroke-linecap="round"/></svg>Our part (we arrange)</span><span><svg width="34" height="10"><line x1="3" y1="5" x2="31" y2="5" stroke="#1F6B52" stroke-width="5" stroke-linecap="round"/></svg>Tour company</span></div><div id="map"></div><div id="carmsg" class="carmsg hide" aria-live="polite"></div>
@@ -1418,6 +1418,7 @@ const STAYS = [
 /* days = calendar dates we are in that country, even for part of the day */
 const CDAYS = [["🇮🇹","Italy",6,"29 – 30 March, 6 – 9 April"],["🇫🇷","France",4,"30 March – 2 April"],["🇩🇪","Germany",4,"3 – 6 April"],["🇨🇭","Switzerland",5,"28 – 29 March, 4 – 6 April"],["🇳🇱","Netherlands",2,"2 – 3 April"],["🇧🇪","Belgium",1,"2 April"]]
  .map(c => [...c, STAYS.filter(x=>x[0]===c[0]).reduce((a,x)=>a+x[3],0)]).sort((a,b)=>b[4]-a[4]||b[2]-a[2]);
+const CN = f => CDAYS.find(c=>c[0]===f)[1] ;
 const nt = n => n===1 ? "1 night" : n+" nights";
 const VASK = [
  ["vs:where","Which consulate will you apply to?","By our count it should be Italy. If they say France or another country, ask why."],
@@ -1448,13 +1449,13 @@ const VDOC = [
   ["vs:insd","Travel medical insurance, 28 March to 10 April","At least €30,000, with unlimited hospital cover and repatriation. Include the table of benefits."],
   ["vs:plan","Day-by-day plan","Use the Copy button under the plan above."]]]];
 const VWHEN = [["Now","Check every passport and UAE visa date, and the children's birth certificates. Ask the tour company the questions above."],["By mid-January","Hold the flight and the 3 hotels with free cancellation. Don't pay for anything you can't refund until the visa is approved."],["By 27 January","Give all papers to the tour company. Their terms ask for them at least 60 days before departure."],["13 March","Last day the consulate accepts an application for a 28 March trip. Don't leave it this late: a decision normally takes 15 days, but can take up to 45."]];
-const planText = () => "Our Europe trip, 28 March - 9 April 2027\n\n" + STAYS.map(x=>`- ${x[1]}: ${x[2].replace(/ · .*/,"")} (${x[3]?nt(x[3]):"day stop"})`).join("\n") + `\n\nTotal: ${nt(STAYS.reduce((a,x)=>a+x[3],0))}\n` + CDAYS.map(c=>`${c[1]}: ${nt(c[4])}`).join(", ");
+const planText = () => "Our Europe trip, 28 March - 9 April 2027\n\n" + STAYS.map(x=>`- ${x[1]}, ${CN(x[0])}: ${x[2].replace(/ · .*/,"")} (${x[3]?nt(x[3]):"day stop"})`).join("\n") + `\n\nTotal: ${nt(STAYS.reduce((a,x)=>a+x[3],0))}\n` + CDAYS.map(c=>`${c[1]}: ${nt(c[4])}`).join(", ");
 function renderVisa(){
   const tot = STAYS.reduce((a,x)=>a+x[3],0), col = w => w==="o" ? OURS : w==="t" ? TOUR : `linear-gradient(${OURS} 33%,${TOUR} 33%)`;
   $("visa").innerHTML = `
    <div class="alert" style="margin:0 0 12px;background:#E2EFE7;color:#1F4D38">🛂 <b>One Schengen visa covers the whole trip.</b> By our nights, we apply to <b>Italy</b>. The tour package includes the visa, so the tour company should file it. Check that it covers our extra days too.</div>
    <div class="pk"><h3>1. Our plan: nights in each place</h3><div class="vx" style="padding-bottom:8px;color:var(--mute);font-size:12.5px"><b style="color:${OURS}">Orange</b> is our part, <b style="color:${TOUR}">green</b> is the tour.</div>
-    ${STAYS.map(x=>`<div class="vr"><u style="background:${col(x[4])}"></u><div>${x[0]} <b>${esc(x[1])}</b><small>${esc(x[2])}</small></div><span class="nt ${x[3]?'':'st'}">${x[3]?nt(x[3]):"day stop"}</span></div>`).join("")}
+    ${STAYS.map(x=>`<div class="vr"><u style="background:${col(x[4])}"></u><div>${x[0]} <b>${esc(x[1])}</b><div class="reg">📍 ${CN(x[0])}${/Vatican/.test(x[1])?" and Vatican City":""}</div><small>${esc(x[2])}</small></div><span class="nt ${x[3]?'':'st'}">${x[3]?nt(x[3]):"day stop"}</span></div>`).join("")}
     <div class="vr sum"><div>Total, 28 March – 9 April</div><span class="nt">${nt(tot)}</span></div>
     <div class="vx" style="padding-top:4px"><button class="btn tick" id="vcopy" style="width:100%">Copy this plan</button></div></div>
    <div class="pk"><h3>2. Days in each country</h3>${CDAYS.map((c,i)=>`<div class="vr ${i?'':'top'}"><div>${c[0]} <b>${c[1]}</b><small>${c[3]}</small></div><span class="nt">${c[4]?nt(c[4]):"no nights"}<small>${c[2]} day${c[2]>1?'s':''}</small></span></div>`).join("")}
@@ -1545,7 +1546,7 @@ $("reset").onclick=()=>{ if(confirm("Clear all ticks?")){S={};save();renderDay(f
 renderDay(false); lists(); renderTix(); renderOff();
 $("gooff").onclick = e => { e.preventDefault(); document.querySelector('.tabbar [data-v="map"]').click(); $("offh").scrollIntoView(); };
 /* ---------- UPDATE CHECK: shows a banner when a newer version is online ---------- */
-const APPV = 10;
+const APPV = 11;
 (async () => {
   if (!/^https?:/.test(location.protocol)) return;
   try {
